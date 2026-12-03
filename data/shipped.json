@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-03T22:04:51.624Z",
- "total": 18,
+ "updated": "2026-12-03T22:05:35.794Z",
+ "total": 19,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "2388a67",
+   "msg": "Profile: a questions wall, a shipped-this-week terminal and live call numbers on the talk card",
+   "at": "2026-12-03T22:05:14Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "785e2b5",
@@ -38,12 +44,6 @@
    "sha": "d4aaa70",
    "msg": "Talk page: one transcript row per turn, preload the voice SDK",
    "at": "2026-12-03T20:58:44Z"
-  },
-  {
-   "repo": "MrKatha.github.io",
-   "sha": "847899b",
-   "msg": "Talk to my AI: a voice assistant for my GitHub profile, on the Vapi web SDK",
-   "at": "2026-12-03T20:53:47Z"
   }
  ]
 }
