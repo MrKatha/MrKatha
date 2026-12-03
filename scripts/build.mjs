@@ -54,6 +54,7 @@ const STACK = [
 ];
 const LINKS = [
   { id: "book", label: "Book a call", primary: true },
+  { id: "talk", label: "Talk to my AI" },
   { id: "konekt", label: "Konekt" },
   { id: "cuneihive", label: "Cuneihive" },
   { id: "cuneihire", label: "CuneiHire" },
@@ -1173,6 +1174,76 @@ ${text(92, 298, "SOHAIB'S AI · CLAUDE HAIKU 5.5", "m", label11(t, t.accentText)
   return svg(W, H, t, body.join("\n"), { title: "Ask my AI: open a GitHub issue whose title starts with ask: and my AI (Claude Haiku 5.5) answers it as a comment in about a minute, from what is public on this profile. Click to ask a question." });
 }
 
+// ---------------------------------------------------------------- talk to my AI: the voice page, in miniature
+// (the real thing is mrkatha.github.io/talk, a Vapi voice agent set up by scripts/talk-agent.mjs)
+function talk(t) {
+  const H = 548, T = 14, end = T - 0.4, startAt = 1.0, liveAt = 1.6, endAt = 9.8;
+  const out = [panelHead(t, "TALK TO MY AI", "Or just talk to it", ["A voice assistant in your browser that knows my work. Tell it what you want", "built and it tells you how I would approach it. No sign-up, five minutes."], "LIVE")];
+  const defs = [], g = [];
+  const L = [
+    ["AI", "Hi, I'm Sohaib's AI. What brings you here?", 1.8],
+    ["YOU", "We need an agent for our support inbox.", 3.4],
+    ["AI", "He builds those. One cut triage by about 90%.", 5.1],
+    ["YOU", "How would he start?", 6.8],
+    ["AI", "He maps your inbox first. Book a free call?", 7.9],
+  ];
+  const step = (who) => (who === "AI" ? 0.028 : 0.034);
+  const segs = L.map(([who, s, t0]) => ({ who, t0, t1: t0 + s.length * step(who) + 0.1 }));
+
+  // the browser window
+  g.push(`<rect x="48" y="196" width="744" height="240" rx="12" fill="${t.surface}" stroke="${t.line}"/>`,
+    `<path d="M48.5 236.5 H791.5" stroke="${t.line}"/>`,
+    [72, 88, 104].map((x) => `<circle cx="${x}" cy="216" r="5" fill="${t.line}"/>`).join(""),
+    `<rect x="300" y="206" width="240" height="20" rx="10" fill="${t.bg}" stroke="${t.line}"/>`,
+    text(420, 220, "mrkatha.github.io/talk", "m", `font-size="12" text-anchor="middle" fill="${t.fg2}"`),
+    `<path d="M336.5 252 V420" stroke="${t.line}"/>`);
+
+  // the bars: flat while nobody talks, orange for the AI, ink for you (the page does the same)
+  const bars = 17, bx = 92, base = 332, rand = rng(11);
+  const wave = (fill, maxH) => {
+    const r = [];
+    for (let i = 0; i < bars; i++) {
+      const env = Math.pow(Math.sin((Math.PI * (i + 0.5)) / bars), 0.8);
+      const hs = Array.from({ length: 8 }, () => Math.round(4 + env * maxH * (0.15 + 0.85 * rand())));
+      r.push(`<rect x="${bx + i * 12}" width="8" rx="4" y="${base - hs[0]}" height="${hs[0]}" fill="${fill}"><animate attributeName="y" dur="0.96s" repeatCount="indefinite" calcMode="discrete" values="${hs.map((h) => base - h).join(";")}"/><animate attributeName="height" dur="0.96s" repeatCount="indefinite" calcMode="discrete" values="${hs.join(";")}"/></rect>`);
+    }
+    return r.join("");
+  };
+  const vis = (who) => { const p = [[0, 0]]; segs.filter((s) => s.who === who).forEach((s) => p.push([s.t0, 1], [s.t1, 0])); return anim("opacity", T, p, true); };
+  const idle = () => { const p = [[0, 1]]; segs.forEach((s) => p.push([s.t0, 0], [s.t1, 1])); return anim("opacity", T, p, true); };
+  g.push(`<g>${idle()}${Array.from({ length: bars }, (_, i) => `<rect x="${bx + i * 12}" y="${base - 4}" width="8" height="4" rx="2" fill="${t.fg3}"/>`).join("")}</g>`,
+    `<g opacity="0">${vis("AI")}${wave(t.accent, 68)}</g>`, `<g opacity="0">${vis("YOU")}${wave(t.fg, 52)}</g>`);
+
+  // status line and countdown, as on the page
+  const status = (a, b, label, color, pulse) => `<g opacity="${a ? 0 : 1}">${during(T, a, b)}<circle${pulse ? ` class="pulse"` : ""} cx="76" cy="358" r="4" fill="${pulse ? t.accent : t.fg3}"/>${text(88, 362, label, "m", label11(t, color))}</g>`;
+  g.push(status(0, startAt, "READY", t.fg3), status(startAt, liveAt, "CONNECTING", t.fg2), status(liveAt, endAt, "LIVE", t.accentText, true), status(endAt, end, "CALL ENDED", t.fg3));
+  for (let s = 0; liveAt + s < endAt; s++) {
+    const left = 300 - s;
+    g.push(`<g opacity="0">${during(T, liveAt + s, Math.min(endAt, liveAt + s + 1))}${text(312, 362, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`);
+  }
+
+  // the one button: Start the call (orange), a press, End the call (outlined), then Start again
+  const btn = (a, b, label, live) => `<g opacity="${a ? 0 : 1}">${during(T, a, b)}<rect x="72.5" y="376.5" width="239" height="39" rx="8" fill="${live ? t.surface : t.accent}" stroke="${t.accent}"/>${text(192, 401, label, "s", `font-size="14" font-weight="600" text-anchor="middle" fill="${live ? t.fg : t.onAccent}"`)}</g>`;
+  g.push(btn(0, startAt, "Start the call"), btn(startAt, liveAt, "Connecting...", false), btn(liveAt, endAt, "End the call", true), btn(endAt, end, "Start the call"));
+  g.push(`<circle cx="192" cy="396" r="6" fill="none" stroke="${t.accent}" stroke-width="2" opacity="0">${anim("r", T, [[0, 6], [startAt - 0.25, 6], [startAt, 30]])}${anim("opacity", T, [[0, 0], [startAt - 0.25, 0.9], [startAt, 0]])}</circle>`);
+
+  // the transcript, typed as it is heard
+  L.forEach(([who, s, t0], i) => {
+    const y = 268 + i * 30, ai = who === "AI";
+    const ty = typed(`k${i}`, 404, y, `<tspan fill="${ai ? t.fg : t.fg2}">${esc(s)}</tspan>`, s.length, T, t0, step(who), 13);
+    defs.push(ty.def);
+    g.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [t0 - 0.15, 1], [end, 0]], true)}${text(360, y, who, "m", label11(t, ai ? t.accentText : t.fg3))}</g>`,
+      `<g>${anim("opacity", T, [[0, 1], [end, 0]], true)}${ty.el}</g>`);
+  });
+  g.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [endAt + 0.2, 0], [endAt + 0.45, 1], [end, 1], [end + 0.3, 0]])}<text x="360" y="420" class="m" font-size="12" xml:space="preserve"><tspan fill="${t.accentText}" font-weight="700">✓ </tspan><tspan fill="${t.fg2}">call ended · a summary goes to Sohaib</tspan></text></g>`);
+
+  // the call to action
+  g.push(`<rect x="48" y="460" width="212" height="44" rx="8" fill="${t.accent}"/>${text(68, 487, "Start a voice call ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`,
+    text(276, 487, "mrkatha.github.io/talk · uses your microphone · free", "m", `font-size="12" fill="${t.fg2}"`));
+  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative call · the real one is a Vapi voice agent")];
+  return svg(W, H, t, body.join("\n"), { title: "Talk to my AI: a voice assistant in your browser at mrkatha.github.io/talk that knows my work and tells you how I would approach your project. Click to start a call." });
+}
+
 // ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
 async function writeWorkBlock(work) {
   const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
@@ -1209,6 +1280,7 @@ async function main() {
     if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
     files[`book-${name}.svg`] = book(t, slots);
     files[`ask-${name}.svg`] = ask(t);
+    files[`talk-${name}.svg`] = talk(t);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
