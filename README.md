@@ -29,6 +29,26 @@
   <a href="https://cuneihire.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-cuneihire-dark.svg"><img alt="CuneiHire, founder: private AI recruitment platforms. Your brand, your server, AI in every step. cuneihire.com" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-cuneihire-light.svg" width="32%"></picture></a>
 </p>
 
+<a href="https://konekt.so"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg">
+  <img alt="Konekt, animated: one campaign spreads across five LinkedIn accounts, each with its own limits and IP, and every reply lands in one master inbox." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%">
+</picture></a>
+
+<a href="https://cuneihive.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg">
+  <img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead, books a site visit and logs the call to the CRM, with a live waveform and transcript." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%">
+</picture></a>
+
+<a href="https://cuneihire.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-dark.svg">
+  <img alt="CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-light.svg" width="100%">
+</picture></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/session-dark.svg">
+  <img alt="A Claude Code session, replayed: one prompt becomes a planned, written, tested, documented and deployed voice agent." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/session-light.svg" width="100%">
+</picture>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-dark.svg">
   <img alt="How I build: Idea, then Claude Code with skills, memory and docs, then GitHub Actions, then Vercel and DigitalOcean, then live." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-light.svg" width="100%">

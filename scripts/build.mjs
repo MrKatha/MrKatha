@@ -472,6 +472,281 @@ function system(t) {
   return svg(W, H, t, out.join("\n"), { title: "How I build: Idea, Claude Code with skills, memory and docs, GitHub Actions, Vercel and DigitalOcean, live" });
 }
 
+// ---------------------------------------------------------------- shared animation parts
+// Every loop below is SMIL with a fixed period T (seconds). Points are [second, value].
+function anim(attr, T, pts, discrete = false) {
+  const p = pts.map(([s, v]) => [s, v]).sort((a, b) => a[0] - b[0]);
+  if (p[0][0] > 0) p.unshift([0, p[0][1]]);
+  const keys = [], vals = [];
+  for (const [s, v] of p) {
+    let k = Math.round(Math.min(1, Math.max(0, s / T)) * 10000) / 10000;
+    if (keys.length && k <= keys[keys.length - 1]) k = Math.round((keys[keys.length - 1] + 0.0001) * 10000) / 10000;
+    if (k > 1) break;
+    keys.push(k); vals.push(v);
+  }
+  if (!discrete && keys[keys.length - 1] < 1) { keys.push(1); vals.push(vals[vals.length - 1]); }
+  return `<animate attributeName="${attr}" dur="${T}s" repeatCount="indefinite"${discrete ? ` calcMode="discrete"` : ""} keyTimes="${keys.join(";")}" values="${vals.join(";")}"/>`;
+}
+// a signal dot that travels a path between second a and second b of the loop
+function dot(T, path, a, b, fill, r = 3.5) {
+  const ka = (a / T).toFixed(4), kb = (b / T).toFixed(4);
+  return `<circle r="${r}" fill="${fill}" opacity="0"><animateMotion dur="${T}s" repeatCount="indefinite" path="${path}" calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;${ka};${kb};1" keySplines="0 0 1 1;${EASE};0 0 1 1"/>${anim("opacity", T, [[0, 0], [a, 0], [a + 0.06, 1], [b - 0.06, 1], [b, 0]])}</circle>`;
+}
+// monospace text that types itself out, one character per step, starting at second t0
+function typed(id, x, y, inner, len, T, t0, step, size) {
+  const cw = size * 0.6, pts = [[0, 0], [t0, 0]];
+  for (let c = 1; c <= len; c++) pts.push([t0 + c * step, r1(c * cw + 2)]);
+  return {
+    def: `<clipPath id="${id}"><rect x="${x - 1}" y="${y - size - 4}" width="0" height="${size * 1.8}">${anim("width", T, pts, true)}</rect></clipPath>`,
+    el: `<text x="${x}" y="${y}" class="m" font-size="${size}" clip-path="url(#${id})" xml:space="preserve">${inner}</text>`,
+  };
+}
+// visible (discrete) from second a until second b
+const during = (T, a, b) => anim("opacity", T, a <= 0 ? [[0, 1], [b, 0]] : [[0, 0], [a, 1], [b, 0]], true);
+// seeded random, so the daily build writes the same file when nothing changed
+function rng(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
+const label11 = (t, fill) => `font-size="11" font-weight="700" letter-spacing="1.5" fill="${fill}"`;
+function liveTag(t, label) {
+  const w = label.length * 6.6 + (label.length - 1) * 1.5;
+  return `<circle class="pulse" cx="${r1(W - 48 - w - 12)}" cy="68" r="4" fill="${t.accent}"/>${text(W - 48, 72, label, "m", `${label11(t, t.fg2)} text-anchor="end"`)}`;
+}
+function panelHead(t, label, title, sub, tag) {
+  return [
+    `<g class="e">${text(48, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${tag ? liveTag(t, tag) : ""}</g>`,
+    `<g class="e" ${delay(60)}>${text(48, 112, title, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`)}</g>`,
+    `<g class="e" ${delay(120)}>${sub.map((l, i) => text(48, 142 + i * 22, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}</g>`,
+  ].join("\n");
+}
+const dotted = (t, d) => `<path d="${d}" fill="none" stroke="${t.fg3}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 6"/>`;
+const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`);
+
+// ---------------------------------------------------------------- 9. Konekt: every account as one
+function konekt(t) {
+  const H = 444, T = 9, hold = 8.3;
+  const out = [panelHead(t, "KONEKT · CO-FOUNDER", "Every LinkedIn account, run as one",
+    ["One campaign spread across every account. Each account keeps its", "own limits and a dedicated IP. Every reply lands in one inbox."], "LIVE")];
+  const defs = [], lines = [], dots = [], boxes = [];
+  const rows = [0, 1, 2, 3, 4].map((i) => 228 + i * 36);
+  const C = { x: 48, y: 256, w: 168, h: 88 }, cy = 300;
+  const A = { x: 288, w: 248 };
+  const I = { x: 584, y: 214, w: 208, h: 172 };
+  const fan = rows.map((ry) => `M${C.x + C.w},${cy} C${C.x + C.w + 40},${cy} ${A.x - 40},${ry} ${A.x},${ry}`);
+  const back = rows.map((ry) => `M${A.x + A.w},${ry} L${I.x},${ry}`);
+  [...fan, ...back].forEach((d) => lines.push(dotted(t, d)));
+
+  // sends: three waves, each spread across every account
+  const waves = [0.4, 3.4, 6.4], travel = 0.7, sends = [], arrivals = rows.map(() => []);
+  waves.forEach((w0) => rows.forEach((_, i) => {
+    const a = w0 + i * 0.1, b = a + travel;
+    sends.push(a); arrivals[i].push(b);
+    dots.push(dot(T, fan[i], a, b, t.accent));
+  }));
+  // replies: one per account, all landing in the master inbox
+  const order = [2, 0, 4, 1, 3];
+  const msgs = ["Sounds good, Tue?", "Send me the deck.", "Not now. Try Q1.", "Yes, let's talk.", "Who else uses it?"];
+  const replyAt = [1.6, 2.9, 4.2, 5.5, 6.8], rt = 0.45, landed = replyAt.map((s) => s + rt);
+  order.forEach((acc, k) => dots.push(dot(T, back[acc], replyAt[k], landed[k], t.fg2)));
+
+  // campaign
+  sends.sort((a, b) => a - b);
+  defs.push(`<clipPath id="cbar"><rect x="${C.x + 16}" y="${C.y + 56}" width="0" height="22">${anim("width", T, [[0, 0], ...sends.map((s, i) => [s, r1((i + 1) * 7.2)])], true)}</rect></clipPath>`);
+  boxes.push(`<g class="e" ${delay(160)}><rect x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" rx="12" fill="${t.surface}" stroke="${t.line}"/>
+${text(C.x + 16, C.y + 26, "ONE CAMPAIGN", "m", label11(t, t.fg3))}
+${text(C.x + 16, C.y + 50, "5 accounts", "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}
+${text(C.x + 16, C.y + 72, "░".repeat(sends.length), "m", `font-size="12" fill="${t.fg3}"`)}
+${text(C.x + 16, C.y + 72, "█".repeat(sends.length), "m", `font-size="12" fill="${t.accent}" clip-path="url(#cbar)"`)}</g>`);
+
+  // accounts, each with its own limits and IP
+  boxes.push(`<g class="e" ${delay(180)}>${text(A.x + 26, 200, "ACCOUNT", "m", label11(t, t.fg3))}${text(A.x + 112, 200, "LIMITS", "m", label11(t, t.fg3))}${text(A.x + A.w - 12, 200, "OWN IP", "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
+  rows.forEach((ry, i) => {
+    const n = String(i + 1).padStart(2, "0"), x = A.x;
+    const flash = [[0, t.fg3]];
+    arrivals[i].forEach((s) => flash.push([s, t.accent], [s + 0.35, t.fg3]));
+    const rs = replyAt[order.indexOf(i)];
+    flash.push([rs, t.fg], [rs + 0.35, t.fg3]);
+    defs.push(`<clipPath id="lim${i}"><rect x="${x + 112}" y="${ry - 14}" width="0" height="22">${anim("width", T, [[0, 0], ...arrivals[i].map((s, k) => [s, r1((k + 1) * 7.2)])], true)}</rect></clipPath>`);
+    boxes.push(`<g class="e" ${delay(200 + i * 40)}><rect x="${x}" y="${ry - 14}" width="${A.w}" height="28" rx="8" fill="${t.surface}" stroke="${t.line}"/>
+<circle cx="${x + 14}" cy="${ry}" r="3.5" fill="${t.fg3}">${anim("fill", T, flash, true)}</circle>
+${text(x + 26, ry + 4, `account ${n}`, "m", `font-size="12" fill="${t.fg}"`)}
+${text(x + 112, ry + 4, "░░░░░", "m", `font-size="12" fill="${t.fg3}"`)}
+${text(x + 112, ry + 4, "█████", "m", `font-size="12" fill="${t.fg2}" clip-path="url(#lim${i})"`)}
+${text(x + A.w - 12, ry + 4, `IP ${n}`, "m", `font-size="12" text-anchor="end" fill="${t.fg3}"`)}</g>`);
+  });
+
+  // master inbox
+  const ib = [`<rect x="${I.x}" y="${I.y}" width="${I.w}" height="${I.h}" rx="12" fill="${t.surface}" stroke="${t.line}"/>`,
+    text(I.x + 16, I.y + 24, "MASTER INBOX", "m", label11(t, t.accentText)),
+    `<line x1="${I.x}" y1="${I.y + 36}" x2="${I.x + I.w}" y2="${I.y + 36}" stroke="${t.line}"/>`];
+  const cnt = (s, fill) => text(I.x + I.w - 16, I.y + 24, s, "m", `font-size="11" text-anchor="end" fill="${fill}"`);
+  ib.push(`<g>${anim("opacity", T, [[0, 1], [landed[0], 0], [hold + 0.3, 1]], true)}${cnt("0 replies", t.fg3)}</g>`);
+  landed.forEach((s, k) => ib.push(`<g opacity="0">${during(T, s, k < 4 ? landed[k + 1] : hold + 0.3)}${cnt(`${k + 1} ${k ? "replies" : "reply"}`, t.fg)}</g>`));
+  order.forEach((acc, k) => {
+    const y = I.y + 58 + k * 24, s = landed[k];
+    const k1 = (s / T).toFixed(4), k2 = ((s + 0.25) / T).toFixed(4);
+    ib.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [s, 0], [s + 0.2, 1], [hold, 1], [hold + 0.3, 0]])}<animateTransform attributeName="transform" type="translate" dur="${T}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;${k1};${k2};1" values="0 8;0 8;0 0;0 0" keySplines="0 0 1 1;${EASE_IN};0 0 1 1"/><text x="${I.x + 16}" y="${y}" class="m" font-size="12" xml:space="preserve"><tspan fill="${t.accentText}">↩</tspan><tspan fill="${t.fg3}"> ${String(acc + 1).padStart(2, "0")} </tspan><tspan fill="${t.fg}">${esc(msgs[k])}</tspan></text></g>`);
+  });
+  boxes.push(`<g class="e" ${delay(420)}>${ib.join("\n")}</g>`);
+
+  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(200)}>${lines.join("")}</g>`, dots.join("\n"), boxes.join("\n"),
+    caption(t, H, "works with ChatGPT, Claude, Cursor and Grok · konekt.so")];
+  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each with its own limits and IP, every reply in one master inbox" });
+}
+
+// ---------------------------------------------------------------- 10. Cuneihive: a voice agent on a call
+function voice(t) {
+  const H = 460, T = 14, hold = 13.2, sysAt = 10.1;
+  const out = [panelHead(t, "CUNEIHIVE · VOICE AI", "An agent that picks up the phone",
+    ["It answers questions, qualifies the lead, books the visit", "and logs every call to the CRM, day or night."], "DEMO CALL")];
+  const defs = [], g = [], tr = [];
+  const L = [
+    ["AI", "Hi, thanks for calling. How can I help?", 0.8],
+    ["CALLER", "Do you do kitchen remodels?", 2.3],
+    ["AI", "We do. Roughly how big is the kitchen?", 3.6],
+    ["CALLER", "About 200 square feet.", 5.0],
+    ["AI", "Good fit. Free site visit Thursday at 10?", 6.1],
+    ["CALLER", "Perfect, book it.", 7.6],
+    ["AI", "Booked. A text confirmation is on its way.", 8.5],
+  ];
+  const step = (who) => (who === "AI" ? 0.028 : 0.034);
+  const segs = L.map(([who, s, t0]) => ({ who, t0, t1: t0 + s.length * step(who) + 0.1 }));
+
+  // transcript
+  L.forEach(([who, s, t0], i) => {
+    const y = 224 + i * 26, ai = who === "AI";
+    const ty = typed(`v${i}`, 440, y, `<tspan fill="${ai ? t.fg : t.fg2}">${esc(s)}</tspan>`, s.length, T, t0, step(who), 13);
+    defs.push(ty.def);
+    tr.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [t0 - 0.15, 1]], true)}${text(360, y, who, "m", label11(t, ai ? t.accentText : t.fg3))}</g>`, ty.el);
+  });
+  tr.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [sysAt, 0], [sysAt + 0.25, 1]])}<text x="360" y="410" class="m" font-size="12" xml:space="preserve"><tspan fill="${t.accentText}" font-weight="700">✓ </tspan><tspan fill="${t.fg2}">lead qualified · visit booked · call logged to CRM</tspan></text></g>`);
+  g.push(`<g>${anim("opacity", T, [[0, 1], [hold, 1], [hold + 0.4, 0]])}${tr.join("\n")}</g>`);
+
+  // the phone card: timer, a dot-matrix waveform, who is talking, where the call is
+  const card = [`<rect x="48" y="196" width="280" height="220" rx="12" fill="${t.surface}" stroke="${t.line}"/>`,
+    `<circle class="pulse" cx="66" cy="220" r="4" fill="${t.accent}"/>`, text(78, 224, "ON CALL", "m", label11(t, t.fg2))];
+  for (let s = 0; s < T; s++) card.push(`<g opacity="${s ? 0 : 1}">${during(T, s, s + 1)}${text(312, 224, `00:${String(s).padStart(2, "0")}`, "m", `font-size="13" text-anchor="end" fill="${t.fg}"`)}</g>`);
+  const cyW = 292, cols = 29, x0 = 76;
+  [["dA", t.accent], ["dC", t.fg2], ["dI", t.fg3]].forEach(([id, c]) =>
+    defs.push(`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="4" height="4" rx="1" fill="${c}"/></pattern>`));
+  const rand = rng(7);
+  const wave = (pat, maxL) => {
+    const colsOut = [];
+    for (let i = 0; i < cols; i++) {
+      const env = Math.pow(Math.sin((Math.PI * (i + 0.5)) / cols), 0.7);
+      const lv = Array.from({ length: 8 }, () => Math.round(env * maxL * (0.2 + 0.8 * rand())));
+      colsOut.push(`<rect x="${x0 + i * 8 - 4}" width="8" y="${cyW - 4 - 8 * lv[0]}" height="${8 + 16 * lv[0]}" fill="url(#${pat})"><animate attributeName="y" dur="0.96s" repeatCount="indefinite" calcMode="discrete" values="${lv.map((l) => cyW - 4 - 8 * l).join(";")}"/><animate attributeName="height" dur="0.96s" repeatCount="indefinite" calcMode="discrete" values="${lv.map((l) => 8 + 16 * l).join(";")}"/></rect>`);
+    }
+    return colsOut.join("");
+  };
+  const vis = (who) => { const p = [[0, 0]]; segs.filter((s) => s.who === who).forEach((s) => p.push([s.t0, 1], [s.t1, 0])); return anim("opacity", T, p, true); };
+  const idle = () => { const p = [[0, 1]]; segs.forEach((s) => p.push([s.t0, 0], [s.t1, 1])); return anim("opacity", T, p, true); };
+  card.push(`<g>${idle()}<rect x="${x0 - 4}" y="${cyW - 4}" width="${cols * 8}" height="8" fill="url(#dI)"/>${text(188, 356, "LISTENING", "m", `${label11(t, t.fg3)} text-anchor="middle"`)}</g>`);
+  card.push(`<g opacity="0">${vis("AI")}${wave("dA", 5)}${text(188, 356, "AI AGENT", "m", `${label11(t, t.accentText)} text-anchor="middle"`)}</g>`);
+  card.push(`<g opacity="0">${vis("CALLER")}${wave("dC", 4)}${text(188, 356, "CALLER", "m", `${label11(t, t.fg2)} text-anchor="middle"`)}</g>`);
+  [["ANSWER", 0.8], ["QUALIFY", 6.1], ["BOOK", 8.5], ["LOG", sysAt]].forEach(([lab, at], i) => {
+    const x = 64 + i * 64, y = 372;
+    card.push(`<rect x="${x}" y="${y}" width="56" height="28" rx="8" fill="none" stroke="${t.line}"/>${text(x + 28, y + 18, lab, "m", `font-size="11" font-weight="700" text-anchor="middle" fill="${t.fg3}"`)}`);
+    card.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [at, 1], [hold + 0.4, 0]], true)}<rect x="${x}" y="${y}" width="56" height="28" rx="8" fill="${t.accent}"/>${text(x + 28, y + 18, lab, "m", `font-size="11" font-weight="700" text-anchor="middle" fill="${t.onAccent}"`)}</g>`);
+  });
+  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="e" ${delay(160)}>${card.join("\n")}</g>`, g.join("\n"),
+    caption(t, H, "a demo call · cuneihive.com")];
+  return svg(W, H, t, body.join("\n"), { title: "Cuneihive voice AI: a demo call where the agent answers, qualifies the lead, books a visit and logs the call", fonts: "IM" });
+}
+
+// ---------------------------------------------------------------- 11. CuneiHire: applicants to hires
+function cuneihire(t) {
+  const H = 440, T = 12, hold = 11.3;
+  const out = [panelHead(t, "CUNEIHIRE · FOUNDER", "Your own AI recruitment platform",
+    ["We build, deploy and run it for you: your brand, your own", "server and database, and AI in every step of the hire."], "LIVE")];
+  const stages = ["APPLY", "AI SCREEN", "SHORTLIST", "INTERVIEW", "OFFER", "ONBOARD"];
+  const xs = stages.map((_, i) => 48 + 124 * (i + 0.5));
+  const lanes = [0, 1, 2, 3, 4].map((j) => 248 + j * 24);
+  const v = 124 / 0.8, x0 = 56;
+  const stops = [1, 3, 1, 2, 5, 1, 4, 1, 2, 3, 1, 5, 2, 1];
+  const g = [], cand = [];
+  // the board
+  g.push(`<rect x="${xs[1] - 30}" y="228" width="60" height="132" rx="8" fill="${t.accent}" opacity=".08"/>`);
+  lanes.forEach((y) => g.push(dotted(t, `M${x0},${y} L${W - 56},${y}`)));
+  xs.forEach((x) => g.push(`<line x1="${x}" y1="232" x2="${x}" y2="356" stroke="${t.line}" stroke-width="1.5"/>`));
+  g.push(`<rect x="${xs[1] - 22}" width="44" height="2" rx="1" fill="${t.accent}" y="236"><animate attributeName="y" values="236;352;236" dur="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="${EASE};${EASE}"/></rect>`);
+  stages.forEach((s, i) => g.push(text(xs[i], 212, s, "m", `${label11(t, i === 1 ? t.accentText : t.fg2)} text-anchor="middle"`)));
+  // candidates move along the lanes; most stop at a stage, a few are hired
+  const passed = stages.map(() => []);
+  stops.forEach((s, c) => {
+    const lane = lanes[c % lanes.length], b = 0.3 + c * 0.55, end = xs[s], arr = b + (end - x0) / v;
+    for (let k = 0; k <= s; k++) passed[k].push(b + (xs[k] - x0) / v);
+    const hired = s === stages.length - 1;
+    const fade = hired ? [[0, 0], [b, 0], [b + 0.15, 1], [hold, 1], [hold + 0.3, 0]] : [[0, 0], [b, 0], [b + 0.15, 1], [arr, 1], [arr + 0.5, 0]];
+    cand.push(`<circle r="5" fill="${t.fg2}" opacity="0"><animateMotion dur="${T}s" repeatCount="indefinite" path="M${x0},${lane} L${end},${lane}" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${(b / T).toFixed(4)};${(arr / T).toFixed(4)};1"/>${anim("opacity", T, fade)}${anim("fill", T, [[0, t.fg2], [arr, hired ? t.accent : t.fg3]], true)}</circle>`);
+    if (hired) cand.push(`<circle cx="${end}" cy="${lane}" r="5" fill="none" stroke="${t.accent}" stroke-width="1.5" opacity="0">${anim("r", T, [[0, 5], [arr, 5], [arr + 0.7, 18]])}${anim("opacity", T, [[0, 0], [arr, 0], [arr + 0.01, 0.9], [arr + 0.7, 0]])}</circle>`);
+  });
+  // live counters under each stage
+  const counters = [];
+  stages.forEach((_, k) => {
+    const ts = passed[k].sort((a, b) => a - b);
+    const num = (s, fill) => text(xs[k], 388, s, "m", `font-size="15" font-weight="700" text-anchor="middle" fill="${fill}"`);
+    counters.push(`<g>${anim("opacity", T, [[0, 1], [ts[0], 0], [hold + 0.3, 1]], true)}${num("0", t.fg3)}</g>`);
+    ts.forEach((s, n) => counters.push(`<g opacity="0">${during(T, s, n + 1 < ts.length ? ts[n + 1] : hold + 0.3)}${num(String(n + 1), k === stages.length - 1 ? t.accentText : t.fg)}</g>`));
+  });
+  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, cand.join("\n"), `<g class="f" ${delay(240)}>${counters.join("\n")}</g>`,
+    caption(t, H, "an illustrative flow · cuneihire.com")];
+  return svg(W, H, t, body.join("\n"), { title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
+}
+
+// ---------------------------------------------------------------- 12. a Claude Code session, replayed
+function session(t) {
+  const H = 512, T = 16, hold = 15.2;
+  const out = [];
+  out.push(`<line x1="0" y1="48" x2="${W}" y2="48" stroke="${t.line}"/>`);
+  [24, 44, 64].forEach((x) => out.push(`<circle cx="${x}" cy="24" r="6" fill="none" stroke="${t.fg3}" stroke-width="1.5"/>`));
+  out.push(text(W / 2, 29, "claude · ~/cuneihive/voice-agent", "m", `font-size="13" text-anchor="middle" fill="${t.fg2}"`));
+  out.push(text(W - 24, 29, "a typical session, replayed", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
+  out.push(`<g class="e" ${delay(60)}><rect x="32" y="72" width="400" height="64" rx="8" fill="none" stroke="${t.accent}" stroke-width="1.5"/>
+${text(48, 99, "✶", "m", `font-size="15" fill="${t.accent}"`)}${text(68, 98, "Welcome to Claude Code", "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}
+${text(68, 120, "cwd: ~/cuneihive/voice-agent", "m", `font-size="12" fill="${t.fg3}"`)}</g>`);
+
+  const defs = [], run = [];
+  const prompt = "add a voice agent that books visits into the CRM";
+  const p = typed("pr", 52, 172, `<tspan fill="${t.fg}">${esc(prompt)}</tspan>`, prompt.length, T, 0.6, 0.04, 13);
+  defs.push(p.def);
+  run.push(text(32, 172, ">", "m", `font-size="13" font-weight="700" fill="${t.accentText}"`), p.el);
+  const tools = [
+    ["Read", "docs/memory.md · skills/voice-ai", "context loaded", 4.0],
+    ["Plan", "webhook → agent → calendar → CRM", "4 steps", 4.8],
+    ["Write", "src/voice/agent.ts", "+184 lines", 5.6],
+    ["Write", "src/voice/booking.ts", "+96 lines", 6.3],
+    ["Bash", "npm test", "✓ 14 passed", 7.0, 8.0],
+    ["Update", "docs/public/voice.md", "docs current", 8.4],
+    ["Bash", "vercel deploy --prod", "✓ live", 9.0, 10.0],
+  ];
+  tools.forEach(([verb, what, result, at, doneAt], i) => {
+    const y = 212 + i * 24, done = doneAt || at + 0.35;
+    const res = (s, fill) => text(W - 32, y, s, "m", `font-size="13" text-anchor="end" fill="${fill}"`);
+    run.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [at, 0], [at + 0.15, 1]])}
+<circle cx="37" cy="${y - 4}" r="4" fill="${t.fg3}">${anim("fill", T, [[0, t.fg3], [done, t.accent]], true)}</circle>
+${text(50, y, verb, "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}${text(108, y, what, "m", `font-size="13" fill="${t.fg2}"`)}
+${doneAt ? `<g>${during(T, 0, doneAt)}${res("running…", t.fg3)}</g>` : ""}<g opacity="0">${anim("opacity", T, [[0, 0], [done, 1]], true)}${res(result, result.startsWith("✓") ? t.accentText : t.fg3)}</g></g>`);
+  });
+  run.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [10.6, 0], [10.8, 1]])}<text x="32" y="392" class="m" font-size="13" xml:space="preserve"><tspan fill="${t.accentText}" font-weight="700">✓</tspan><tspan fill="${t.fg}">  Shipped. It answers, qualifies, books and logs every call.</tspan></text></g>`);
+
+  // the status line with Claude Code's spinner while it works
+  const glyphs = ["·", "•", "✶", "✶", "•", "·"];
+  const spin = glyphs.map((c, j) => {
+    const a = (j / glyphs.length).toFixed(4), b = ((j + 1) / glyphs.length).toFixed(4);
+    const keys = j === 0 ? `0;${b}` : j === glyphs.length - 1 ? `0;${a}` : `0;${a};${b}`;
+    const vals = j === 0 ? "1;0" : j === glyphs.length - 1 ? "0;1" : "0;1;0";
+    return `<text x="32" y="432" class="m" font-size="15" fill="${t.accent}" opacity="${j ? 0 : 1}">${c}<animate attributeName="opacity" dur="0.9s" repeatCount="indefinite" calcMode="discrete" keyTimes="${keys}" values="${vals}"/></text>`;
+  }).join("");
+  const verbs = [["Thinking…", 2.7, 4.8], ["Writing…", 4.8, 7.0], ["Testing…", 7.0, 8.4], ["Documenting…", 8.4, 9.0], ["Deploying…", 9.0, 10.3]];
+  const status = verbs.map(([w, a, b]) => `<g opacity="0">${during(T, a, b)}${text(52, 431, w, "m", `font-size="13" fill="${t.accentText}"`)}${text(r1(52 + (w.length + 1) * 7.8), 431, "(esc to interrupt)", "m", `font-size="12" fill="${t.fg3}"`)}</g>`).join("");
+  run.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [2.7, 1], [10.3, 0]], true)}${spin}${status}</g>`);
+
+  out.push(`<defs>${defs.join("")}</defs>`);
+  out.push(`<g>${anim("opacity", T, [[0, 1], [hold, 1], [hold + 0.4, 0]])}${run.join("\n")}</g>`);
+  out.push(`<rect x="32" y="452" width="${W - 64}" height="36" rx="8" fill="none" stroke="${t.line}"/>${text(48, 475, ">", "m", `font-size="13" fill="${t.fg3}"`)}`);
+  out.push(`<rect x="64" y="463" width="8" height="16" fill="${t.fg2}"><animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="discrete" values="1;0"/></rect>`);
+  return svg(W, H, t, out.join("\n"), { title: "A Claude Code session, replayed: from one prompt to a tested, documented, deployed voice agent", fonts: "M" });
+}
+
 // ---------------------------------------------------------------- 7. stack grid
 async function stack(t) {
   const cols = 10, cellW = (W - 64) / cols, top = 108, rowH = 88;
@@ -512,6 +787,10 @@ async function main() {
     files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii);
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
+    files[`konekt-${name}.svg`] = konekt(t);
+    files[`voice-${name}.svg`] = voice(t);
+    files[`cuneihire-${name}.svg`] = cuneihire(t);
+    files[`session-${name}.svg`] = session(t);
     files[`stack-${name}.svg`] = await stack(t);
     files[`footer-${name}.svg`] = footer(t);
     for (const v of VENTURES) files[`card-${v.id}-${name}.svg`] = venture(v, t);
