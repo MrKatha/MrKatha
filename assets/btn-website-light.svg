@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="152" height="48" viewBox="0 0 152 48" role="img" aria-label="Website">
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="44" viewBox="0 0 113 44" role="img" aria-label="Website">
 <title>Website</title>
-<style>.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}</style>
-<rect x=".5" y=".5" width="151" height="47" rx="8" fill="#FFFFFF" stroke="#E5E5E5"/>
+<style>.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.pulse{animation:pulse 1.6s cubic-bezier(.4,0,.2,1) infinite alternate}@keyframes pulse{from{opacity:1}to{opacity:.35}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x=".5" y=".5" width="112" height="43" rx="8" fill="#FFFFFF" stroke="#E5E5E5"/>
 
-<text x="20" y="29" class="s" font-size="15" font-weight="600" fill="#0A0A0A">Website</text>
-<text x="132" y="29" class="s" font-size="15" font-weight="600" text-anchor="end" fill="#525252">↗</text>
+<text x="16" y="27" class="s" font-size="14" font-weight="600" fill="#0A0A0A">Website</text>
+<text x="97" y="27" class="s" font-size="14" font-weight="600" text-anchor="end" fill="#525252">↗</text>
 </svg>

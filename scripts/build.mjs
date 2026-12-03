@@ -45,14 +45,6 @@ const PROFILE = {
   ],
   web: "msa.cuneihive.com",
 };
-const VENTURES = [
-  { id: "konekt", name: "Konekt", role: "CO-FOUNDER", url: "konekt.so",
-    text: ["LinkedIn outreach for teams", "and agencies. Every account,", "one campaign, one inbox."] },
-  { id: "cuneihive", name: "Cuneihive", role: "FOUNDER", url: "cuneihive.com",
-    text: ["AI consulting and delivery.", "Agents, voice AI and", "automation for real business."] },
-  { id: "cuneihire", name: "CuneiHire", role: "FOUNDER", url: "cuneihire.com",
-    text: ["Private AI recruitment", "platforms. Your brand, your", "server, AI in every step."] },
-];
 const STACK = [
   ["typescript", "TypeScript"], ["javascript", "JavaScript"], ["python", "Python"], ["nextdotjs", "Next.js"],
   ["react", "React"], ["nodedotjs", "Node.js"], ["tailwindcss", "Tailwind"], ["fastapi", "FastAPI"],
@@ -61,12 +53,17 @@ const STACK = [
   ["docker", "Docker"], ["vercel", "Vercel"], ["digitalocean", "DigitalOcean"], ["githubactions", "Actions"],
 ];
 const LINKS = [
-  { id: "konekt", label: "Konekt", primary: true },
+  { id: "book", label: "Book a call", primary: true },
+  { id: "konekt", label: "Konekt" },
   { id: "cuneihive", label: "Cuneihive" },
   { id: "cuneihire", label: "CuneiHire" },
   { id: "website", label: "Website" },
   { id: "linkedin", label: "LinkedIn" },
 ];
+// Cal ID event type made for visitors from GitHub (hidden on the public Cal ID page)
+const CAL = { eventTypeId: 126870, url: "https://cal.id/mrkatha/github", short: "cal.id/mrkatha/github" };
+// companies whose UMS projects may appear here (client companies only with his word)
+const OWN = new Set(["cuneihive", "cuneihire", "mr-katha", "konekt"]);
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -281,21 +278,23 @@ ${phrases.join("\n")}
 
 // ---------------------------------------------------------------- 2. link buttons
 function button(link, t) {
-  const w = 152, h = 48;
-  const fill = link.primary ? t.fg : t.surface, color = link.primary ? t.bg : t.fg, stroke = link.primary ? t.fg : t.line;
+  // width follows the label (system font, about 8.4 px a character at 14 px); one orange button, the rest plain
+  const h = 44, p = link.primary, lx = p ? 30 : 16;
+  const w = Math.round(lx + link.label.length * 8.4 + 38);
+  const fill = p ? t.accent : t.surface, color = p ? t.onAccent : t.fg, stroke = p ? t.accent : t.line;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(link.label)}">
 <title>${esc(link.label)}</title>
-<style>.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}</style>
+<style>.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.pulse{animation:pulse 1.6s cubic-bezier(.4,0,.2,1) infinite alternate}@keyframes pulse{from{opacity:1}to{opacity:.35}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="8" fill="${fill}" stroke="${stroke}"/>
-${link.primary ? `<circle cx="22" cy="24" r="4" fill="${t.accent}"/>` : ""}
-<text x="${link.primary ? 34 : 20}" y="29" class="s" font-size="15" font-weight="600" fill="${color}">${esc(link.label)}</text>
-<text x="${w - 20}" y="29" class="s" font-size="15" font-weight="600" text-anchor="end" fill="${link.primary ? t.accent : t.fg2}">↗</text>
+${p ? `<circle class="pulse" cx="17" cy="22" r="4" fill="${t.onAccent}"/>` : ""}
+<text x="${lx}" y="27" class="s" font-size="14" font-weight="600" fill="${color}">${esc(link.label)}</text>
+<text x="${w - 16}" y="27" class="s" font-size="14" font-weight="600" text-anchor="end" fill="${p ? t.onAccent : t.fg2}">↗</text>
 </svg>
 `;
 }
 
 // ---------------------------------------------------------------- 3. neofetch
-function neofetch(t, s, ascii) {
+function neofetch(t, s, ascii, wave = [], now = "") {
   const rows = ascii.trimEnd().split("\n");
   const lh = 20, x0 = 392, top = 88;
   const KEY = 13;
@@ -308,6 +307,7 @@ function neofetch(t, s, ascii) {
   kv("", "Solution Consultant");
   kv("Founder", "Cuneihive · CuneiHire");
   kv("Co-founder", "Konekt");
+  if (now) kv("Building", now);
   kv("Location", "Islamabad, Pakistan");
   kv("Uptime", uptime(s.createdAt));
   kv("IDE", "Claude Code");
@@ -319,6 +319,7 @@ function neofetch(t, s, ascii) {
   kv("Web", PROFILE.web);
   kv("LinkedIn", "in/mrkatha");
   kv("Konekt", "konekt.so");
+  kv("Book", CAL.short);
   rule("GitHub");
   if (s.repos) kv("Repos", `${fmt(s.repos)} (${fmt(s.privateRepos)} private)`);
   if (s.commitsThisYear) kv("Commits", `${fmt(s.commitsThisYear)} in ${s.commitsYear}`);
@@ -342,8 +343,15 @@ function neofetch(t, s, ascii) {
   const top0 = r1(ay - 40), bottom0 = r1(ay + ah + 12);
   out.push(`<defs><clipPath id="reveal"><rect x="24" y="${r1(ay - 2)}" width="360" height="0"><animate attributeName="height" begin="0.2s" dur="1.2s" fill="freeze" calcMode="discrete" values="0;${printed.join(";")}"/></rect></clipPath>
 <clipPath id="scan"><rect x="24" y="${top0}" width="360" height="30"><animate attributeName="y" begin="1.6s" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;1" values="${top0};${bottom0};${bottom0}" keySplines="${EASE};0 0 1 1"/></rect></clipPath></defs>`);
-  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${portrait}</text></g>`);
-  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${portrait}</text></g>`);
+  // a raised hand beside the face waves hello twice every 6 s (three frames from scripts/make-wave.py)
+  const swing = [[0, 0], [0.25, 1], [0.5, 2], [0.75, 1], [1, 0], [1.25, 1], [1.5, 2], [1.75, 1]];
+  const hand = (fill, weight = "") => wave.map((fr, k) => {
+    const sp = fr.split("\n").map((r, i) => (r.trim() ? `<tspan x="32" y="${r1(ay + 10 + i * 12)}">${esc(r)}</tspan>` : "")).join("");
+    const a = anim("opacity", 6, swing.map(([sec, f]) => [sec, f === k ? 1 : 0]), true).replace("<animate ", '<animate begin="1.6s" ');
+    return `<g opacity="${k === 1 ? 1 : 0}">${a}<text class="m" font-size="10" fill="${fill}"${weight} xml:space="preserve">${sp}</text></g>`;
+  }).join("");
+  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${portrait}</text>${hand("url(#pg)")}</g>`);
+  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${portrait}</text>${hand(t.accent, ' font-weight="800"')}</g>`);
 
   // info lines
   lines.forEach((l, i) => {
@@ -362,8 +370,8 @@ function neofetch(t, s, ascii) {
     }
   });
   const upd = new Date(s.updated || Date.now()).toISOString().slice(0, 10);
-  out.push(text(W - 32, H - 24, `updated ${upd} · refreshed daily by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
-  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card: role, ventures, stack and live GitHub stats", fonts: "M" });
+  out.push(text(W - 32, H - 24, `updated ${upd} · refreshed every 4 hours by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
+  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with a waving ASCII portrait: role, ventures, what I am building, stack and live GitHub stats", fonts: "M" });
 }
 
 // ---------------------------------------------------------------- 4. isometric skyline
@@ -418,18 +426,6 @@ function skyline(t, s) {
     title: `Isometric contribution skyline: ${fmt(s.contributionsLastYear || 0)} contributions in the last 12 months`,
     extraCss: `.g{transform-box:fill-box;transform-origin:50% 100%;animation:grow .3s cubic-bezier(${EASE_IN.split(" ").join(",")}) both}@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}`,
   });
-}
-
-// ---------------------------------------------------------------- 5. venture cards
-function venture(v, t) {
-  const w = 264, h = 216;
-  const body = [
-    `<g class="e"><circle class="pulse" cx="28" cy="34" r="4" fill="${t.accent}"/>${text(40, 39, "LIVE", "m", `font-size="11" font-weight="700" letter-spacing="1.5" fill="${t.fg2}"`)}${text(w - 24, 39, v.role, "m", `font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="end" fill="${t.fg3}"`)}</g>`,
-    `<g class="e" ${delay(60)}>${text(24, 92, v.name, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`)}</g>`,
-    `<g class="e" ${delay(120)}>${v.text.map((l, i) => text(24, 124 + i * 22, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}</g>`,
-    `<g class="e" ${delay(180)}>${text(24, 196, `${v.url} ↗`, "m", `font-size="13" font-weight="700" fill="${t.accentText}"`)}</g>`,
-  ];
-  return svg(w, h, t, body.join("\n"), { title: `${v.name}: ${v.text.join(" ")}` });
 }
 
 // ---------------------------------------------------------------- 6. how I build
@@ -661,8 +657,8 @@ function voice(t) {
 // ---------------------------------------------------------------- 11. CuneiHire: applicants to hires
 function cuneihire(t) {
   const H = 440, T = 12, hold = 11.3;
-  const out = [panelHead(t, "CUNEIHIRE · FOUNDER", "Your own AI recruitment platform",
-    ["We build, deploy and run it for you: your brand, your own", "server and database, and AI in every step of the hire."], "LIVE")];
+  const out = [panelHead(t, "CUNEIHIRE · FOUNDER", "Custom-deployed hiring platforms",
+    ["Every client gets its own deployment, brand and database, run and watched", "by us. Desk is live with a demo; Agency adds AI screening and interviews."], "LIVE DEMO")];
   const stages = ["APPLY", "AI SCREEN", "SHORTLIST", "INTERVIEW", "OFFER", "ONBOARD"];
   const xs = stages.map((_, i) => 48 + 124 * (i + 0.5));
   const lanes = [0, 1, 2, 3, 4].map((j) => 248 + j * 24);
@@ -694,7 +690,7 @@ function cuneihire(t) {
     ts.forEach((s, n) => counters.push(`<g opacity="0">${during(T, s, n + 1 < ts.length ? ts[n + 1] : hold + 0.3)}${num(String(n + 1), k === stages.length - 1 ? t.accentText : t.fg)}</g>`));
   });
   const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, cand.join("\n"), `<g class="f" ${delay(240)}>${counters.join("\n")}</g>`,
-    caption(t, H, "an illustrative flow · cuneihire.com")];
+    caption(t, H, "an illustrative flow · demo at desk.cuneihire.com")];
   return svg(W, H, t, body.join("\n"), { title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
 }
 
@@ -902,6 +898,257 @@ function footer(t) {
 }
 
 // ---------------------------------------------------------------- main
+// ---------------------------------------------------------------- live data: UMS projects, reviews, Cal ID slots
+// Each loader keeps its last good answer in data/*.json, so a failed call or a missing secret never blanks a panel.
+// Text from UMS is normalised to what the embedded fonts can draw (straight quotes, no long dashes).
+const ch = (...c) => String.fromCharCode(...c);
+const DASHES = new RegExp(` *[${ch(0x2014, 0x2013)}] *`, "g"), SQ = new RegExp(`[${ch(0x2018, 0x2019)}]`, "g"), DQ = new RegExp(`[${ch(0x201c, 0x201d)}]`, "g");
+const clean = (s) => String(s ?? "").replace(DASHES, ", ").replace(SQ, "'").replace(DQ, '"').replace(/\s+/g, " ").trim();
+function wrap(s, n, max = 99) {
+  const lines = [];
+  for (const w of clean(s).split(" ")) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && (last + " " + w).length <= n) lines[lines.length - 1] = last + " " + w;
+    else lines.push(w);
+  }
+  if (lines.length > max) { lines.length = max; lines[max - 1] = lines[max - 1].replace(/[\s,.;:]*\S*$/, "") + "…"; }
+  return lines;
+}
+async function cached(file, fetcher) {
+  try {
+    const v = await fetcher();
+    if (v) { await writeFile(at(file), JSON.stringify(v, null, 1) + "\n"); return v; }
+  } catch (e) { console.log(`${file}: ${e.message}; using the last good copy`); }
+  try { return JSON.parse(await readFile(at(file), "utf8")); } catch { return null; }
+}
+const shorten = (s, n) => {
+  let v = clean(s);
+  if (v.length > n) v = v.replace(/^(Interactive|Autonomous|Custom|Compliant)\s+/i, "");
+  return v.length > n ? v.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : v;
+};
+
+async function loadWork() {
+  return cached("data/work.json", async () => {
+    const r = await fetch("https://ums.mrkatha.info/api/v1/gallery/projects?site=mrkatha", { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`the UMS gallery answered ${r.status}`);
+    const all = ((await r.json()).data?.projects || []).filter((p) => OWN.has(p.company?.slug) && p.category === "AI Automation");
+    const rank = (a, b) => (b.featured - a.featured) || ((b.metrics || []).length - (a.metrics || []).length) || ((a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+    const live = all.filter((p) => p.status === "live").sort(rank).slice(0, 4).map((p) => ({
+      slug: p.siteSlug || p.slug, name: clean(p.name), industry: clean(p.industry), client: clean(p.clientName),
+      tagline: clean(p.tagline || p.summary), tags: (p.tags || []).slice(0, 4).map(clean),
+      metrics: (p.metrics || []).slice(0, 3).map((m) => ({ value: clean(m.value), label: clean(m.label) })),
+    }));
+    const now = all.filter((p) => p.status === "building").sort(rank).map((p) => shorten(p.name, 36));
+    if (!live.length) throw new Error("no live projects came back");
+    return { live, now };
+  });
+}
+
+async function loadReviews() {
+  const url = process.env.CUNEIHIVE_SITE_SUPABASE_URL, key = process.env.CUNEIHIVE_SITE_SUPABASE_ANON_KEY;
+  return cached("data/reviews.json", async () => {
+    if (!url || !key) return null;
+    const q = "select=reviewer_name,reviewer_company,review_text,rating&is_approved=eq.true&archived_at=is.null&order=featured_rank.asc.nullslast,created_at.desc&limit=4";
+    const r = await fetch(`${url}/rest/v1/testimonials?${q}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`the reviews table answered ${r.status}`);
+    const rows = await r.json();
+    return rows.length ? rows.map((x) => ({ name: clean(x.reviewer_name), company: clean(x.reviewer_company), text: clean(x.review_text), rating: x.rating || 5 })) : null;
+  });
+}
+
+async function loadSlots() {
+  const key = process.env.CALID_API_KEY;
+  const times = await cached("data/slots.json", async () => {
+    if (!key) return null;
+    const start = new Date().toISOString(), end = new Date(Date.now() + 14 * 864e5).toISOString();
+    const r = await fetch(`https://api.cal.id/slots?eventTypeId=${CAL.eventTypeId}&start=${start}&end=${end}&timeZone=UTC`, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`Cal ID answered ${r.status}`);
+    return Object.values((await r.json()).data?.slots || {}).flat().map((x) => x.time).sort();
+  });
+  const soon = Date.now() + 2 * 3600e3; // the event needs two hours' notice
+  return (times || []).filter((x) => Date.parse(x) > soon);
+}
+
+// ---------------------------------------------------------------- ventures: the companies and my role in each
+function ventures(t) {
+  const H = 336;
+  const out = [panelHead(t, "VENTURES", "The companies I run", ["I founded Cuneihive and CuneiHire and co-founded Konekt.", "The panels below show each one at work."], "OPEN TO PROJECTS")];
+  const cols = [
+    { role: "CO-FOUNDER", name: "Konekt", line: "LinkedIn outreach for teams", url: "konekt.so", state: "selling" },
+    { role: "FOUNDER", name: "Cuneihive", line: "AI agents built and run for you", url: "cuneihive.com", state: "consulting" },
+    { role: "FOUNDER", name: "CuneiHire", line: "Custom hiring platforms", url: "cuneihire.com", state: "live demo" },
+  ];
+  cols.forEach((c, i) => {
+    const x = 48 + i * 256;
+    out.push(`<g class="e" ${delay(180 + i * 80)}><rect x="${x}" y="196" width="232" height="104" rx="12" fill="${t.surface}" stroke="${t.line}"/>
+${text(x + 20, 222, c.role, "m", label11(t, t.accentText))}
+<circle class="pulse" cx="${r1(x + 212 - c.state.length * 6.6 - 10)}" cy="286" r="3.5" fill="${t.accent}"/>${text(x + 212, 290, c.state, "m", `font-size="11" text-anchor="end" fill="${t.fg2}"`)}
+${text(x + 20, 252, c.name, "s", `font-size="20" font-weight="700" letter-spacing="-0.3" fill="${t.fg}"`)}
+${text(x + 20, 274, c.line, "s", `font-size="13" fill="${t.fg2}"`)}
+${text(x + 20, 290, `${c.url} ↗`, "m", `font-size="11" font-weight="700" fill="${t.accentText}"`)}</g>`);
+  });
+  return svg(W, H, t, out.join("\n"), { title: "Ventures: co-founder of Konekt (LinkedIn outreach for teams), founder of Cuneihive (AI agents, built and run for you) and founder of CuneiHire (custom-deployed hiring platforms)" });
+}
+
+// ---------------------------------------------------------------- Cuneihive: agent as a service
+// Loop of 12 s: diagnose (0-3 s), build (3-6 s), run (6-12 s).
+function cuneihive(t) {
+  const H = 476, T = 12;
+  const out = [panelHead(t, "CUNEIHIVE · FOUNDER", "We build the system. The agents do the work.",
+    ["AI consulting and implementation, sold as a service: we find what is costing", "you money, build the stack and the AI agents on it, and keep them running."], "LIVE")];
+  const X0 = 184;
+  const infra = ["server", "database", "CRM", "phone lines", "inbox", "n8n"].map((n, j) => ({ n, x: X0 + j * 104, cx: X0 + j * 104 + 44 }));
+  const agents = [
+    { n: "voice agent", from: [0, 2, 3], work: "calls answered", vals: [6, 13, 19, 27, 34, 41, 47, 55, 62] },
+    { n: "outreach agent", from: [2, 4, 5], work: "leads qualified", vals: [3, 5, 9, 12, 16, 19, 23, 26, 31] },
+    { n: "support agent", from: [1, 4, 5], work: "tickets resolved", vals: [8, 17, 24, 33, 41, 50, 58, 66, 75] },
+    { n: "ops agent", from: [0, 1, 5], work: "reports sent", vals: [1, 1, 2, 2, 3, 3, 4, 4, 5] },
+  ].map((a, i) => ({ ...a, x: X0 + i * 156, cx: X0 + i * 156 + 70 }));
+  const g = [];
+  // row labels
+  [["THE WORK", 230], ["AGENTS", 298], ["YOUR STACK", 368]].forEach(([l, y]) => g.push(text(48, y, l, "m", label11(t, t.fg3))));
+  // connectors: stack to agents, agents to the work
+  const links = [];
+  agents.forEach((a) => a.from.forEach((j) => links.push(`M${infra[j].cx},346 L${infra[j].cx},329 L${a.cx},329 L${a.cx},314`)));
+  const ups = agents.map((a) => `M${a.cx},276 L${a.cx},252`);
+  g.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [3.6, 0], [4.2, 1], [11.6, 1], [12, 0]])}${infra.map((b) => dotted(t, `M${b.cx},346 L${b.cx},329`)).join("")}${agents.map((a) => dotted(t, `M${a.cx},314 L${a.cx},329`)).join("")}${dotted(t, `M${infra[0].cx},329 L${infra[5].cx},329`)}${ups.map((d) => dotted(t, d)).join("")}</g>`);
+  // the stack: dashed while we diagnose, solid once built
+  infra.forEach((b, j) => {
+    const built = 3 + j * 0.3;
+    g.push(`<rect x="${b.x}" y="346" width="88" height="36" rx="8" fill="none" stroke="${t.fg3}" stroke-dasharray="4 4"/>`);
+    g.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [built, 0], [built + 0.25, 1], [11.6, 1], [12, 0]])}<rect x="${b.x}" y="346" width="88" height="36" rx="8" fill="${t.surface}" stroke="${t.fg2}"/></g>`);
+    g.push(`<text x="${b.cx}" y="368" class="m" font-size="12" text-anchor="middle" fill="${t.fg3}">${anim("fill", T, [[0, t.fg3], [built, t.fg]], true)}${esc(b.n)}</text>`);
+  });
+  // the diagnose scan
+  g.push(`<rect x="${X0}" y="340" width="2" height="48" rx="1" fill="${t.accent}" opacity="0">${anim("x", T, [[0, X0], [0.3, X0], [2.8, X0 + 606]])}${anim("opacity", T, [[0, 0], [0.3, 1], [2.7, 1], [2.9, 0]])}</rect>`);
+  // agents boot during the build, go live for the run
+  agents.forEach((a, i) => {
+    const on = 4.2 + i * 0.35;
+    g.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [on, 0], [on + 0.25, 1], [11.6, 1], [12, 0]])}<rect x="${a.x}" y="276" width="140" height="36" rx="8" fill="${t.surface}" stroke="${t.fg2}"/>
+<circle cx="${a.x + 16}" cy="294" r="4" fill="${t.fg3}">${anim("fill", T, [[0, t.fg3], [6, t.accent]], true)}</circle>${text(a.x + 28, 298, a.n, "m", `font-size="12" fill="${t.fg}"`)}</g>`);
+  });
+  // the work: counters climb while the agents run
+  const steps = [6.2, 6.8, 7.4, 8.0, 8.6, 9.2, 9.8, 10.4, 11.0];
+  agents.forEach((a) => {
+    const num = (v, fill) => text(a.cx, 226, v, "m", `font-size="20" font-weight="700" text-anchor="middle" fill="${fill}"`);
+    g.push(`<g>${during(T, 0, steps[0])}${num("0", t.fg3)}</g>`);
+    a.vals.forEach((v, k) => g.push(`<g opacity="0">${during(T, steps[k], k + 1 < steps.length ? steps[k + 1] : T)}${num(fmt(v), k === a.vals.length - 1 ? t.accentText : t.fg)}</g>`));
+    g.push(text(a.cx, 246, a.work, "m", `font-size="11" text-anchor="middle" fill="${t.fg2}"`));
+  });
+  // signals: stack to agent to the work, all through the run
+  const dots = [];
+  links.forEach((d, n) => { for (let s = 6 + (n * 0.37) % 1.1; s + 0.8 < 11.8; s += 1.5) dots.push(dot(T, d, s, s + 0.8, t.fg2, 3)); });
+  ups.forEach((d, n) => { for (let s = 6.6 + n * 0.3; s + 0.5 < 11.8; s += 1.2) dots.push(dot(T, d, s, s + 0.5, t.accent, 3)); });
+  // stage strip and status line
+  const stages = [["01 DIAGNOSE", 0, 3], ["02 BUILD", 3, 6], ["03 RUN", 6, 12]];
+  let sx = 48;
+  stages.forEach(([l, a, b], i) => {
+    g.push(`<text x="${sx}" y="428" class="m" font-size="13" font-weight="700" fill="${t.fg3}">${anim("fill", T, [[0, a === 0 ? t.accentText : t.fg3], [a, t.accentText], [b, t.fg3]], true)}${esc(l)}</text>`);
+    sx += l.length * 7.8 + 12;
+    if (i < 2) { g.push(`<line x1="${sx}" y1="424" x2="${sx + 28}" y2="424" stroke="${t.line}" stroke-width="1.5"/>`); sx += 40; }
+  });
+  [["finding what is costing you money", 0, 3], ["building on your stack, your data", 3, 6], ["agents live 24/7, run and watched by us", 6, 12]]
+    .forEach(([l, a, b]) => g.push(`<g opacity="${a === 0 ? 1 : 0}">${during(T, a, b)}${text(W - 48, 428, l, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`));
+  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), caption(t, H, "an illustrative run · cuneihive.com")];
+  return svg(W, H, t, body.join("\n"), { title: "Cuneihive, agent as a service: diagnose what costs money, build the stack and AI agents on it, then run them; counters show calls answered, leads qualified, tickets resolved and reports sent" });
+}
+
+// ---------------------------------------------------------------- selected work: one card per live case, from UMS
+function workCard(p, t) {
+  const w = 412, h = 320;
+  const out = [];
+  out.push(`<g class="e">${text(24, 40, p.industry.toUpperCase(), "m", label11(t, t.accentText))}${text(w - 24, 40, (p.client || "Cuneihive").toUpperCase(), "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
+  const name = wrap(p.name, 32, 2);
+  out.push(`<g class="e" ${delay(60)}>${name.map((l, i) => text(24, 76 + i * 26, l, "s", `font-size="20" font-weight="700" letter-spacing="-0.3" fill="${t.fg}"`)).join("")}</g>`);
+  const y0 = 76 + name.length * 26 + 4;
+  out.push(`<g class="e" ${delay(120)}>${wrap(p.tagline, 50, 3).map((l, i) => text(24, y0 + i * 20, l, "s", `font-size="14" fill="${t.fg2}"`)).join("")}</g>`);
+  if (p.metrics.length) {
+    // one row per metric: the number, then what it measures
+    out.push(`<g class="e" ${delay(180)}>${p.metrics.map((m, i) => `${text(24, 214 + i * 24, m.value, "s", `font-size="18" font-weight="700" fill="${i === 0 ? t.accentText : t.fg}"`)}${text(100, 213 + i * 24, shorten(m.label, 42), "m", `font-size="11" fill="${t.fg2}"`)}`).join("")}</g>`);
+  } else {
+    let x = 24;
+    const chips = p.tags.map((tag) => {
+      const cw = tag.length * 6.6 + 20;
+      if (x + cw > w - 24) return "";
+      const c = `<rect x="${x}" y="226" width="${r1(cw)}" height="26" rx="13" fill="none" stroke="${t.line}"/>${text(r1(x + cw / 2), 243, tag, "m", `font-size="11" text-anchor="middle" fill="${t.fg2}"`)}`;
+      x += cw + 8;
+      return c;
+    });
+    out.push(`<g class="e" ${delay(180)}>${chips.join("")}</g>`);
+  }
+  out.push(`<line x1="24" y1="${h - 42}" x2="${w - 24}" y2="${h - 42}" stroke="${t.line}"/>`);
+  out.push(`<g class="e" ${delay(240)}>${text(24, h - 18, "Read the case ↗", "m", `font-size="12" font-weight="700" fill="${t.accentText}"`)}<circle class="pulse" cx="${w - 64}" cy="${h - 22}" r="3.5" fill="${t.accent}"/>${text(w - 24, h - 18, "LIVE", "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
+  return svg(w, h, t, out.join("\n"), { title: `${p.name}: ${p.tagline}` });
+}
+
+// ---------------------------------------------------------------- what clients say (approved reviews from cuneihive.com)
+function reviews(t, list) {
+  const T = 8, star = (x, y, r) => {
+    const pts = [];
+    for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r; pts.push(`${r1(x + rr * Math.cos(a))},${r1(y + rr * Math.sin(a))}`); }
+    return pts.join(" ");
+  };
+  const out = [panelHead(t, "CLIENTS", "What clients say", ["Reviews clients left on cuneihive.com, word for word."], null)];
+  let y = 196;
+  list.forEach((r, n) => {
+    const lines = wrap(r.text, 88);
+    const top = y;
+    out.push(`<g class="e" ${delay(160 + n * 100)}>
+<rect x="48" y="${top - 16}" width="3" height="${lines.length * 24 + 40}" rx="1.5" fill="${t.accent}"/>
+${lines.map((l, i) => text(68, top + i * 24, l, "s", `font-size="15" fill="${t.fg}"`)).join("")}
+${text(68, top + lines.length * 24 + 16, `${r.name}${r.company ? ` · ${r.company}` : ""}`, "m", `font-size="12" font-weight="700" fill="${t.fg2}"`)}
+${[0, 1, 2, 3, 4].map((k) => `<polygon points="${star(W - 120 + k * 16, top + lines.length * 24 + 12, 6)}" fill="${k < r.rating ? t.fg3 : "none"}" stroke="${t.fg3}" stroke-width="1">${k < r.rating ? anim("fill", T, [[0, t.fg3], [0.4 + n * 0.8 + k * 0.12, t.accent], [T - 0.3, t.fg3]], true) : ""}</polygon>`).join("")}</g>`);
+    y = top + lines.length * 24 + 64;
+  });
+  const H = y + 8;
+  return svg(W, H, t, out.join("\n"), { title: `What clients say: ${list.map((r) => `"${r.text}" (${r.name}${r.company ? `, ${r.company}` : ""})`).join(" ")}` });
+}
+
+// ---------------------------------------------------------------- work with me: book a call, with the next open slots
+function book(t, slots) {
+  const H = 476;
+  const out = [panelHead(t, "WORK WITH ME", "Book a project call", ["30 minutes, free. Tell me what you want built and leave with a plan: what", "to build first, how it will run, what it costs and how long it takes."], "OPEN TO PROJECTS")];
+  const days = [];
+  for (const s of slots) {
+    const d = s.slice(0, 10);
+    let day = days.find((x) => x.d === d);
+    if (!day) { if (days.length === 3) break; day = { d, times: [] }; days.push(day); }
+    if (day.times.length < 6) day.times.push(s.slice(11, 16));
+  }
+  const g = [text(48, 204, "NEXT OPEN SLOTS · UTC", "m", label11(t, t.fg3))];
+  const chips = [];
+  days.forEach((day, i) => {
+    const x = 48 + i * 256;
+    const label = new Date(`${day.d}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+    g.push(text(x, 236, label, "m", `font-size="13" font-weight="700" fill="${t.fg}"`));
+    day.times.forEach((tm, k) => chips.push({ x: x + (k % 2) * 120, y: 252 + Math.floor(k / 2) * 40, tm }));
+  });
+  if (!days.length) g.push(text(48, 248, "No open slots in the next two weeks. Message me on LinkedIn.", "s", `font-size="15" fill="${t.fg2}"`));
+  // an orange cursor walks the open slots, one at a time
+  const step = 0.9, T = Math.max(4, chips.length * step);
+  chips.forEach((c, n) => {
+    const on = n * step, off = on + step;
+    g.push(`<rect x="${c.x}" y="${c.y}" width="108" height="32" rx="8" fill="${t.surface}" stroke="${t.line}">${anim("stroke", T, [[0, n === 0 ? t.accent : t.line], [on, t.accent], [off, t.line]], true)}</rect>`);
+    g.push(`<text x="${c.x + 54}" y="${c.y + 21}" class="m" font-size="13" text-anchor="middle" fill="${t.fg}">${anim("fill", T, [[0, n === 0 ? t.accentText : t.fg], [on, t.accentText], [off, t.fg]], true)}${esc(c.tm)}</text>`);
+  });
+  // the call to action, drawn as the one orange button on the page
+  g.push(`<rect x="48" y="384" width="184" height="44" rx="8" fill="${t.accent}"/>${text(68, 411, "Pick a time ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`);
+  g.push(text(248, 411, `${CAL.short} · Google Meet or Zoom · 15, 30 or 45 min`, "m", `font-size="12" fill="${t.fg2}"`));
+  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "slots refresh every 4 hours · the booking page shows your time zone")];
+  const first = days.length ? `Next open slots (UTC): ${days.map((d) => `${d.d} ${d.times.join(", ")}`).join("; ")}.` : "";
+  return svg(W, H, t, body.join("\n"), { title: `Book a free 30-minute project call at ${CAL.short}. ${first}` });
+}
+
+// ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
+async function writeWorkBlock(work) {
+  const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
+  const cards = work.live.map((p, i) => `  <a href="https://msa.cuneihive.com/projects/${encodeURIComponent(p.slug)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${raw}/work-${i + 1}-dark.svg"><img alt="${esc(`${p.name}: ${p.tagline}`)}" src="${raw}/work-${i + 1}-light.svg" width="49%"></picture></a>`);
+  const block = `<!-- work:start (written by scripts/build.mjs from the UMS gallery; edit there, not here) -->\n<p align="center">\n${cards.join("\n")}\n</p>\n<!-- work:end -->`;
+  const readme = await readFile(at("README.md"), "utf8");
+  const next = readme.replace(/<!-- work:start[\s\S]*?<!-- work:end -->/, block);
+  if (next !== readme) await writeFile(at("README.md"), next);
+}
+
 async function main() {
   const b64 = async (p) => (await readFile(at(p))).toString("base64");
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
@@ -915,11 +1162,19 @@ async function main() {
   }
   const stats = await loadStats();
   const ascii = await readFile(at("assets/ascii.txt"), "utf8");
+  const wave = (await readFile(at("assets/wave.txt"), "utf8")).trimEnd().split("\n~\n");
+  const [work, revs, slots] = await Promise.all([loadWork(), loadReviews(), loadSlots()]);
+  console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots`);
   await mkdir(at("assets/"), { recursive: true });
   const files = {};
   for (const [name, t] of Object.entries(THEMES)) {
     files[`hero-${name}.svg`] = hero(t);
-    files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii);
+    files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii, wave, work?.now?.[0] || "");
+    files[`ventures-${name}.svg`] = ventures(t);
+    files[`cuneihive-${name}.svg`] = cuneihive(t);
+    if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
+    files[`book-${name}.svg`] = book(t, slots);
+    (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
     files[`konekt-${name}.svg`] = konekt(t);
@@ -930,11 +1185,11 @@ async function main() {
     files[`guestbook-${name}.svg`] = guestbook(t, signed);
     files[`stack-${name}.svg`] = await stack(t);
     files[`footer-${name}.svg`] = footer(t);
-    for (const v of VENTURES) files[`card-${v.id}-${name}.svg`] = venture(v, t);
     for (const l of LINKS) files[`btn-${l.id}-${name}.svg`] = button(l, t);
   }
   for (const [f, content] of Object.entries(files)) await writeFile(at(`assets/${f}`), content);
   await writeFile(at("data/stats.json"), JSON.stringify(stats, null, 1) + "\n");
+  if (work?.live?.length) await writeWorkBlock(work);
   const sizes = await Promise.all(Object.keys(files).map(async (f) => (await readFile(at(`assets/${f}`))).length));
   console.log(`wrote ${Object.keys(files).length} SVGs, ${Math.round(sizes.reduce((a, b) => a + b, 0) / 1024)} KB in total`);
 }

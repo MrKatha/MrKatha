@@ -1,10 +1,11 @@
-# Redraws every SVG on the profile with fresh numbers from the GitHub API.
-# Runs every morning (03:00 UTC = 08:00 in Islamabad), when the build script changes, and by hand.
+# Redraws every SVG on the profile with fresh data: GitHub stats, my UMS project gallery (Selected work),
+# approved reviews from cuneihive.com and open slots on my Cal ID booking page.
+# Runs every 4 hours (so the slots stay current), when the build script changes, and by hand.
 name: Refresh profile
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,17 +33,23 @@ jobs:
         run: node scripts/build.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+          CUNEIHIVE_SITE_SUPABASE_URL: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_URL }}
+          CUNEIHIVE_SITE_SUPABASE_ANON_KEY: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_ANON_KEY }}
 
       - name: Commit if anything changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+          CUNEIHIVE_SITE_SUPABASE_URL: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_URL }}
+          CUNEIHIVE_SITE_SUPABASE_ANON_KEY: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_ANON_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            git add assets data
+            git add assets data README.md
             if git diff --cached --quiet; then echo "nothing changed"; break; fi
-            git commit -q -m "chore: refresh profile stats"
+            git commit -q -m "chore: refresh profile"
             if git push -q origin HEAD:main; then break; fi
             # someone signed the guestbook meanwhile: start from their commit and draw again
             sleep $((attempt * 5))

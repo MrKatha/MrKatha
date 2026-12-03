@@ -1,0 +1,89 @@
+{
+ "live": [
+  {
+   "slug": "linkedin-automation-",
+   "name": "Autonomous LinkedIn Growth Engine",
+   "industry": "Social Automation",
+   "client": "",
+   "tagline": "Autonomous LinkedIn network engine, scheduled publishing, engagement, and DM outreach running without daily manual execution.",
+   "tags": [
+    "n8n",
+    "LinkedIn API",
+    "AI Content",
+    "Engagement Loops"
+   ],
+   "metrics": [
+    {
+     "value": "100%",
+     "label": "Session-Authenticated Coverage"
+    },
+    {
+     "value": "Zero",
+     "label": "Manual Logins Required"
+    },
+    {
+     "value": "24/7",
+     "label": "Autonomous Engagement Loop"
+    }
+   ]
+  },
+  {
+   "slug": "compliant-high-volume-outbound-ai-calling-architecture",
+   "name": "Compliant High-Volume Outbound AI Calling Architecture",
+   "industry": "Voice Infrastructure",
+   "client": "SteelPoint Athletics",
+   "tagline": "Dynamic number pooling and verified branded telephony for zero-flag outbound campaigns.",
+   "tags": [
+    "Voice AI",
+    "Vapi",
+    "Twilio",
+    "Compliance Engineering"
+   ],
+   "metrics": [
+    {
+     "value": "10:1",
+     "label": "Algorithmic Number Rotation Ratio"
+    },
+    {
+     "value": "100%",
+     "label": "Trust Hub & A2P 10DLC Compliance"
+    },
+    {
+     "value": "Zero",
+     "label": "\"Spam Likely\" Carrier Flags"
+    }
+   ]
+  },
+  {
+   "slug": "blog-automation",
+   "name": "Autonomous Niche Blog Generation Engine",
+   "industry": "Content Automation",
+   "client": "",
+   "tagline": "An autonomous content pipeline that monitors RSS feeds, filters trends through a contextual RAG database, and ships relevant daily blog posts.",
+   "tags": [
+    "n8n",
+    "AI Content",
+    "SEO Engine",
+    "Supabase"
+   ],
+   "metrics": []
+  },
+  {
+   "slug": "autonomous-customer-success--intercom-ai-integration",
+   "name": "Autonomous Customer Success & Intercom AI Integration",
+   "industry": "Customer Success",
+   "client": "",
+   "tagline": "A custom, AI-optimized knowledge base that powers Intercom's Finn agent to resolve client inquiries autonomously, driving tier-1 latency toward zero.",
+   "tags": [
+    "n8n",
+    "Intercom",
+    "AI Support",
+    "RAG Embeddings"
+   ],
+   "metrics": []
+  }
+ ],
+ "now": [
+  "WhatsApp Support & Triage Workflow"
+ ]
+}
