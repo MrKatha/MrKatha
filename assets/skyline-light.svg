@@ -14,8 +14,7 @@
 .g{transform-box:fill-box;transform-origin:50% 100%;animation:grow .3s cubic-bezier(0,0,0.2,1) both}@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="840" height="380" rx="16" fill="#FAFAFA"/>
-<rect x=".5" y=".5" width="839" height="379" rx="15.5" fill="none" stroke="#E5E5E5"/>
+
 <g class="e"><text x="48" y="72" class="m" font-size="13" font-weight="700" letter-spacing="2" fill="#A8502F">THE LAST 12 MONTHS</text></g>
 <g class="e" style="animation-delay:60ms"><text x="48" y="124" class="s" font-size="44" font-weight="700" letter-spacing="-0.9" fill="#0A0A0A">2,310</text></g>
 <g class="e" style="animation-delay:120ms"><text x="48" y="152" class="s" font-size="15" fill="#525252">contributions on GitHub</text></g>
