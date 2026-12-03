@@ -19,35 +19,20 @@
   <img alt="Neofetch-style card with an ASCII portrait that waves hello: role, ventures, what I am building now, stack and live GitHub stats." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/neofetch-light.svg" width="100%">
 </picture>
 
-<a href="https://msa.cuneihive.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ventures-dark.svg">
-  <img alt="Ventures: co-founder of Konekt, founder of Cuneihive and founder of CuneiHire. Open to projects." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ventures-light.svg" width="100%">
-</picture></a>
+<a href="https://msa.cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ventures-dark.svg"><img alt="Ventures: co-founder of Konekt, founder of Cuneihive and founder of CuneiHire. Open to projects." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ventures-light.svg" width="100%"></picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-dark.svg">
   <img alt="The hive: an ASCII honeycomb with UMS, my command center, in the middle and Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code around it, with agents moving between the cells." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-light.svg" width="100%">
 </picture>
 
-<a href="https://konekt.so"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg">
-  <img alt="Konekt, animated: one campaign spreads across five LinkedIn accounts, each with its own limits and IP, and every reply lands in one master inbox." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%">
-</picture></a>
+<a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg"><img alt="Konekt, animated: one campaign spreads across five LinkedIn accounts, each with its own limits and IP, and every reply lands in one master inbox." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%"></picture></a>
 
-<a href="https://cuneihive.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-dark.svg">
-  <img alt="Cuneihive, agent as a service, animated: diagnose what costs money, build the stack and the AI agents on it, then run them while counters climb." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-light.svg" width="100%">
-</picture></a>
+<a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-dark.svg"><img alt="Cuneihive, agent as a service, animated: diagnose what costs money, build the stack and the AI agents on it, then run them while counters climb." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-light.svg" width="100%"></picture></a>
 
-<a href="https://cuneihive.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg">
-  <img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead, books a site visit and logs the call to the CRM, with a live waveform and transcript." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%">
-</picture></a>
+<a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg"><img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead, books a site visit and logs the call to the CRM, with a live waveform and transcript." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%"></picture></a>
 
-<a href="https://cuneihire.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-dark.svg">
-  <img alt="CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-light.svg" width="100%">
-</picture></a>
+<a href="https://cuneihire.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-dark.svg"><img alt="CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-light.svg" width="100%"></picture></a>
 
 ### Selected work
 
@@ -62,15 +47,9 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 </p>
 <!-- work:end -->
 
-<a href="https://cuneihive.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-dark.svg">
-  <img alt="What clients say: reviews left on cuneihive.com." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-light.svg" width="100%">
-</picture></a>
+<a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-dark.svg"><img alt="What clients say: reviews left on cuneihive.com." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-light.svg" width="100%"></picture></a>
 
-<a href="https://cal.id/mrkatha/github"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-dark.svg">
-  <img alt="Book a free 30-minute project call: the next open slots, refreshed every 4 hours. Opens my booking page." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-light.svg" width="100%">
-</picture></a>
+<a href="https://cal.id/mrkatha/github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-dark.svg"><img alt="Book a free 30-minute project call: the next open slots, refreshed every 4 hours. Opens my booking page." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-light.svg" width="100%"></picture></a>
 
 ### How I build
 
@@ -96,10 +75,7 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
   <img alt="Isometric skyline of the last 12 months of contributions, one tower per day, refreshed daily." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-light.svg" width="100%">
 </picture>
 
-<a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute."><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-dark.svg">
-  <img alt="Guestbook wall: avatars of visitors who signed. Click to sign: open an issue titled guestbook and a GitHub Action adds you within a minute." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-light.svg" width="100%">
-</picture></a>
+<a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-dark.svg"><img alt="Guestbook wall: avatars of visitors who signed. Click to sign: open an issue titled guestbook and a GitHub Action adds you within a minute." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-light.svg" width="100%"></picture></a>
 
 <p align="center"><b><a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute.">Sign the guestbook ↗</a></b></p>
 
