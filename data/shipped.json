@@ -1,0 +1,49 @@
+{
+ "updated": "2026-12-03T22:04:51.624Z",
+ "total": 18,
+ "repos": 2,
+ "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "785e2b5",
+   "msg": "Profile: one flowing page, a demo call and a phone line in the voice AI card",
+   "at": "2026-12-03T21:44:56Z"
+  },
+  {
+   "repo": "MrKatha.github.io",
+   "sha": "09c74dc",
+   "msg": "Talk page: the phone line, and outgoing links open in a new tab",
+   "at": "2026-12-03T21:44:20Z"
+  },
+  {
+   "repo": "MrKatha",
+   "sha": "f7d7121",
+   "msg": "Profile: my own arm waves, company logos and a button in every card, a lighter header",
+   "at": "2026-12-03T21:25:48Z"
+  },
+  {
+   "repo": "MrKatha.github.io",
+   "sha": "f1130d1",
+   "msg": "Talk page: say which stage the call is in while it connects; credit Claude Haiku 5.5 and ElevenLabs",
+   "at": "2026-12-03T21:22:57Z"
+  },
+  {
+   "repo": "MrKatha",
+   "sha": "cddfcbe",
+   "msg": "Talk to my AI: a voice page at mrkatha.github.io/talk, linked from a new panel and button",
+   "at": "2026-12-03T20:59:16Z"
+  },
+  {
+   "repo": "MrKatha.github.io",
+   "sha": "d4aaa70",
+   "msg": "Talk page: one transcript row per turn, preload the voice SDK",
+   "at": "2026-12-03T20:58:44Z"
+  },
+  {
+   "repo": "MrKatha.github.io",
+   "sha": "847899b",
+   "msg": "Talk to my AI: a voice assistant for my GitHub profile, on the Vapi web SDK",
+   "at": "2026-12-03T20:53:47Z"
+  }
+ ]
+}

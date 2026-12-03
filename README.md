@@ -48,6 +48,10 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 
 <a href="https://github.com/MrKatha/MrKatha/issues/new?title=ask%3A%20&body=Write%20your%20question%20after%20ask%3A%20in%20the%20title%2C%20or%20here.%20Press%20Create%3B%20the%20answer%20arrives%20as%20a%20comment%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ask-dark.svg"><img alt="Ask my AI: open an issue that starts with ask: and my AI answers it as a comment in about a minute. Click to ask a question." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ask-light.svg" width="100%"></picture></a>
 
+<!-- questions:start (written by scripts/build.mjs from ask: issues labelled featured; label one to add it) -->
+<a href="https://github.com/MrKatha/MrKatha/issues?q=label%3Afeatured"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/questions-dark.svg"><img alt="Questions people asked my AI: What does Cuneihive do, and how would you start a project with a clinic that misses calls?. Click to read every answer." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/questions-light.svg" width="100%"></picture></a>
+<!-- questions:end -->
+
 <a href="https://mrkatha.github.io/talk/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/talk-dark.svg"><img alt="Talk to my AI: a voice assistant in your browser that knows my work and tells you how I would approach your project. Opens mrkatha.github.io/talk; uses your microphone; five minutes, free." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/talk-light.svg" width="100%"></picture></a>
 
 <a href="https://cal.id/mrkatha/github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-dark.svg"><img alt="Book a free 30-minute project call: the next open slots, refreshed every 4 hours. Opens my booking page." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-light.svg" width="100%"></picture></a>
@@ -70,6 +74,11 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-dark.svg">
   <img alt="Isometric skyline of the last 12 months of contributions, one tower per day, refreshed daily." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/shipped-dark.svg">
+  <img alt="Shipped this week: my commits from the last seven days across my public repos, with a count of the private work, redrawn every 4 hours." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/shipped-light.svg" width="100%">
 </picture>
 
 <a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-dark.svg"><img alt="Guestbook wall: avatars of visitors who signed. Click to sign: open an issue titled guestbook and a GitHub Action adds you within a minute." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-light.svg" width="100%"></picture></a>

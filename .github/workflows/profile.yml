@@ -1,12 +1,16 @@
 # Redraws every SVG on the profile with fresh data: GitHub stats, my UMS project gallery (Selected work),
-# approved reviews from cuneihive.com and open slots on my Cal ID booking page.
-# Runs every 4 hours (so the slots stay current), when the build script changes, and by hand.
+# approved reviews from cuneihive.com, open slots on my Cal ID booking page, my public commits this week,
+# the ask: questions I label "featured" and the voice AI's call numbers from Vapi.
+# Runs every 4 hours (so the slots stay current), when the build script changes, when I add or remove the
+# "featured" label on a question, and by hand.
 name: Refresh profile
 
 on:
   schedule:
     - cron: "0 */4 * * *"
   workflow_dispatch:
+  issues:
+    types: [labeled, unlabeled]
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/profile.yml"]
@@ -20,6 +24,8 @@ concurrency:
 
 jobs:
   build:
+    # only my "featured" label matters here (only people with write access can label issues)
+    if: github.event_name != 'issues' || github.event.label.name == 'featured'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,6 +34,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      # the Vapi key is given to this step alone; without it the last numbers stay
+      - name: Read the voice AI's call numbers
+        run: node scripts/calls.mjs
+        env:
+          VAPI_STATS_KEY: ${{ secrets.VAPI_STATS_KEY }}
 
       - name: Draw the SVGs
         run: node scripts/build.mjs

@@ -1199,8 +1199,8 @@ ${text(92, 298, "SOHAIB'S AI · CLAUDE HAIKU 5.5", "m", label11(t, t.accentText)
 
 // ---------------------------------------------------------------- talk to my AI: the voice page, in miniature
 // (the real thing is mrkatha.github.io/talk, a Vapi voice agent set up by scripts/talk-agent.mjs)
-function talk(t) {
-  const H = 548, T = 14, end = T - 0.4, startAt = 1.0, liveAt = 1.6, endAt = 9.8;
+function talk(t, calls) {
+  const H = calls ? 676 : 548, T = 14, end = T - 0.4, startAt = 1.0, liveAt = 1.6, endAt = 9.8;
   const out = [panelHead(t, "TALK TO MY AI", "Or just talk to it", ["A voice assistant in your browser that knows my work. Tell it what you want", "built and it tells you how I would approach it. No sign-up, five minutes."], "LIVE")];
   const defs = [], g = [];
   const L = [
@@ -1264,8 +1264,129 @@ function talk(t) {
   g.push(`<rect x="48" y="460" width="212" height="44" rx="8" fill="${t.accent}"/>${text(68, 487, "Start a voice call ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`,
     text(276, 480, "mrkatha.github.io/talk · uses your microphone · free", "m", `font-size="12" fill="${t.fg2}"`),
     `${text(276, 498, "or call", "m", `font-size="12" fill="${t.fg2}"`)}${text(334, 498, PHONE, "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}`);
-  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative call · the real one runs on Claude Haiku 5.5 and Vapi")];
+  // the real one, in numbers: scripts/calls.mjs reads them from Vapi every 4 hours
+  if (calls) {
+    const n = calls.conversations || 0, reply = calls.avgReplyMs || 1380; // 1380 ms = measured at launch
+    const stat = (x, big, small) => text(x, 604, big, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`) + text(x, 628, small, "m", `font-size="12" fill="${t.fg2}"`);
+    g.push(`<path d="M48 532.5 H792" stroke="${t.line}"/>`,
+      text(48, 564, "THE REAL ONE, SO FAR", "m", label11(t, t.fg3)),
+      text(792, 564, `${n && calls.lastCallAt ? `last call ${ago(calls.lastCallAt)} · ` : ""}live from Vapi, every 4 hours`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`),
+      stat(48, n ? fmt(n) : "New", n ? `conversation${n === 1 ? "" : "s"} since ${fmtDay(calls.since)}` : `line opened ${fmtDay(calls.since)}`),
+      stat(312, `${(reply / 1000).toFixed(1)} s`, calls.avgReplyMs ? "average time to answer" : "time to answer, at launch"),
+      stat(576, "24/7", "in the browser or by phone"));
+  }
+  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "the call above is illustrative · the real one runs on Claude Haiku 5.5 and Vapi")];
   return svg(W, H, t, body.join("\n"), { title: "Talk to my AI: a voice assistant in your browser at mrkatha.github.io/talk that knows my work and tells you how I would approach your project. Click to start a call." });
+}
+
+// ---------------------------------------------------------------- dates, for the live panels
+const fmtDay = (d) => new Date(Date.parse(d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+function ago(iso) {
+  const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  return m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+
+// ---------------------------------------------------------------- the questions wall: ask: issues I label "featured"
+// The issues are the database, as for the guestbook. Only questions I label "featured" appear, so nothing a stranger
+// types reaches the profile unless I pick it; remove the label to take one down (the profile redraws at once).
+// the opening of my AI's answer as plain text: no greeting, lists, links or the booking footer
+function excerpt(md, n = 340) {
+  const paras = String(md || "").split(/\n\s*---\s*\n/)[0].split(/\n\s*\n/).map((p) => p.trim())
+    .filter((p) => p && !/^hi\b[^\n]*,$/i.test(p) && !/^(\d+\.|[-*])\s/.test(p) && !/:$/.test(p));
+  let s = clean(paras.join(" ").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*`#>]/g, ""));
+  if (s.length > n) {
+    const cut = s.slice(0, n), stop = cut.lastIndexOf(". ");
+    s = stop > n / 2 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, "") + "…";
+  }
+  return s;
+}
+const ghGet = async (url) => {
+  const r = await fetch(url, { headers: { Authorization: `bearer ${TOKEN}`, "User-Agent": "profile-build", Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+  return r.json();
+};
+async function loadQuestions() {
+  return cached("data/questions.json", async () => {
+    if (!TOKEN) return null;
+    const list = [];
+    for (const i of await ghGet(`https://api.github.com/repos/${LOGIN}/${LOGIN}/issues?labels=featured&state=all&per_page=30&sort=created&direction=desc`)) {
+      if (i.pull_request || !/^\s*ask\b/i.test(i.title || "") || (i.labels || []).some((l) => l.name === "hide")) continue;
+      const answer = (await ghGet(`${i.comments_url}?per_page=30`)).find((c) => c.user?.login === "github-actions[bot]");
+      if (!answer) continue;
+      list.push({ n: i.number, date: i.created_at, q: clean(i.title.replace(/^\s*ask\s*:?\s*/i, "")), a: excerpt(answer.body) });
+      if (list.length === 3) break;
+    }
+    return list; // [] is a real answer: nothing is featured, so the wall stays hidden
+  });
+}
+function questions(t, list) {
+  const out = [panelHead(t, "ASK MY AI · ANSWERED", "Questions people asked", ["Real questions from this profile and the start of what my AI answered.", "Open the wall to read every thread in full."], null)];
+  let y = 222;
+  list.forEach((x, k) => {
+    const q = wrap(x.q, 80, 2), a = wrap(x.a, 88, 4);
+    const qh = q.length * 24, ah = a.length * 24;
+    out.push(`<g class="e" ${delay(160 + k * 100)}>
+${text(48, y, "Q", "m", `font-size="13" font-weight="700" fill="${t.accentText}"`)}
+${q.map((l, i) => text(68, y + i * 24, l, "s", `font-size="15" font-weight="600" fill="${t.fg}"`)).join("")}
+<rect x="68" y="${y + qh - 8}" width="3" height="${ah + 4}" rx="1.5" fill="${t.accent}"/>
+${a.map((l, i) => text(84, y + qh + 12 + i * 24, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}
+${text(84, y + qh + ah + 22, `issue #${x.n} · ${fmtDay(x.date)} · answered by Claude Haiku 5.5`, "m", `font-size="12" fill="${t.fg3}"`)}</g>`);
+    y += qh + ah + 72;
+  });
+  out.push(cta(t, y - 24, "Read every answer ↗", "or ask your own with the button above"));
+  const H = y + 60;
+  return svg(W, H, t, out.join("\n"), { title: `Questions people asked my AI on this profile: ${list.map((x) => `"${x.q}" ${x.a}`).join(" ")}` });
+}
+async function writeQuestionsBlock(list) {
+  const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
+  const pic = list.length
+    ? `\n<a href="https://github.com/${LOGIN}/${LOGIN}/issues?q=label%3Afeatured"><picture><source media="(prefers-color-scheme: dark)" srcset="${raw}/questions-dark.svg"><img alt="${esc(`Questions people asked my AI: ${list.map((x) => x.q).join(" / ")}. Click to read every answer.`)}" src="${raw}/questions-light.svg" width="100%"></picture></a>\n`
+    : "\n";
+  const block = `<!-- questions:start (written by scripts/build.mjs from ask: issues labelled featured; label one to add it) -->${pic}<!-- questions:end -->`;
+  const readme = await readFile(at("README.md"), "utf8");
+  const next = readme.replace(/<!-- questions:start[\s\S]*?<!-- questions:end -->/, block);
+  if (next !== readme) await writeFile(at("README.md"), next);
+}
+
+// ---------------------------------------------------------------- shipped this week: my public commits, as a terminal
+// Public repos only; private client work appears only as a count, from the contribution calendar.
+async function loadShipped() {
+  return cached("data/shipped.json", async () => {
+    if (!TOKEN) return null;
+    const since = new Date(Date.now() - 7 * 864e5).toISOString();
+    const repos = (await ghGet(`https://api.github.com/users/${LOGIN}/repos?type=owner&sort=pushed&per_page=30`)).filter((r) => !r.fork && !r.private && r.pushed_at > since);
+    const list = [];
+    for (const r of repos.slice(0, 8)) {
+      for (const c of await ghGet(`https://api.github.com/repos/${r.full_name}/commits?author=${LOGIN}&since=${since}&per_page=100`)) {
+        const msg = clean(String(c.commit?.message || "").split("\n")[0]);
+        if (!msg || /^(chore|merge)\b/i.test(msg)) continue;
+        list.push({ repo: r.name, sha: c.sha.slice(0, 7), msg, at: c.commit?.author?.date || c.commit?.committer?.date });
+      }
+    }
+    list.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    return { updated: new Date().toISOString(), total: list.length, repos: new Set(list.map((c) => c.repo)).size, list: list.slice(0, 7) };
+  });
+}
+function shipped(t, s, stats) {
+  const rows = s?.list || [], total = s?.total || 0, nRepos = s?.repos || 0;
+  const week = (stats?.calendar || []).flat().slice(-7).reduce((n, d) => n + (d[1] || 0), 0);
+  const y0 = 124, yEnd = y0 + Math.max(rows.length, 1) * 28 + 12, H = yEnd + 84;
+  const cut = (v, n) => (v.length > n ? v.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : v);
+  const out = [`<line x1="0" y1="48" x2="${W}" y2="48" stroke="${t.line}"/>`];
+  [24, 44, 64].forEach((x) => out.push(`<circle cx="${x}" cy="24" r="6" fill="none" stroke="${t.fg3}" stroke-width="1.5"/>`));
+  out.push(text(W / 2, 29, "mrkatha · shipped this week", "m", `font-size="13" text-anchor="middle" fill="${t.fg2}"`),
+    text(W - 24, 29, "redrawn every 4 hours", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`),
+    `<g class="e" ${delay(60)}><text x="32" y="88" class="m" font-size="13" xml:space="preserve"><tspan fill="${t.accentText}" font-weight="700">$ </tspan><tspan fill="${t.fg}">git log --oneline --since="1 week ago"</tspan><tspan fill="${t.fg3}">   # all my public repos</tspan></text></g>`);
+  rows.forEach((c, i) => {
+    const y = y0 + i * 28;
+    out.push(`<g class="e" ${delay(120 + i * 60)}>${text(32, y, c.sha, "m", `font-size="13" fill="${t.fg3}"`)}${text(104, y, cut(c.repo, 18), "m", `font-size="13" font-weight="700" fill="${t.accentText}"`)}${text(264, y, cut(c.msg, 56), "m", `font-size="13" fill="${t.fg}"`)}${text(W - 32, y, ago(c.at), "m", `font-size="12" text-anchor="end" fill="${t.fg3}"`)}</g>`);
+  });
+  if (!rows.length) out.push(`<g class="e" ${delay(120)}>${text(32, y0, "a quiet week in public: the work this week is in private client repos", "m", `font-size="13" fill="${t.fg2}"`)}</g>`);
+  const summary = `${total} public commit${total === 1 ? "" : "s"} in ${nRepos} repo${nRepos === 1 ? "" : "s"}${week ? ` · ${week} contributions in all, ${week > 2 * total ? "most of them in private repos" : "public and private"}` : ""}`;
+  out.push(`<line x1="32" y1="${yEnd - 4}" x2="${W - 32}" y2="${yEnd - 4}" stroke="${t.line}"/>`,
+    `<g class="e" ${delay(120 + rows.length * 60)}>${text(32, yEnd + 24, summary, "m", `font-size="12" fill="${t.fg2}"`)}</g>`,
+    `${text(32, yEnd + 58, "$", "m", `font-size="13" font-weight="700" fill="${t.accentText}"`)}<rect x="48" y="${yEnd + 46}" width="8" height="16" fill="${t.fg2}"><animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="discrete" values="1;0"/></rect>`);
+  return svg(W, H, t, out.join("\n"), { title: `Shipped this week: ${summary}. ${rows.map((c) => `${c.repo}: ${c.msg}`).join("; ")}`, fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
@@ -1293,8 +1414,9 @@ async function main() {
   const stats = await loadStats();
   const ascii = await readFile(at("assets/ascii.txt"), "utf8");
   const wave = (await readFile(at("assets/wave.txt"), "utf8")).trimEnd().split("\n~\n");
-  const [work, revs, slots] = await Promise.all([loadWork(), loadReviews(), loadSlots()]);
-  console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots`);
+  const [work, revs, slots, asked, ship] = await Promise.all([loadWork(), loadReviews(), loadSlots(), loadQuestions(), loadShipped()]);
+  const calls = JSON.parse(await readFile(at("data/calls.json"), "utf8").catch(() => "null")); // from scripts/calls.mjs
+  console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots, ${asked?.length ?? 0} featured questions, ${ship?.total ?? 0} public commits this week, ${calls ? calls.conversations : "no"} calls`);
   await mkdir(at("assets/"), { recursive: true });
   const files = {};
   for (const [name, t] of Object.entries(THEMES)) {
@@ -1305,7 +1427,9 @@ async function main() {
     if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
     files[`book-${name}.svg`] = book(t, slots);
     files[`ask-${name}.svg`] = ask(t);
-    files[`talk-${name}.svg`] = talk(t);
+    files[`talk-${name}.svg`] = talk(t, calls);
+    if (asked?.length) files[`questions-${name}.svg`] = questions(t, asked);
+    files[`shipped-${name}.svg`] = shipped(t, ship, stats);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
@@ -1322,6 +1446,7 @@ async function main() {
   for (const [f, content] of Object.entries(files)) await writeFile(at(`assets/${f}`), content);
   await writeFile(at("data/stats.json"), JSON.stringify(stats, null, 1) + "\n");
   if (work?.live?.length) await writeWorkBlock(work);
+  if (asked) await writeQuestionsBlock(asked);
   const sizes = await Promise.all(Object.keys(files).map(async (f) => (await readFile(at(`assets/${f}`))).length));
   console.log(`wrote ${Object.keys(files).length} SVGs, ${Math.round(sizes.reduce((a, b) => a + b, 0) / 1024)} KB in total`);
 }
