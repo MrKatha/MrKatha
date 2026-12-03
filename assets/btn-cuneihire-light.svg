@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="48" viewBox="0 0 152 48" role="img" aria-label="CuneiHire">
+<title>CuneiHire</title>
+<style>.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}</style>
+<rect x=".5" y=".5" width="151" height="47" rx="8" fill="#FFFFFF" stroke="#E5E5E5"/>
+
+<text x="20" y="29" class="s" font-size="15" font-weight="600" fill="#0A0A0A">CuneiHire</text>
+<text x="132" y="29" class="s" font-size="15" font-weight="600" text-anchor="end" fill="#525252">↗</text>
+</svg>
