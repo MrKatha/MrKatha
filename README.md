@@ -59,6 +59,13 @@
   <img alt="Stack: TypeScript, JavaScript, Python, Next.js, React, Node.js, Tailwind, FastAPI, Supabase, Postgres, Claude Code, Claude API, n8n, ElevenLabs, Twilio, Deepgram, Docker, Vercel, DigitalOcean, GitHub Actions." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/stack-light.svg" width="100%">
 </picture>
 
+<a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute."><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-dark.svg">
+  <img alt="Guestbook wall: avatars of visitors who signed. Click to sign: open an issue titled guestbook and a GitHub Action adds you within a minute." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/guestbook-light.svg" width="100%">
+</picture></a>
+
+<p align="center"><b><a href="https://github.com/MrKatha/MrKatha/issues/new?title=guestbook&body=Press%20Create.%20Your%20avatar%20joins%20the%20wall%20on%20github.com%2FMrKatha%20in%20about%20a%20minute.">Sign the guestbook ↗</a></b></p>
+
 <br>
 
 ### More I've built

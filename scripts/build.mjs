@@ -336,8 +336,14 @@ function neofetch(t, s, ascii) {
   // portrait
   const ah = rows.length * 12, ay = top - 12 + Math.max(0, (lines.length * lh - ah) / 2);
   out.push(`<defs><linearGradient id="pg" x1="0" y1="${ay}" x2="0" y2="${ay + ah}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.accent}"/><stop offset=".4" stop-color="${t.fg}"/><stop offset="1" stop-color="${t.fg2}"/></linearGradient></defs>`);
-  out.push(`<g class="f" ${delay(0)}><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${rows
-    .map((r, i) => `<tspan x="32" y="${r1(ay + 10 + i * 12)}">${esc(r)}</tspan>`).join("")}</text></g>`);
+  // the portrait prints itself row by row, then an orange scan line sweeps it every 7 s
+  const portrait = rows.map((r, i) => `<tspan x="32" y="${r1(ay + 10 + i * 12)}">${esc(r)}</tspan>`).join("");
+  const printed = rows.map((_, i) => r1((i + 1) * 12 + 4));
+  const top0 = r1(ay - 40), bottom0 = r1(ay + ah + 12);
+  out.push(`<defs><clipPath id="reveal"><rect x="24" y="${r1(ay - 2)}" width="360" height="0"><animate attributeName="height" begin="0.2s" dur="1.2s" fill="freeze" calcMode="discrete" values="0;${printed.join(";")}"/></rect></clipPath>
+<clipPath id="scan"><rect x="24" y="${top0}" width="360" height="30"><animate attributeName="y" begin="1.6s" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;1" values="${top0};${bottom0};${bottom0}" keySplines="${EASE};0 0 1 1"/></rect></clipPath></defs>`);
+  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${portrait}</text></g>`);
+  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${portrait}</text></g>`);
 
   // info lines
   lines.forEach((l, i) => {
@@ -747,6 +753,75 @@ ${doneAt ? `<g>${during(T, 0, doneAt)}${res("running…", t.fg3)}</g>` : ""}<g o
   return svg(W, H, t, out.join("\n"), { title: "A Claude Code session, replayed: from one prompt to a tested, documented, deployed voice agent", fonts: "M" });
 }
 
+// ---------------------------------------------------------------- 13. guestbook
+// Visitors sign by opening an issue titled "guestbook". The issues are the database: every build
+// re-reads them (public data), so concurrent signatures never conflict. Label an issue "hide" to drop it.
+async function loadGuestbook() {
+  const cached = JSON.parse(await readFile(at("data/guestbook.json"), "utf8").catch(() => "[]"));
+  if (!TOKEN) return cached;
+  const headers = { Authorization: `bearer ${TOKEN}`, "User-Agent": "profile-build", Accept: "application/vnd.github+json" };
+  let issues = [];
+  for (let page = 1; page <= 5; page++) {
+    let res;
+    try { res = await fetch(`https://api.github.com/repos/${LOGIN}/${LOGIN}/issues?state=all&per_page=100&page=${page}&sort=created&direction=asc`, { headers }); }
+    catch { console.log("guestbook: network error, using cache"); return cached; }
+    if (!res.ok) { console.log(`guestbook: HTTP ${res.status}, using cache`); return cached; }
+    const batch = await res.json();
+    issues = issues.concat(batch);
+    if (batch.length < 100) break;
+  }
+  const seen = new Set(), list = [];
+  for (const i of issues) {
+    if (i.pull_request || !/^\s*guestbook\b/i.test(i.title || "")) continue;
+    if (i.user?.type !== "User" || (i.labels || []).some((l) => l.name === "hide")) continue;
+    const login = i.user.login;
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(login) || seen.has(login.toLowerCase())) continue;
+    seen.add(login.toLowerCase());
+    list.push({ login, id: i.user.id, date: i.created_at.slice(0, 10) });
+  }
+  const keep = list.reverse().slice(0, 48); // newest first
+  for (const g of keep) {
+    const hit = cached.find((c) => c.login === g.login && c.avatar);
+    if (hit) { g.avatar = hit.avatar; continue; }
+    try {
+      const r = await fetch(`https://avatars.githubusercontent.com/u/${g.id}?s=64&v=4`);
+      const type = (r.headers.get("content-type") || "").split(";")[0];
+      if (r.ok && /^image\/(png|jpeg|gif|webp)$/.test(type)) g.avatar = `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`;
+    } catch { /* drawn as an initial instead */ }
+  }
+  console.log(`guestbook: ${keep.length} signature${keep.length === 1 ? "" : "s"}`);
+  return keep;
+}
+
+function guestbook(t, entries) {
+  const per = 12, cell = 62, top = 216, rowH = 84;
+  const slots = Math.ceil((entries.length + 1) / per) * per; // always one open seat
+  const H = top + (slots / per) * rowH + 24;
+  const n = entries.length;
+  const out = [panelHead(t, "GUESTBOOK", "Sign the wall",
+    ["Open an issue titled guestbook and your avatar lands here in about", "a minute. A GitHub Action reads it, redraws this wall and closes it."], null)];
+  out.push(`<g class="e">${text(W - 48, 72, `${n} signature${n === 1 ? "" : "s"}`, "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
+  const defs = [], cells = [];
+  const short = (s) => (s.length > 8 ? s.slice(0, 7) + "…" : s);
+  for (let k = 0; k < slots; k++) {
+    const cx = 48 + cell * (k % per) + cell / 2, cy = top + Math.floor(k / per) * rowH + 20, e = entries[k];
+    const d = delay(160 + Math.min(k, 24) * 20);
+    if (e) {
+      defs.push(`<clipPath id="av${k}"><circle cx="${cx}" cy="${cy}" r="20"/></clipPath>`);
+      const face = e.avatar
+        ? `<image href="${e.avatar}" x="${cx - 20}" y="${cy - 20}" width="40" height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#av${k})"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="20" fill="${t.surface}"/>${text(cx, cy + 5, e.login[0].toUpperCase(), "s", `font-size="15" font-weight="700" text-anchor="middle" fill="${t.fg}"`)}`;
+      cells.push(`<g class="e" ${d}>${face}<circle cx="${cx}" cy="${cy}" r="20.5" fill="none" stroke="${k === 0 ? t.accent : t.line}" stroke-width="${k === 0 ? 2 : 1}"/>${text(cx, cy + 38, short(e.login), "m", `font-size="11" text-anchor="middle" fill="${k === 0 ? t.accentText : t.fg2}"`)}</g>`);
+    } else if (k === n) {
+      cells.push(`<g class="e" ${d}><circle cx="${cx}" cy="${cy}" r="20" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-dasharray="3 4"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="12s" repeatCount="indefinite"/></circle>${text(cx, cy + 6, "+", "s", `font-size="20" font-weight="500" text-anchor="middle" fill="${t.accentText}"`)}${text(cx, cy + 38, "you?", "m", `font-size="11" font-weight="700" text-anchor="middle" fill="${t.accentText}"`)}</g>`);
+    } else {
+      cells.push(`<circle class="f" ${d} cx="${cx}" cy="${cy}" r="20" fill="none" stroke="${t.line}" stroke-dasharray="2 4"/>`);
+    }
+  }
+  return svg(W, H, t, [out.join("\n"), `<defs>${defs.join("")}</defs>`, cells.join("\n")].join("\n"),
+    { title: `Guestbook: ${n} signature${n === 1 ? "" : "s"}. Open an issue titled guestbook to sign.` });
+}
+
 // ---------------------------------------------------------------- 7. stack grid
 async function stack(t) {
   const cols = 10, cellW = (W - 64) / cols, top = 108, rowH = 88;
@@ -778,6 +853,13 @@ async function main() {
   const b64 = async (p) => (await readFile(at(p))).toString("base64");
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
   FONT.M = `@font-face{font-family:M;src:url(data:font/woff2;base64,${await b64("scripts/fonts/jetbrains-mono.woff2")}) format("woff2");font-weight:400 800}`;
+  const signed = await loadGuestbook();
+  await writeFile(at("data/guestbook.json"), JSON.stringify(signed, null, 1) + "\n");
+  if (process.argv[2] === "guestbook") { // fast path for the guestbook workflow: only the wall
+    for (const [name, t] of Object.entries(THEMES)) await writeFile(at(`assets/guestbook-${name}.svg`), guestbook(t, signed));
+    console.log("wrote the guestbook wall");
+    return;
+  }
   const stats = await loadStats();
   const ascii = await readFile(at("assets/ascii.txt"), "utf8");
   await mkdir(at("assets/"), { recursive: true });
@@ -791,6 +873,7 @@ async function main() {
     files[`voice-${name}.svg`] = voice(t);
     files[`cuneihire-${name}.svg`] = cuneihire(t);
     files[`session-${name}.svg`] = session(t);
+    files[`guestbook-${name}.svg`] = guestbook(t, signed);
     files[`stack-${name}.svg`] = await stack(t);
     files[`footer-${name}.svg`] = footer(t);
     for (const v of VENTURES) files[`card-${v.id}-${name}.svg`] = venture(v, t);
