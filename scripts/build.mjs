@@ -54,10 +54,6 @@ const STACK = [
 ];
 const LINKS = [
   { id: "book", label: "Book a call", primary: true },
-  { id: "talk", label: "Talk to my AI" },
-  { id: "konekt", label: "Konekt" },
-  { id: "cuneihive", label: "Cuneihive" },
-  { id: "cuneihire", label: "CuneiHire" },
   { id: "website", label: "Website" },
   { id: "linkedin", label: "LinkedIn" },
 ];
@@ -339,20 +335,24 @@ function neofetch(t, s, ascii, wave = [], now = "") {
   const ah = rows.length * 12, ay = top - 12 + Math.max(0, (lines.length * lh - ah) / 2);
   out.push(`<defs><linearGradient id="pg" x1="0" y1="${ay}" x2="0" y2="${ay + ah}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.accent}"/><stop offset=".4" stop-color="${t.fg}"/><stop offset="1" stop-color="${t.fg2}"/></linearGradient></defs>`);
   // the portrait prints itself row by row, then an orange scan line sweeps it every 7 s
-  const portrait = rows.map((r, i) => `<tspan x="32" y="${r1(ay + 10 + i * 12)}">${esc(r)}</tspan>`).join("");
+  // it waves with its own right arm: the first LEFT columns of each row come in frames from scripts/make-wave.py
+  // (arm down as photographed, rising, left, upright, right); the rest of each row is drawn once
+  const LEFT = 18, rowY = (i) => r1(ay + 10 + i * 12);
+  const tsp = (x, i, s) => (s.trim() ? `<tspan x="${x}" y="${rowY(i)}">${esc(s)}</tspan>` : "");
+  const still = rows.map((r, i) => tsp(32 + LEFT * 6, i, r.slice(LEFT))).join("");
+  const frames = [rows.map((r) => r.slice(0, LEFT)), ...wave.map((f) => f.split("\n"))];
   const printed = rows.map((_, i) => r1((i + 1) * 12 + 4));
   const top0 = r1(ay - 40), bottom0 = r1(ay + ah + 12);
   out.push(`<defs><clipPath id="reveal"><rect x="24" y="${r1(ay - 2)}" width="360" height="0"><animate attributeName="height" begin="0.2s" dur="1.2s" fill="freeze" calcMode="discrete" values="0;${printed.join(";")}"/></rect></clipPath>
 <clipPath id="scan"><rect x="24" y="${top0}" width="360" height="30"><animate attributeName="y" begin="1.6s" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;1" values="${top0};${bottom0};${bottom0}" keySplines="${EASE};0 0 1 1"/></rect></clipPath></defs>`);
-  // a raised hand beside the face waves hello twice every 6 s (three frames from scripts/make-wave.py)
-  const swing = [[0, 0], [0.25, 1], [0.5, 2], [0.75, 1], [1, 0], [1.25, 1], [1.5, 2], [1.75, 1]];
-  const hand = (fill, weight = "") => wave.map((fr, k) => {
-    const sp = fr.split("\n").map((r, i) => (r.trim() ? `<tspan x="32" y="${r1(ay + 10 + i * 12)}">${esc(r)}</tspan>` : "")).join("");
-    const a = anim("opacity", 6, swing.map(([sec, f]) => [sec, f === k ? 1 : 0]), true).replace("<animate ", '<animate begin="1.6s" ');
-    return `<g opacity="${k === 1 ? 1 : 0}">${a}<text class="m" font-size="10" fill="${fill}"${weight} xml:space="preserve">${sp}</text></g>`;
+  // every 6 s, starting once the portrait has printed: raise the arm, wave twice, lower it, rest
+  const moves = [[0, 1], [0.2, 3], [0.5, 2], [0.8, 3], [1.1, 4], [1.4, 3], [1.7, 2], [2.0, 3], [2.3, 4], [2.6, 3], [2.9, 1], [3.1, 0]];
+  const arm = (fill, weight = "") => (frames.length > 1 ? frames : frames.slice(0, 1)).map((fr, k) => {
+    const a = frames.length > 1 ? anim("opacity", 6, moves.map(([sec, f]) => [sec, f === k ? 1 : 0]), true).replace("<animate ", '<animate begin="1.6s" ') : "";
+    return `<g opacity="${k === 0 ? 1 : 0}">${a}<text class="m" font-size="10" fill="${fill}"${weight} xml:space="preserve">${fr.map((r, i) => tsp(32, i, r)).join("")}</text></g>`;
   }).join("");
-  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${portrait}</text>${hand("url(#pg)")}</g>`);
-  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${portrait}</text>${hand(t.accent, ' font-weight="800"')}</g>`);
+  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${still}</text>${arm("url(#pg)")}</g>`);
+  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${still}</text>${arm(t.accent, ' font-weight="800"')}</g>`);
 
   // info lines
   lines.forEach((l, i) => {
@@ -513,21 +513,37 @@ function liveTag(t, label) {
   const w = label.length * 6.6 + (label.length - 1) * 1.5;
   return `<circle class="pulse" cx="${r1(W - 48 - w - 12)}" cy="68" r="4" fill="${t.accent}"/>${text(W - 48, 72, label, "m", `${label11(t, t.fg2)} text-anchor="end"`)}`;
 }
-function panelHead(t, label, title, sub, tag) {
+function panelHead(t, label, title, sub, tag, brand) {
   return [
-    `<g class="e">${text(48, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${tag ? liveTag(t, tag) : ""}</g>`,
+    `<g class="e">${brand ? logo(t, brand, 48, 55, 24) : ""}${text(brand ? 84 : 48, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${tag ? liveTag(t, tag) : ""}</g>`,
     `<g class="e" ${delay(60)}>${text(48, 112, title, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`)}</g>`,
     `<g class="e" ${delay(120)}>${sub.map((l, i) => text(48, 142 + i * 22, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}</g>`,
   ].join("\n");
+}
+// company logos in the theme's ink: masks from scripts/make-logos.py, Konekt's mark drawn as vector
+const LOGO = { cuneihive: "", cuneihire: "" };
+let logoN = 0;
+function logo(t, name, x, y, s) {
+  if (name === "konekt") {
+    const petals = [0, 60, 120, 180, 240, 300].map((a, i) => `<ellipse cx="32" cy="17.5" rx="7" ry="12.5" transform="rotate(${a} 32 32)" fill="${t.fg}"${i % 2 ? ' opacity=".55"' : ""}/>`).join("");
+    return `<g transform="translate(${x} ${y}) scale(${r1((s / 64) * 1000) / 1000})">${petals}</g>`;
+  }
+  const id = `lg${++logoN}`;
+  return `<mask id="${id}"><image href="data:image/png;base64,${LOGO[name]}" x="${x}" y="${y}" width="${s}" height="${s}"/></mask><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${t.fg}" mask="url(#${id})"/>`;
+}
+// a card's call to action, drawn as an outlined button (orange stays for booking, asking and talking)
+function cta(t, y, label, note = "") {
+  const w = Math.round(40 + label.length * 8.4);
+  return `<g class="e" ${delay(200)}><rect x="48.5" y="${y + 0.5}" width="${w - 1}" height="43" rx="8" fill="${t.surface}" stroke="${t.fg3}"/>${text(68, y + 27, label, "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}${note ? text(48 + w + 16, y + 27, note, "m", `font-size="12" fill="${t.fg2}"`) : ""}</g>`;
 }
 const dotted = (t, d) => `<path d="${d}" fill="none" stroke="${t.fg3}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 6"/>`;
 const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`);
 
 // ---------------------------------------------------------------- 9. Konekt: every account as one
 function konekt(t) {
-  const H = 444, T = 9, hold = 8.3;
+  const H = 516, T = 9, hold = 8.3;
   const out = [panelHead(t, "KONEKT · CO-FOUNDER", "Every LinkedIn account, run as one",
-    ["One campaign spread across every account. Each account keeps its", "own limits and a dedicated IP. Every reply lands in one inbox."], "LIVE")];
+    ["One campaign spread across every account. Each account keeps its", "own limits and a dedicated IP. Every reply lands in one inbox."], "LIVE", "konekt")];
   const defs = [], lines = [], dots = [], boxes = [];
   const rows = [0, 1, 2, 3, 4].map((i) => 228 + i * 36);
   const C = { x: 48, y: 256, w: 168, h: 88 }, cy = 300;
@@ -591,15 +607,15 @@ ${text(x + A.w - 12, ry + 4, `IP ${n}`, "m", `font-size="12" text-anchor="end" f
   boxes.push(`<g class="e" ${delay(420)}>${ib.join("\n")}</g>`);
 
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(200)}>${lines.join("")}</g>`, dots.join("\n"), boxes.join("\n"),
-    caption(t, H, "works with ChatGPT, Claude, Cursor and Grok · konekt.so")];
+    cta(t, H - 86, "Visit konekt.so ↗", "live · anyone can subscribe"), caption(t, H, "works with ChatGPT, Claude, Cursor and Grok")];
   return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each with its own limits and IP, every reply in one master inbox" });
 }
 
 // ---------------------------------------------------------------- 10. Cuneihive: a voice agent on a call
 function voice(t) {
-  const H = 460, T = 14, hold = 13.2, sysAt = 10.1;
+  const H = 532, T = 14, hold = 13.2, sysAt = 10.1;
   const out = [panelHead(t, "CUNEIHIVE · VOICE AI", "An agent that picks up the phone",
-    ["It answers questions, qualifies the lead, books the visit", "and logs every call to the CRM, day or night."], "DEMO CALL")];
+    ["It answers questions, qualifies the lead, books the visit", "and logs every call to the CRM, day or night."], "DEMO CALL", "cuneihive")];
   const defs = [], g = [], tr = [];
   const L = [
     ["AI", "Hi, thanks for calling. How can I help?", 0.8],
@@ -651,15 +667,15 @@ function voice(t) {
     card.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [at, 1], [hold + 0.4, 0]], true)}<rect x="${x}" y="${y}" width="56" height="28" rx="8" fill="${t.accent}"/>${text(x + 28, y + 18, lab, "m", `font-size="11" font-weight="700" text-anchor="middle" fill="${t.onAccent}"`)}</g>`);
   });
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="e" ${delay(160)}>${card.join("\n")}</g>`, g.join("\n"),
-    caption(t, H, "a demo call · cuneihive.com")];
+    cta(t, H - 86, "Visit cuneihive.com ↗", "voice agents for inbound, outbound and booking"), caption(t, H, "a demo call")];
   return svg(W, H, t, body.join("\n"), { title: "Cuneihive voice AI: a demo call where the agent answers, qualifies the lead, books a visit and logs the call", fonts: "IM" });
 }
 
 // ---------------------------------------------------------------- 11. CuneiHire: applicants to hires
 function cuneihire(t) {
-  const H = 440, T = 12, hold = 11.3;
+  const H = 512, T = 12, hold = 11.3;
   const out = [panelHead(t, "CUNEIHIRE · FOUNDER", "Custom-deployed hiring platforms",
-    ["Every client gets its own deployment, brand and database, run and watched", "by us. Desk is live with a demo; Agency adds AI screening and interviews."], "LIVE DEMO")];
+    ["Every client gets its own deployment, brand and database, run and watched", "by us. Desk is live with a demo; Agency adds AI screening and interviews."], "LIVE DEMO", "cuneihire")];
   const stages = ["APPLY", "AI SCREEN", "SHORTLIST", "INTERVIEW", "OFFER", "ONBOARD"];
   const xs = stages.map((_, i) => 48 + 124 * (i + 0.5));
   const lanes = [0, 1, 2, 3, 4].map((j) => 248 + j * 24);
@@ -691,7 +707,7 @@ function cuneihire(t) {
     ts.forEach((s, n) => counters.push(`<g opacity="0">${during(T, s, n + 1 < ts.length ? ts[n + 1] : hold + 0.3)}${num(String(n + 1), k === stages.length - 1 ? t.accentText : t.fg)}</g>`));
   });
   const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, cand.join("\n"), `<g class="f" ${delay(240)}>${counters.join("\n")}</g>`,
-    caption(t, H, "an illustrative flow · demo at desk.cuneihire.com")];
+    cta(t, H - 86, "Visit cuneihire.com ↗", "live demo at desk.cuneihire.com"), caption(t, H, "an illustrative flow")];
   return svg(W, H, t, body.join("\n"), { title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
 }
 
@@ -972,31 +988,32 @@ async function loadSlots() {
 
 // ---------------------------------------------------------------- ventures: the companies and my role in each
 function ventures(t) {
-  const H = 336;
+  const H = 408;
   const out = [panelHead(t, "VENTURES", "The companies I run", ["I founded Cuneihive and CuneiHire and co-founded Konekt.", "The panels below show each one at work."], "OPEN TO PROJECTS")];
   const cols = [
-    { role: "CO-FOUNDER", name: "Konekt", line: "LinkedIn outreach for teams", url: "konekt.so", state: "selling" },
-    { role: "FOUNDER", name: "Cuneihive", line: "AI agents built and run for you", url: "cuneihive.com", state: "consulting" },
-    { role: "FOUNDER", name: "CuneiHire", line: "Custom hiring platforms", url: "cuneihire.com", state: "live demo" },
+    { role: "CO-FOUNDER", brand: "konekt", name: "Konekt", line: "LinkedIn outreach for teams", url: "konekt.so", state: "selling" },
+    { role: "FOUNDER", brand: "cuneihive", name: "Cuneihive", line: "AI agents built and run for you", url: "cuneihive.com", state: "consulting" },
+    { role: "FOUNDER", brand: "cuneihire", name: "CuneiHire", line: "Custom hiring platforms", url: "cuneihire.com", state: "live demo" },
   ];
   cols.forEach((c, i) => {
     const x = 48 + i * 256;
     out.push(`<g class="e" ${delay(180 + i * 80)}><rect x="${x}" y="196" width="232" height="104" rx="12" fill="${t.surface}" stroke="${t.line}"/>
-${text(x + 20, 222, c.role, "m", label11(t, t.accentText))}
+${text(x + 20, 222, c.role, "m", label11(t, t.accentText))}${logo(t, c.brand, x + 188, 208, 24)}
 <circle class="pulse" cx="${r1(x + 212 - c.state.length * 6.6 - 10)}" cy="286" r="3.5" fill="${t.accent}"/>${text(x + 212, 290, c.state, "m", `font-size="11" text-anchor="end" fill="${t.fg2}"`)}
 ${text(x + 20, 252, c.name, "s", `font-size="20" font-weight="700" letter-spacing="-0.3" fill="${t.fg}"`)}
 ${text(x + 20, 274, c.line, "s", `font-size="13" fill="${t.fg2}"`)}
-${text(x + 20, 290, `${c.url} ↗`, "m", `font-size="11" font-weight="700" fill="${t.accentText}"`)}</g>`);
+${text(x + 20, 290, c.url, "m", `font-size="11" fill="${t.fg3}"`)}</g>`);
   });
+  out.push(cta(t, H - 86, "Visit my website ↗", "msa.cuneihive.com · case studies and contact"));
   return svg(W, H, t, out.join("\n"), { title: "Ventures: co-founder of Konekt (LinkedIn outreach for teams), founder of Cuneihive (AI agents, built and run for you) and founder of CuneiHire (custom-deployed hiring platforms)" });
 }
 
 // ---------------------------------------------------------------- Cuneihive: agent as a service
 // Loop of 12 s: diagnose (0-3 s), build (3-6 s), run (6-12 s).
 function cuneihive(t) {
-  const H = 476, T = 12;
+  const H = 548, T = 12;
   const out = [panelHead(t, "CUNEIHIVE · FOUNDER", "We build the system. The agents do the work.",
-    ["AI consulting and implementation, sold as a service: we find what is costing", "you money, build the stack and the AI agents on it, and keep them running."], "LIVE")];
+    ["AI consulting and implementation, sold as a service: we find what is costing", "you money, build the stack and the AI agents on it, and keep them running."], "LIVE", "cuneihive")];
   const X0 = 184;
   const infra = ["server", "database", "CRM", "phone lines", "inbox", "n8n"].map((n, j) => ({ n, x: X0 + j * 104, cx: X0 + j * 104 + 44 }));
   const agents = [
@@ -1050,7 +1067,7 @@ function cuneihive(t) {
   });
   [["finding what is costing you money", 0, 3], ["building on your stack, your data", 3, 6], ["agents live 24/7, run and watched by us", 6, 12]]
     .forEach(([l, a, b]) => g.push(`<g opacity="${a === 0 ? 1 : 0}">${during(T, a, b)}${text(W - 48, 428, l, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`));
-  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), caption(t, H, "an illustrative run · cuneihive.com")];
+  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), cta(t, H - 86, "Visit cuneihive.com ↗", "AI agents, built and run for you"), caption(t, H, "an illustrative run")];
   return svg(W, H, t, body.join("\n"), { title: "Cuneihive, agent as a service: diagnose what costs money, build the stack and AI agents on it, then run them; counters show calls answered, leads qualified, tickets resolved and reports sent" });
 }
 
@@ -1089,7 +1106,7 @@ function reviews(t, list) {
     for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r; pts.push(`${r1(x + rr * Math.cos(a))},${r1(y + rr * Math.sin(a))}`); }
     return pts.join(" ");
   };
-  const out = [panelHead(t, "CLIENTS", "What clients say", ["Reviews clients left on cuneihive.com, word for word."], null)];
+  const out = [panelHead(t, "CLIENTS", "What clients say", ["Reviews clients left on cuneihive.com, word for word."], null, "cuneihive")];
   let y = 196;
   list.forEach((r, n) => {
     const lines = wrap(r.text, 88);
@@ -1101,7 +1118,8 @@ ${text(68, top + lines.length * 24 + 16, `${r.name}${r.company ? ` · ${r.compan
 ${[0, 1, 2, 3, 4].map((k) => `<polygon points="${star(W - 120 + k * 16, top + lines.length * 24 + 12, 6)}" fill="${k < r.rating ? t.fg3 : "none"}" stroke="${t.fg3}" stroke-width="1">${k < r.rating ? anim("fill", T, [[0, t.fg3], [0.4 + n * 0.8 + k * 0.12, t.accent], [T - 0.3, t.fg3]], true) : ""}</polygon>`).join("")}</g>`);
     y = top + lines.length * 24 + 64;
   });
-  const H = y + 8;
+  out.push(cta(t, y - 16, "Visit cuneihive.com ↗", "every review is from a real client, word for word"));
+  const H = y + 68;
   return svg(W, H, t, out.join("\n"), { title: `What clients say: ${list.map((r) => `"${r.text}" (${r.name}${r.company ? `, ${r.company}` : ""})`).join(" ")}` });
 }
 
@@ -1240,7 +1258,7 @@ function talk(t) {
   // the call to action
   g.push(`<rect x="48" y="460" width="212" height="44" rx="8" fill="${t.accent}"/>${text(68, 487, "Start a voice call ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`,
     text(276, 487, "mrkatha.github.io/talk · uses your microphone · free", "m", `font-size="12" fill="${t.fg2}"`));
-  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative call · the real one is a Vapi voice agent")];
+  const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative call · the real one runs on Claude Haiku 5.5 and Vapi")];
   return svg(W, H, t, body.join("\n"), { title: "Talk to my AI: a voice assistant in your browser at mrkatha.github.io/talk that knows my work and tells you how I would approach your project. Click to start a call." });
 }
 
@@ -1257,6 +1275,7 @@ async function writeWorkBlock(work) {
 async function main() {
   const b64 = async (p) => (await readFile(at(p))).toString("base64");
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
+  for (const k of Object.keys(LOGO)) LOGO[k] = await b64(`scripts/logos/${k}.png`);
   FONT.M = `@font-face{font-family:M;src:url(data:font/woff2;base64,${await b64("scripts/fonts/jetbrains-mono.woff2")}) format("woff2");font-weight:400 800}`;
   const signed = await loadGuestbook();
   await writeFile(at("data/guestbook.json"), JSON.stringify(signed, null, 1) + "\n");

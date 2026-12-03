@@ -7,12 +7,8 @@
 
 <p align="center">
   <a href="https://cal.id/mrkatha/github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-book-dark.svg"><img alt="Book a call" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-book-light.svg" height="44"></picture></a>
-  <a href="https://mrkatha.github.io/talk/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-talk-dark.svg"><img alt="Talk to my AI" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-talk-light.svg" height="44"></picture></a>
-  <a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-konekt-dark.svg"><img alt="Konekt" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-konekt-light.svg" height="44"></picture></a>
-  <a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-cuneihive-dark.svg"><img alt="Cuneihive" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-cuneihive-light.svg" height="44"></picture></a>
-  <a href="https://cuneihire.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-cuneihire-dark.svg"><img alt="CuneiHire" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-cuneihire-light.svg" height="44"></picture></a>
-  <a href="https://msa.cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-light.svg" height="44"></picture></a>
   <a href="https://www.linkedin.com/in/mrkatha"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-linkedin-light.svg" height="44"></picture></a>
+  <a href="https://msa.cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-light.svg" height="44"></picture></a>
 </p>
 
 <picture>
@@ -130,10 +126,10 @@ Production workflows for lead generation, outreach and operations on my own self
 
 Every panel above is a hand-built SVG, drawn by one dependency-free Node script ([`scripts/build.mjs`](scripts/build.mjs)) and redrawn every 4 hours by GitHub Actions with fresh data. Light and dark versions follow your GitHub theme. No JavaScript runs on this page: every animation is SVG's own, so it plays inside a plain image.
 
-- **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); the waving hand is three frames from [`make-wave.py`](scripts/make-wave.py).
+- **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); the wave is my own right arm, redrawn raised in four frames by [`make-wave.py`](scripts/make-wave.py). The company logos come from each site, turned into one-colour masks by [`make-logos.py`](scripts/make-logos.py) so they follow your theme.
 - **Live data:** Selected work and the Building line come from the public gallery of UMS, my command center; the reviews from cuneihive.com; the open slots from Cal ID. Each keeps its last good copy in [`data/`](data), so an outage never blanks a panel.
 - **Ask my AI** answers issues that start with `ask`: [a workflow](.github/workflows/ask.yml) sends the question to Claude Haiku 5.5 with a fact sheet built from the same data as these panels ([`facts.mjs`](scripts/facts.mjs)), posts the answer and closes the issue. Three questions a day each.
-- **Talk to my AI** is a voice page on [mrkatha.github.io/talk](https://mrkatha.github.io/talk/) ([source](https://github.com/MrKatha/MrKatha.github.io)): a [Vapi](https://vapi.ai) voice agent in the browser, set up by [`talk-agent.mjs`](scripts/talk-agent.mjs) from the same fact sheet. Its public key works only from that page and only for that one assistant.
+- **Talk to my AI** is a voice page on [mrkatha.github.io/talk](https://mrkatha.github.io/talk/) ([source](https://github.com/MrKatha/MrKatha.github.io)): a voice agent in the browser (Claude Haiku 5.5 answers, an ElevenLabs voice speaks, Deepgram listens, [Vapi](https://vapi.ai) runs the call; about 1.4 seconds from your last word to its first), set up by [`talk-agent.mjs`](scripts/talk-agent.mjs) from the same fact sheet. Its public key works only from that page and only for that one assistant.
 - **The guestbook** uses issues as its database: open one titled `guestbook` and [a workflow](.github/workflows/guestbook.yml) redraws the wall, thanks you and closes the issue.
 - **The fonts** are embedded subsets of Inter and JetBrains Mono ([`subset.py`](scripts/fonts/subset.py)), so the panels look the same on every device.
 </details>

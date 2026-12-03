@@ -41,8 +41,10 @@ const assistant = (prompt) => ({
   firstMessage: "Hi, I'm Sohaib's AI assistant. Ask me about his work and his companies, or tell me what you want built and I'll tell you how he'd approach it. This chat is transcribed so he can follow up. What brings you here?",
   firstMessageMode: "assistant-speaks-first",
   endCallMessage: "Thanks for stopping by. You can book a free call with Sohaib from this page any time. Bye!",
-  model: { provider: "openai", model: "gpt-4.1-mini", temperature: 0.4, maxTokens: 250, messages: [{ role: "system", content: prompt }], tools: [{ type: "endCall" }] },
-  voice: { provider: "vapi", voiceId: "Elliot" },
+  // the brain: Claude Haiku 5.5, the same model as Ask my AI (fast enough for voice, good at staying on facts)
+  model: { provider: "anthropic", model: "claude-haiku-5-5", temperature: 0.4, maxTokens: 250, messages: [{ role: "system", content: prompt }], tools: [{ type: "endCall" }] },
+  // the voice: ElevenLabs Flash v2.5 (their low-latency model), "Eric", a calm, friendly male voice
+  voice: { provider: "11labs", voiceId: "cjVigY5qzO86Huf0OWal", model: "eleven_flash_v2_5", stability: 0.5, similarityBoost: 0.75 },
   transcriber: { provider: "deepgram", model: "nova-3", language: "en", keyterm: ["Cuneihive", "CuneiHire", "Konekt", "Sohaib", "n8n", "Vapi"] },
   maxDurationSeconds: 300,
   silenceTimeoutSeconds: 20,
