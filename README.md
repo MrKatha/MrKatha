@@ -49,6 +49,8 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 
 <a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-dark.svg"><img alt="What clients say: reviews left on cuneihive.com." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/reviews-light.svg" width="100%"></picture></a>
 
+<a href="https://github.com/MrKatha/MrKatha/issues/new?title=ask%3A%20&body=Write%20your%20question%20after%20ask%3A%20in%20the%20title%2C%20or%20here.%20Press%20Create%3B%20the%20answer%20arrives%20as%20a%20comment%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ask-dark.svg"><img alt="Ask my AI: open an issue that starts with ask: and my AI answers it as a comment in about a minute. Click to ask a question." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/ask-light.svg" width="100%"></picture></a>
+
 <a href="https://cal.id/mrkatha/github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-dark.svg"><img alt="Book a free 30-minute project call: the next open slots, refreshed every 4 hours. Opens my booking page." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-light.svg" width="100%"></picture></a>
 
 ### How I build
@@ -127,13 +129,14 @@ Every panel above is a hand-built SVG, drawn by one dependency-free Node script 
 
 - **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); the waving hand is three frames from [`make-wave.py`](scripts/make-wave.py).
 - **Live data:** Selected work and the Building line come from the public gallery of UMS, my command center; the reviews from cuneihive.com; the open slots from Cal ID. Each keeps its last good copy in [`data/`](data), so an outage never blanks a panel.
+- **Ask my AI** answers issues that start with `ask`: [a workflow](.github/workflows/ask.yml) sends the question to Claude Haiku 5.5 with a fact sheet built from the same data as these panels ([`facts.mjs`](scripts/facts.mjs)), posts the answer and closes the issue. Three questions a day each.
 - **The guestbook** uses issues as its database: open one titled `guestbook` and [a workflow](.github/workflows/guestbook.yml) redraws the wall, thanks you and closes the issue.
 - **The fonts** are embedded subsets of Inter and JetBrains Mono ([`subset.py`](scripts/fonts/subset.py)), so the panels look the same on every device.
 </details>
 
 ### Work with me
 
-Need an AI system built, or a second opinion on one? **[Book a call](https://cal.id/mrkatha/github)**, start at **[cuneihive.com](https://cuneihive.com)** or message me on **[LinkedIn](https://www.linkedin.com/in/mrkatha)**.
+Need an AI system built, or a second opinion on one? **[Book a call](https://cal.id/mrkatha/github)**, **[ask my AI](https://github.com/MrKatha/MrKatha/issues/new?title=ask%3A%20&body=Write%20your%20question%20after%20ask%3A%20in%20the%20title%2C%20or%20here.%20Press%20Create%3B%20the%20answer%20arrives%20as%20a%20comment%20in%20about%20a%20minute.)**, start at **[cuneihive.com](https://cuneihive.com)** or message me on **[LinkedIn](https://www.linkedin.com/in/mrkatha)**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/output/snake-dark.svg">

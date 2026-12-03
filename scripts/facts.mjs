@@ -1,0 +1,47 @@
+// One fact sheet for both AIs on the profile: the voice agent (scripts/talk-agent.mjs) and Ask my AI
+// (scripts/ask.mjs). Built from the same UMS data as the panels (data/work.json), so all three agree.
+// Everything here is public; keep it that way.
+
+import { readFile } from "node:fs/promises";
+
+export const BOOK = "https://cal.id/mrkatha/github";
+export const TALK = "https://mrkatha.github.io/talk/";
+
+export async function loadWorkCache() {
+  try { return JSON.parse(await readFile(new URL("../data/work.json", import.meta.url), "utf8")); } catch { return null; }
+}
+
+export function factSheet(work) {
+  const cases = (work?.live || []).map((p) => {
+    const results = p.metrics?.length ? ` Results: ${p.metrics.map((m) => `${m.value} ${m.label}`).join("; ")}.` : "";
+    return `- ${p.name}${p.client ? ` (client: ${p.client})` : ""}: ${p.tagline}${results}`;
+  }).join("\n");
+  const now = (work?.now || []).map((n) => `- ${n}`).join("\n");
+  return `ABOUT SOHAIB
+- Muhammad Sohaib Amin, known as Mr. Katha. Based in Islamabad, Pakistan (UTC+5); works remotely with clients.
+- AI Implementation Engineer and Solution Consultant. Founder of Cuneihive and of CuneiHire; co-founder of Konekt.
+- Builds with Claude Code every day: a shared library of skills, memory that follows him across projects, documentation that updates itself, and deploys through GitHub Actions to Vercel and DigitalOcean.
+- Website: msa.cuneihive.com. LinkedIn: linkedin.com/in/mrkatha. GitHub: github.com/MrKatha.
+
+CUNEIHIVE (he is the founder), cuneihive.com
+- AI consulting and implementation agency, sold as a service: find what is costing a business money, build the fix (the stack and the AI agents on it), then run and watch it for them.
+- Services: workflow and process automation (n8n, cross-tool sync, handoffs); AI voice and conversational agents (inbound, outbound, booking); CRM and revenue pipelines (lead routing, data sync); data and content intelligence (extraction, auto-reporting, RAG).
+- Results it has delivered: AI voice receptionists that answer around the clock and book appointments, with telecom compliance; AI support agents that cut ticket triage time by about 90%; n8n CRM automations that cut manual data entry by about 60%.
+
+KONEKT (he is a co-founder), konekt.so
+- LinkedIn outreach software for teams and agencies: many LinkedIn accounts in one campaign, each with its own limits and IP, and every reply in one master inbox. Live; anyone can subscribe at konekt.so.
+
+CUNEIHIRE (he is the founder), cuneihire.com
+- Custom-deployed hiring platforms: each client gets its own deployment, brand and database, run and monitored on a monthly retainer.
+- CuneiHire Desk: a submission desk for ServiceNow partners; live demo at desk.cuneihire.com. CuneiHire Agency: a white-label recruitment platform with AI screening, cross-matching and an AI first-round interviewer; being built. CuneiHire Workforce: internal hiring with attendance, leave and hours.
+
+SELECTED WORK (live systems)
+${cases || "- See msa.cuneihive.com for case studies."}
+${now ? `\nBUILDING NOW\n${now}\n` : ""}
+STACK
+TypeScript, JavaScript, Python, Next.js, React, Node.js, FastAPI, Supabase and Postgres, n8n, Vapi, Twilio, Deepgram, ElevenLabs, Claude Code and the Claude API, Docker, Vercel, DigitalOcean, GitHub Actions.
+
+WORKING WITH HIM
+- A free project call, 15, 30 or 45 minutes, on Google Meet or Zoom, booked at ${BOOK} (the "Book a call" button on his GitHub profile and on the voice page).
+- He scopes and prices every project on that call; there is no public price list.`;
+}

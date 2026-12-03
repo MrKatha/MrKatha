@@ -1139,6 +1139,40 @@ function book(t, slots) {
   return svg(W, H, t, body.join("\n"), { title: `Book a free 30-minute project call at ${CAL.short}. ${first}` });
 }
 
+// ---------------------------------------------------------------- ask my AI: an issue that answers itself
+// (the real thing is .github/workflows/ask.yml + scripts/ask.mjs; this panel is an illustrative thread)
+function ask(t) {
+  const H = 528, T = 14, end = T - 0.4;
+  const out = [panelHead(t, "ASK MY AI", "Ask me anything, right here", ["Open an issue that starts with ask: and my AI answers it as a comment in", "about a minute, from what is public on this profile. I read every question."], "ONLINE")];
+  const q = "ask: Could you build a WhatsApp agent that books viewings?";
+  const ty = typed("aq", 96, 229, `<tspan fill="${t.fg}">${esc(q)}</tspan>`, q.length, T, 0.6, 0.04, 15);
+  const answer = [
+    "Yes, this is close to work Sohaib does: agents that answer around the clock",
+    "and book appointments, wired to your calendar and CRM through n8n. He would",
+    "map your enquiry flow first, then build the agent, then run and watch it.",
+  ];
+  const closedAt = 6.4;
+  const g = [
+    `<rect x="48" y="196" width="744" height="56" rx="12" fill="${t.surface}" stroke="${t.line}"/>`,
+    // open-issue icon, then the closed (answered) one
+    `<g>${during(T, 0, closedAt)}<circle cx="74" cy="224" r="8" fill="none" stroke="${t.fg2}" stroke-width="2"/><circle cx="74" cy="224" r="2" fill="${t.fg2}"/>${text(772, 228, "OPEN", "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`,
+    `<g opacity="0">${during(T, closedAt, end)}<circle cx="74" cy="224" r="9" fill="${t.accent}"/><path d="M70 224.5 l3 3 l6 -6.5" fill="none" stroke="${t.onAccent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${text(772, 228, "ANSWERED", "m", `${label11(t, t.accentText)} text-anchor="end"`)}</g>`,
+    ty.el,
+    `<g opacity="0">${during(T, 3.2, 4.2)}${text(72, 300, "my AI is reading the question...", "m", `font-size="13" fill="${t.fg3}"`)}</g>`,
+    `<g opacity="0">${during(T, 4.2, end)}
+<rect x="48" y="268" width="744" height="150" rx="12" fill="${t.surface}" stroke="${t.line}"/>
+<rect x="72" y="284" width="3" height="98" rx="1.5" fill="${t.accent}"/>
+${text(92, 298, "SOHAIB'S AI · CLAUDE HAIKU 5.5", "m", label11(t, t.accentText))}</g>`,
+    ...answer.map((l, i) => `<g opacity="0">${during(T, 4.6 + i * 0.5, end)}${text(92, 326 + i * 24, l, "s", `font-size="15" fill="${t.fg}"`)}</g>`),
+    `<g opacity="0">${during(T, closedAt, end)}${text(92, 402, "answered in 52 seconds · every answer ends with a link to book a call", "m", `font-size="12" fill="${t.fg3}"`)}</g>`,
+    // the call to action
+    `<rect x="48" y="442" width="196" height="44" rx="8" fill="${t.accent}"/>${text(68, 469, "Ask a question ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`,
+    text(260, 469, "opens a new issue · 3 questions a day each", "m", `font-size="12" fill="${t.fg2}"`),
+  ];
+  const body = [out.join("\n"), `<defs>${ty.def}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative thread · real answers come from Claude Haiku 5.5")];
+  return svg(W, H, t, body.join("\n"), { title: "Ask my AI: open a GitHub issue whose title starts with ask: and my AI (Claude Haiku 5.5) answers it as a comment in about a minute, from what is public on this profile. Click to ask a question." });
+}
+
 // ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
 async function writeWorkBlock(work) {
   const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
@@ -1174,6 +1208,7 @@ async function main() {
     files[`cuneihive-${name}.svg`] = cuneihive(t);
     if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
     files[`book-${name}.svg`] = book(t, slots);
+    files[`ask-${name}.svg`] = ask(t);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
