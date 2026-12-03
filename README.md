@@ -27,7 +27,7 @@
 
 <a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-dark.svg"><img alt="Cuneihive, agent as a service, animated: diagnose what costs money, build the stack and the AI agents on it, then run them while counters climb." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-light.svg" width="100%"></picture></a>
 
-<a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg"><img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead, books a site visit and logs the call to the CRM, with a live waveform and transcript." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%"></picture></a>
+<a href="https://mrkatha.github.io/talk/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg"><img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead and books a visit. Click to start a real demo call in your browser, or call +1 (321) 237-8006 to talk to the same AI." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%"></picture></a>
 
 <a href="https://cuneihire.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-dark.svg"><img alt="CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-light.svg" width="100%"></picture></a>
 
@@ -52,7 +52,10 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 
 <a href="https://cal.id/mrkatha/github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-dark.svg"><img alt="Book a free 30-minute project call: the next open slots, refreshed every 4 hours. Opens my booking page." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/book-light.svg" width="100%"></picture></a>
 
-### How I build
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-dark.svg">
+  <img alt="How I build: Idea, then Claude Code with skills, memory and docs, then GitHub Actions, then Vercel and DigitalOcean, then live." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-light.svg" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/session-dark.svg">
@@ -60,16 +63,9 @@ Live systems from my Cuneihive portfolio, pulled from my command center (UMS). O
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-dark.svg">
-  <img alt="How I build: Idea, then Claude Code with skills, memory and docs, then GitHub Actions, then Vercel and DigitalOcean, then live." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/system-light.svg" width="100%">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/stack-dark.svg">
   <img alt="Stack: TypeScript, JavaScript, Python, Next.js, React, Node.js, Tailwind, FastAPI, Supabase, Postgres, Claude Code, Claude API, n8n, ElevenLabs, Twilio, Deepgram, Docker, Vercel, DigitalOcean, GitHub Actions." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/stack-light.svg" width="100%">
 </picture>
-
-### Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-dark.svg">
@@ -129,7 +125,7 @@ Every panel above is a hand-built SVG, drawn by one dependency-free Node script 
 - **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); the wave is my own right arm, redrawn raised in four frames by [`make-wave.py`](scripts/make-wave.py). The company logos come from each site, turned into one-colour masks by [`make-logos.py`](scripts/make-logos.py) so they follow your theme.
 - **Live data:** Selected work and the Building line come from the public gallery of UMS, my command center; the reviews from cuneihive.com; the open slots from Cal ID. Each keeps its last good copy in [`data/`](data), so an outage never blanks a panel.
 - **Ask my AI** answers issues that start with `ask`: [a workflow](.github/workflows/ask.yml) sends the question to Claude Haiku 5.5 with a fact sheet built from the same data as these panels ([`facts.mjs`](scripts/facts.mjs)), posts the answer and closes the issue. Three questions a day each.
-- **Talk to my AI** is a voice page on [mrkatha.github.io/talk](https://mrkatha.github.io/talk/) ([source](https://github.com/MrKatha/MrKatha.github.io)): a voice agent in the browser (Claude Haiku 5.5 answers, an ElevenLabs voice speaks, Deepgram listens, [Vapi](https://vapi.ai) runs the call; about 1.4 seconds from your last word to its first), set up by [`talk-agent.mjs`](scripts/talk-agent.mjs) from the same fact sheet. Its public key works only from that page and only for that one assistant.
+- **Talk to my AI** is a voice page on [mrkatha.github.io/talk](https://mrkatha.github.io/talk/) ([source](https://github.com/MrKatha/MrKatha.github.io)): a voice agent in the browser (Claude Haiku 5.5 answers, an ElevenLabs voice speaks, Deepgram listens, [Vapi](https://vapi.ai) runs the call; about 1.4 seconds from your last word to its first), set up by [`talk-agent.mjs`](scripts/talk-agent.mjs) from the same fact sheet. The same AI answers the phone at +1 (321) 237-8006. Its public key works only from that page and only for that one assistant.
 - **The guestbook** uses issues as its database: open one titled `guestbook` and [a workflow](.github/workflows/guestbook.yml) redraws the wall, thanks you and closes the issue.
 - **The fonts** are embedded subsets of Inter and JetBrains Mono ([`subset.py`](scripts/fonts/subset.py)), so the panels look the same on every device.
 </details>

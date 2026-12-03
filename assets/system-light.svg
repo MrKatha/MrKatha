@@ -14,8 +14,7 @@
 
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="840" height="360" rx="16" fill="#FAFAFA"/>
-<rect x=".5" y=".5" width="839" height="359" rx="15.5" fill="none" stroke="#E5E5E5"/>
+
 <g class="e"><text x="48" y="72" class="m" font-size="13" font-weight="700" letter-spacing="2" fill="#A8502F">HOW I BUILD</text></g>
 <g class="e" style="animation-delay:60ms"><text x="48" y="112" class="s" font-size="28" font-weight="700" letter-spacing="-0.5" fill="#0A0A0A">One system behind every project</text></g>
 <g class="e" style="animation-delay:120ms"><text x="48" y="142" class="s" font-size="15" fill="#525252">Claude Code on a shared layer of skills, memory and docs.</text><text x="48" y="164" class="s" font-size="15" fill="#525252">Each build starts from what the last one learned.</text></g>

@@ -14,8 +14,7 @@
 
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="840" height="400" rx="16" fill="#0A0A0A"/>
-<rect x=".5" y=".5" width="839" height="399" rx="15.5" fill="none" stroke="#262626"/>
+
 <g class="e"><text x="48" y="72" class="m" font-size="13" font-weight="700" letter-spacing="2" fill="#D97757">THE HIVE</text></g>
 <g class="e" style="animation-delay:60ms"><text x="48" y="112" class="s" font-size="28" font-weight="700" letter-spacing="-0.5" fill="#EDEDED">One hive, every system</text></g>
 <g class="e" style="animation-delay:120ms"><text x="48" y="142" class="s" font-size="15" fill="#A3A3A3">Every venture and system I run, in one</text><text x="48" y="164" class="s" font-size="15" fill="#A3A3A3">honeycomb. UMS sits in the middle: CRM,</text><text x="48" y="186" class="s" font-size="15" fill="#A3A3A3">projects, agent memory and one inbox.</text><text x="48" y="208" class="s" font-size="15" fill="#A3A3A3">The moving dots are agents at work.</text></g>

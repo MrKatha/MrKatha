@@ -14,8 +14,7 @@
 
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="840" height="476" rx="16" fill="#FAFAFA"/>
-<rect x=".5" y=".5" width="839" height="475" rx="15.5" fill="none" stroke="#E5E5E5"/>
+
 <g class="e"><text x="48" y="72" class="m" font-size="13" font-weight="700" letter-spacing="2" fill="#A8502F">WORK WITH ME</text><circle class="pulse" cx="651.9" cy="68" r="4" fill="#D97757"/><text x="792" y="72" class="m" font-size="11" font-weight="700" letter-spacing="1.5" fill="#525252" text-anchor="end">OPEN TO PROJECTS</text></g>
 <g class="e" style="animation-delay:60ms"><text x="48" y="112" class="s" font-size="28" font-weight="700" letter-spacing="-0.5" fill="#0A0A0A">Book a project call</text></g>
 <g class="e" style="animation-delay:120ms"><text x="48" y="142" class="s" font-size="15" fill="#525252">30 minutes, free. Tell me what you want built and leave with a plan: what</text><text x="48" y="164" class="s" font-size="15" fill="#525252">to build first, how it will run, what it costs and how long it takes.</text></g>

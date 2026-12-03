@@ -8,7 +8,7 @@
 
 import { readFile } from "node:fs/promises";
 import Anthropic from "@anthropic-ai/sdk";
-import { BOOK, TALK, factSheet, loadWorkCache } from "./facts.mjs";
+import { BOOK, TALK, PHONE, factSheet, loadWorkCache } from "./facts.mjs";
 
 const REPO = process.env.GITHUB_REPOSITORY;
 const GH = process.env.GITHUB_TOKEN;
@@ -99,7 +99,7 @@ function tidy(s) {
 }
 answer = tidy(answer);
 
-const footer = `---\n**Want to go further?** [Book a free project call](${BOOK})${process.env.TALK_LIVE ? ` or [talk to my AI by voice](${TALK})` : ""}.\n\n<sub>Answered by my profile's AI (Claude Haiku 5.5), which knows only what is public on this profile. I read every question.</sub>`;
+const footer = `---\n**Want to go further?** [Book a free project call](${BOOK})${process.env.TALK_LIVE ? ` or [talk to my AI by voice](${TALK}) (or call ${PHONE})` : ""}.\n\n<sub>Answered by my profile's AI (Claude Haiku 5.5), which knows only what is public on this profile. I read every question.</sub>`;
 await reply(answer
   ? `Hi @${login},\n\n${answer}\n\n${footer}`
   : `Hi @${login}, my AI could not answer this one right now. I will see your question; meanwhile you can [book a free call](${BOOK}).`);

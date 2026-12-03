@@ -13,7 +13,6 @@
 
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="840" height="96" rx="16" fill="#0A0A0A"/>
-<rect x=".5" y=".5" width="839" height="95" rx="15.5" fill="none" stroke="#262626"/>
+
 <g class="e"><circle class="pulse" cx="282" cy="48" r="4" fill="#D97757"/><text x="294" y="53" class="s" font-size="15" font-weight="600" fill="#EDEDED">Designed and built with Claude Code</text></g>
 </svg>

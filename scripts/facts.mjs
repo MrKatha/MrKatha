@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 
 export const BOOK = "https://cal.id/mrkatha/github";
 export const TALK = "https://mrkatha.github.io/talk/";
+export const PHONE = "+1 (321) 237-8006"; // the voice line, answered by the same AI (scripts/talk-agent.mjs)
 
 export async function loadWorkCache() {
   try { return JSON.parse(await readFile(new URL("../data/work.json", import.meta.url), "utf8")); } catch { return null; }
@@ -43,5 +44,6 @@ TypeScript, JavaScript, Python, Next.js, React, Node.js, FastAPI, Supabase and P
 
 WORKING WITH HIM
 - A free project call, 15, 30 or 45 minutes, on Google Meet or Zoom, booked at ${BOOK} (the "Book a call" button on his GitHub profile and on the voice page).
-- He scopes and prices every project on that call; there is no public price list.`;
+- He scopes and prices every project on that call; there is no public price list.
+- His AI also takes voice calls: in the browser at mrkatha.github.io/talk, or by phone at ${PHONE} (a US number).`;
 }

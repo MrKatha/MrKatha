@@ -58,6 +58,8 @@ const LINKS = [
   { id: "linkedin", label: "LinkedIn" },
 ];
 // Cal ID event type made for visitors from GitHub (hidden on the public Cal ID page)
+// the voice line: a phone number answered by the same AI as the talk page (set up by scripts/talk-agent.mjs)
+const PHONE = "+1 (321) 237-8006";
 const CAL = { eventTypeId: 126870, url: "https://cal.id/mrkatha/github", short: "cal.id/mrkatha/github" };
 // companies whose UMS projects may appear here (client companies only with his word)
 const OWN = new Set(["cuneihive", "cuneihire", "mr-katha", "konekt"]);
@@ -68,7 +70,8 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
 const r1 = (n) => Math.round(n * 10) / 10;
 const FONT = { I: "", M: "" };
 
-function svg(width, height, t, body, { title, extraCss = "", fonts = "IM" } = {}) {
+// frame: draw the panel as a box (terminal windows and small cards); everything else sits straight on the page
+function svg(width, height, t, body, { title, extraCss = "", fonts = "IM", frame = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
 <style>
@@ -84,8 +87,8 @@ ${[...fonts].map((f) => FONT[f]).join("\n")}
 ${extraCss}
 @media (prefers-reduced-motion:reduce){.e,.f,.g,.pulse{animation:none!important}}
 </style>
-<rect width="${width}" height="${height}" rx="16" fill="${t.bg}"/>
-<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
+${frame ? `<rect width="${width}" height="${height}" rx="16" fill="${t.bg}"/>
+<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="15.5" fill="none" stroke="${t.line}"/>` : ""}
 ${body}
 </svg>
 `;
@@ -372,7 +375,7 @@ function neofetch(t, s, ascii, wave = [], now = "") {
   });
   const upd = new Date(s.updated || Date.now()).toISOString().slice(0, 10);
   out.push(text(W - 32, H - 24, `updated ${upd} · refreshed every 4 hours by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
-  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with a waving ASCII portrait: role, ventures, what I am building, stack and live GitHub stats", fonts: "M" });
+  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with a waving ASCII portrait: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- 4. isometric skyline
@@ -532,9 +535,9 @@ function logo(t, name, x, y, s) {
   return `<mask id="${id}"><image href="data:image/png;base64,${LOGO[name]}" x="${x}" y="${y}" width="${s}" height="${s}"/></mask><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${t.fg}" mask="url(#${id})"/>`;
 }
 // a card's call to action, drawn as an outlined button (orange stays for booking, asking and talking)
-function cta(t, y, label, note = "") {
+function cta(t, y, label, note = "", primary = false) {
   const w = Math.round(40 + label.length * 8.4);
-  return `<g class="e" ${delay(200)}><rect x="48.5" y="${y + 0.5}" width="${w - 1}" height="43" rx="8" fill="${t.surface}" stroke="${t.fg3}"/>${text(68, y + 27, label, "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}${note ? text(48 + w + 16, y + 27, note, "m", `font-size="12" fill="${t.fg2}"`) : ""}</g>`;
+  return `<g class="e" ${delay(200)}><rect x="48.5" y="${y + 0.5}" width="${w - 1}" height="43" rx="8" fill="${primary ? t.accent : t.surface}" stroke="${primary ? t.accent : t.fg3}"/>${text(68, y + 27, label, "s", `font-size="15" font-weight="600" fill="${primary ? t.onAccent : t.fg}"`)}${note ? text(48 + w + 16, y + 27, note, "m", `font-size="12" fill="${t.fg2}"`) : ""}</g>`;
 }
 const dotted = (t, d) => `<path d="${d}" fill="none" stroke="${t.fg3}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 6"/>`;
 const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`);
@@ -667,7 +670,9 @@ function voice(t) {
     card.push(`<g opacity="0">${anim("opacity", T, [[0, 0], [at, 1], [hold + 0.4, 0]], true)}<rect x="${x}" y="${y}" width="56" height="28" rx="8" fill="${t.accent}"/>${text(x + 28, y + 18, lab, "m", `font-size="11" font-weight="700" text-anchor="middle" fill="${t.onAccent}"`)}</g>`);
   });
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="e" ${delay(160)}>${card.join("\n")}</g>`, g.join("\n"),
-    cta(t, H - 86, "Visit cuneihive.com ↗", "voice agents for inbound, outbound and booking"), caption(t, H, "a demo call")];
+    cta(t, H - 86, "Start a demo call ↗", "", true),
+    `<g class="e" ${delay(220)}>${text(264, H - 59, "or call", "m", `font-size="12" fill="${t.fg2}"`)}${text(322, H - 58, PHONE, "m", `font-size="15" font-weight="700" fill="${t.fg}"`)}${text(490, H - 59, "· the same AI, any time", "m", `font-size="12" fill="${t.fg2}"`)}</g>`,
+    caption(t, H, "an illustrative call · try the real one: in your browser or by phone")];
   return svg(W, H, t, body.join("\n"), { title: "Cuneihive voice AI: a demo call where the agent answers, qualifies the lead, books a visit and logs the call", fonts: "IM" });
 }
 
@@ -763,7 +768,7 @@ ${doneAt ? `<g>${during(T, 0, doneAt)}${res("running…", t.fg3)}</g>` : ""}<g o
   out.push(`<g>${anim("opacity", T, [[0, 1], [hold, 1], [hold + 0.4, 0]])}${run.join("\n")}</g>`);
   out.push(`<rect x="32" y="452" width="${W - 64}" height="36" rx="8" fill="none" stroke="${t.line}"/>${text(48, 475, ">", "m", `font-size="13" fill="${t.fg3}"`)}`);
   out.push(`<rect x="64" y="463" width="8" height="16" fill="${t.fg2}"><animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="discrete" values="1;0"/></rect>`);
-  return svg(W, H, t, out.join("\n"), { title: "A Claude Code session, replayed: from one prompt to a tested, documented, deployed voice agent", fonts: "M" });
+  return svg(W, H, t, out.join("\n"), { title: "A Claude Code session, replayed: from one prompt to a tested, documented, deployed voice agent", fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- 14. the hive: everything I run, in one ASCII honeycomb
@@ -1096,7 +1101,7 @@ function workCard(p, t) {
   }
   out.push(`<line x1="24" y1="${h - 42}" x2="${w - 24}" y2="${h - 42}" stroke="${t.line}"/>`);
   out.push(`<g class="e" ${delay(240)}>${text(24, h - 18, "Read the case ↗", "m", `font-size="12" font-weight="700" fill="${t.accentText}"`)}<circle class="pulse" cx="${w - 64}" cy="${h - 22}" r="3.5" fill="${t.accent}"/>${text(w - 24, h - 18, "LIVE", "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
-  return svg(w, h, t, out.join("\n"), { title: `${p.name}: ${p.tagline}` });
+  return svg(w, h, t, out.join("\n"), { title: `${p.name}: ${p.tagline}`, frame: true });
 }
 
 // ---------------------------------------------------------------- what clients say (approved reviews from cuneihive.com)
@@ -1257,7 +1262,8 @@ function talk(t) {
 
   // the call to action
   g.push(`<rect x="48" y="460" width="212" height="44" rx="8" fill="${t.accent}"/>${text(68, 487, "Start a voice call ↗", "s", `font-size="15" font-weight="600" fill="${t.onAccent}"`)}`,
-    text(276, 487, "mrkatha.github.io/talk · uses your microphone · free", "m", `font-size="12" fill="${t.fg2}"`));
+    text(276, 480, "mrkatha.github.io/talk · uses your microphone · free", "m", `font-size="12" fill="${t.fg2}"`),
+    `${text(276, 498, "or call", "m", `font-size="12" fill="${t.fg2}"`)}${text(334, 498, PHONE, "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}`);
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "an illustrative call · the real one runs on Claude Haiku 5.5 and Vapi")];
   return svg(W, H, t, body.join("\n"), { title: "Talk to my AI: a voice assistant in your browser at mrkatha.github.io/talk that knows my work and tells you how I would approach your project. Click to start a call." });
 }
