@@ -23,6 +23,11 @@
   <img alt="Isometric skyline of the last 12 months of contributions, one tower per day, refreshed daily." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-dark.svg">
+  <img alt="The hive: an ASCII honeycomb with UMS, my command center, in the middle and Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code around it, with agents moving between the cells." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-light.svg" width="100%">
+</picture>
+
 <p align="center">
   <a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-konekt-dark.svg"><img alt="Konekt, co-founder: LinkedIn outreach for teams and agencies. Every account, one campaign, one inbox. konekt.so" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-konekt-light.svg" width="32%"></picture></a>
   <a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-cuneihive-dark.svg"><img alt="Cuneihive, founder: AI consulting and delivery. Agents, voice AI and automation for real business. cuneihive.com" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/card-cuneihive-light.svg" width="32%"></picture></a>

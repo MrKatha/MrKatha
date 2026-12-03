@@ -753,6 +753,59 @@ ${doneAt ? `<g>${during(T, 0, doneAt)}${res("running…", t.fg3)}</g>` : ""}<g o
   return svg(W, H, t, out.join("\n"), { title: "A Claude Code session, replayed: from one prompt to a tested, documented, deployed voice agent", fonts: "M" });
 }
 
+// ---------------------------------------------------------------- 14. the hive: everything I run, in one ASCII honeycomb
+function hive(t) {
+  const H = 400, cw = 7.8, lh = 16, top = 52;
+  const TPL = ["   ________   ", "  /        \\  ", " /          \\ ", "/            \\", "\\            /", " \\          / ", "  \\________/  "];
+  const ox = W - 48 - 36 * cw; // the flower is 36 characters wide, 19 rows tall
+  const base = (r) => top + r * lh + 12;
+  const cells = [
+    { c: 1, r: 6, name: "UMS", role: "the hub", center: true },
+    { c: 1, r: 0, name: "Konekt", role: "outreach" },
+    { c: 2, r: 3, name: "CuneiHire", role: "hiring" },
+    { c: 2, r: 9, name: "Voice AI", role: "calls" },
+    { c: 1, r: 12, name: "n8n", role: "workflows" },
+    { c: 0, r: 9, name: "Claude Code", role: "building" },
+    { c: 0, r: 3, name: "Cuneihive", role: "consulting" },
+  ];
+  cells.forEach((h) => { h.x = r1(ox + h.c * 11 * cw); h.cx = r1(h.x + 7 * cw); h.cy = base(h.r + 3) - 2; });
+  const C = cells[0], ring = cells.slice(1);
+  const out = [panelHead(t, "THE HIVE", "One hive, every system",
+    ["Every venture and system I run, in one", "honeycomb. UMS sits in the middle: CRM,", "projects, agent memory and one inbox.", "The moving dots are agents at work."], null)];
+  [["3", "ventures live", 48], ["1", "command center", 176], ["24/7", "agents at work", 320]].forEach(([n, l, x], i) =>
+    out.push(`<g class="e" ${delay(180 + i * 60)}>${text(x, 296, n, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${i === 2 ? t.accentText : t.fg}"`)}${text(x, 322, l, "s", `font-size="15" fill="${t.fg2}"`)}</g>`));
+
+  // outlines: the ring first, the center last so its orange edges win where they touch
+  const hex = (h, fill, extra = "") => `<text class="m" font-size="13" fill="${fill}" xml:space="preserve" ${extra}>${TPL.map((row, i) => `<tspan x="${h.x}" y="${base(h.r + i)}">${esc(row)}</tspan>`).join("")}</text>`;
+  const honey = [1, 2, 3, 4, 5].map((i) => {
+    const inner = TPL[i].trim().length - 2, pad = TPL[i].indexOf(TPL[i].trim()) + 1;
+    return `<tspan x="${r1(C.x + pad * cw)}" y="${base(C.r + i)}">${esc(Array.from({ length: inner }, (_, k) => ((k + i) % 2 ? " " : "·")).join(""))}</tspan>`;
+  }).join("");
+  const comb = [...ring.map((h) => hex(h, t.fg3)), `<text class="m" font-size="13" fill="${t.accent}" opacity=".55" xml:space="preserve">${honey}</text>`, hex(C, t.accent)];
+
+  // agents: each ring cell trades with the center on its own loop; one more patrols the ring
+  const bees = [];
+  const trail = (path, dur, begin) => [[3, 1, 0], [2.2, 0.5, 0.07], [1.6, 0.25, 0.14]].map(([r, o, lag]) =>
+    `<circle r="${r}" fill="${t.accent}" opacity="${o}"><animateMotion dur="${dur}s" begin="${r1(-begin - lag)}s" repeatCount="indefinite" path="${path}"/></circle>`).join("");
+  ring.forEach((h, i) => {
+    const dx = C.cx - h.cx, dy = C.cy - h.cy, len = Math.hypot(dx, dy), px = (-dy / len) * 26, py = (dx / len) * 26;
+    const mx = (h.cx + C.cx) / 2, my = (h.cy + C.cy) / 2;
+    const path = `M${h.cx},${h.cy} Q${r1(mx + px)},${r1(my + py)} ${C.cx},${C.cy} Q${r1(mx - px)},${r1(my - py)} ${h.cx},${h.cy}`;
+    bees.push(trail(path, r1(2.6 + (i % 3) * 0.4), r1(i * 0.55)));
+  });
+  bees.push(trail(`M${ring.map((h) => `${h.cx},${h.cy}`).join(" L")} Z`, 9, 0));
+
+  // label plates sit on top, so agents fly "into" a cell
+  const labels = cells.map((h) => {
+    const w = Math.max(h.name.length, h.role.length) * cw + 12;
+    return `<rect x="${r1(h.cx - w / 2)}" y="${base(h.r + 3) - 15}" width="${r1(w)}" height="38" rx="6" fill="${t.bg}"/>`
+      + text(h.cx, base(h.r + 3), h.name, "m", `font-size="13" font-weight="700" text-anchor="middle" fill="${h.center ? t.accentText : t.fg}"`)
+      + text(h.cx, base(h.r + 4), h.role, "m", `font-size="11" text-anchor="middle" fill="${t.fg3}"`);
+  });
+  const body = [out.join("\n"), `<g class="f" ${delay(120)}>${comb.join("\n")}</g>`, `<g class="f" ${delay(300)}>${bees.join("\n")}</g>`, `<g class="f" ${delay(160)}>${labels.join("\n")}</g>`];
+  return svg(W, H, t, body.join("\n"), { title: "The hive: UMS in the center of an ASCII honeycomb with Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code, agents moving between them" });
+}
+
 // ---------------------------------------------------------------- 13. guestbook
 // Visitors sign by opening an issue titled "guestbook". The issues are the database: every build
 // re-reads them (public data), so concurrent signatures never conflict. Label an issue "hide" to drop it.
@@ -873,6 +926,7 @@ async function main() {
     files[`voice-${name}.svg`] = voice(t);
     files[`cuneihire-${name}.svg`] = cuneihire(t);
     files[`session-${name}.svg`] = session(t);
+    files[`hive-${name}.svg`] = hive(t);
     files[`guestbook-${name}.svg`] = guestbook(t, signed);
     files[`stack-${name}.svg`] = await stack(t);
     files[`footer-${name}.svg`] = footer(t);
