@@ -115,7 +115,11 @@ Production workflows for lead generation, outreach and operations on my own self
 <summary><b>This profile</b> · how it works</summary>
 <br>
 
-Every panel above is a hand-built SVG, drawn by one dependency-free Node script ([`scripts/build.mjs`](scripts/build.mjs)) and redrawn every morning by GitHub Actions with fresh numbers. Light and dark versions follow your GitHub theme. The portrait is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py).
+Every panel above is a hand-built SVG, drawn by one dependency-free Node script ([`scripts/build.mjs`](scripts/build.mjs)) and redrawn every morning by GitHub Actions with fresh numbers. Light and dark versions follow your GitHub theme. No JavaScript runs on this page: every animation is SVG's own, so it plays inside a plain image.
+
+- **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py).
+- **The guestbook** uses issues as its database: open one titled `guestbook` and [a workflow](.github/workflows/guestbook.yml) redraws the wall, thanks you and closes the issue.
+- **The fonts** are embedded subsets of Inter and JetBrains Mono ([`subset.py`](scripts/fonts/subset.py)), so the panels look the same on every device.
 </details>
 
 ### Work with me
