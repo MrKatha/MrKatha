@@ -1,11 +1,11 @@
 <!-- Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0d1117,55:3a1f14,100:D97757&text=Mr.%20Katha&fontColor=ffffff&fontSize=72&fontAlignY=36&desc=Vibe%20coder.%20Builds%20anything%20with%20Claude%20Code.&descSize=20&descAlignY=58&animation=fadeIn" alt="Mr. Katha" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=200&color=0:0d1117,60:3a1f14,100:D97757&text=Mr.%20Katha&fontColor=ffffff&fontSize=72&fontAlignY=40&desc=Vibe%20coder.%20Builds%20anything%20with%20Claude%20Code.&descSize=20&descAlignY=65" alt="Mr. Katha" width="100%"/>
 </p>
 
 <p align="center">
   <a href="https://konekt.so">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=2800&pause=900&color=D97757&center=true&vCenter=true&width=720&lines=Founder+of+Cuneihive+and+CuneiHire;Co-founder+of+Konekt%2C+building+it+right+now;1%2C785+commits+in+2026.+Pair+programmer%3A+Claude+Code;Agentic+systems+%C2%B7+AI+voice+agents+%C2%B7+n8n;If+I+can+describe+it%2C+I+can+ship+it." alt="Typing intro"/>
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=2800&pause=900&color=D97757&center=true&vCenter=true&width=800&lines=Founder+of+Cuneihive+and+CuneiHire;Co-founder+of+Konekt%2C+building+it+right+now;1%2C785+commits+in+2026+with+Claude+Code;Agentic+systems+%C2%B7+AI+voice+agents+%C2%B7+n8n;If+I+can+describe+it%2C+I+can+ship+it." alt="Typing intro"/>
   </a>
 </p>
 
@@ -157,5 +157,5 @@ flowchart LR
 
 <!-- Footer -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:D97757,45:3a1f14,100:0d1117" alt="" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=80&section=footer&color=0:D97757,40:3a1f14,100:0d1117&text=Built%20with%20Claude%20Code&fontColor=ffffff&fontSize=22&fontAlignY=50" alt="Built with Claude Code" width="100%"/>
 </p>
