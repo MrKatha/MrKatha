@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-04T08:12:54.061Z",
- "total": 19,
+ "updated": "2026-12-04T08:13:31.529Z",
+ "total": 20,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "a8c80d6",
+   "msg": "Profile: every case study in a sliding carousel, a portrait that renders like a diffusion model, a faster voice AI that stops when you speak, call leads into UMS",
+   "at": "2026-12-04T08:13:11Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "2388a67",
@@ -38,12 +44,6 @@
    "sha": "cddfcbe",
    "msg": "Talk to my AI: a voice page at mrkatha.github.io/talk, linked from a new panel and button",
    "at": "2026-12-03T20:59:16Z"
-  },
-  {
-   "repo": "MrKatha.github.io",
-   "sha": "d4aaa70",
-   "msg": "Talk page: one transcript row per turn, preload the voice SDK",
-   "at": "2026-12-03T20:58:44Z"
   }
  ]
 }

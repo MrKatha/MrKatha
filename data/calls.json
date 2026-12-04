@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-03T22:10:55.606Z",
- "since": "2026-12-03T22:00:00.000Z",
+ "updated": "2026-12-04T08:13:25.842Z",
+ "since": "2026-12-04T08:15:00.000Z",
  "conversations": 0,
  "web": 0,
  "phone": 0,
  "minutes": 0,
  "avgReplyMs": null,
- "lastCallAt": null
+ "lastCallAt": null,
+ "leadsSentUntil": null
 }
