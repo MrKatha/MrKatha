@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-04T11:54:31.009Z",
- "total": 26,
+ "updated": "2026-12-04T12:03:35.571Z",
+ "total": 27,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "b6c07ed",
+   "msg": "Nothing about how Konekt works inside; website buttons become chips beside each card's header",
+   "at": "2026-12-04T12:03:08Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "05e7690",
@@ -38,12 +44,6 @@
    "sha": "5ce0cdb",
    "msg": "Talk page: it books the call and speaks English, Arabic and Urdu; calls run up to 7 minutes",
    "at": "2026-12-04T09:11:31Z"
-  },
-  {
-   "repo": "MrKatha",
-   "sha": "a8c80d6",
-   "msg": "Profile: every case study in a sliding carousel, a portrait that renders like a diffusion model, a faster voice AI that stops when you speak, call leads into UMS",
-   "at": "2026-12-04T08:13:11Z"
   }
  ]
 }
