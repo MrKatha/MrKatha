@@ -1,0 +1,34 @@
+# Every 10 minutes: callers of my voice AI who left their details go to my CRM in UMS (a new lead there also sends
+# me a WhatsApp alert). Only the last half hour of calls, and nothing is written or committed; profile.yml does the
+# full pass every 4 hours as the backstop. Sending a call twice is harmless: UMS dedupes by the Vapi call id.
+name: Voice AI leads
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leads
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # the keys are given to this step alone; caller details are never printed (Action logs are public)
+      - name: Send new leads to UMS
+        run: node scripts/calls.mjs --leads
+        env:
+          VAPI_STATS_KEY: ${{ secrets.VAPI_STATS_KEY }}
+          UMS_LEADS_KEY: ${{ secrets.UMS_LEADS_KEY }}

@@ -4,7 +4,10 @@
 //  2. Leads for my CRM: every conversation where the caller left a name or an email (or, by phone, wants a
 //     follow-up) goes to UMS's lead endpoint as a lead, with the call's summary.
 //
-//   VAPI_STATS_KEY=... UMS_LEADS_KEY=... node scripts/calls.mjs
+//   VAPI_STATS_KEY=... UMS_LEADS_KEY=... node scripts/calls.mjs            both (every 4 h, profile.yml)
+//   VAPI_STATS_KEY=... UMS_LEADS_KEY=... node scripts/calls.mjs --leads    only the calls of the last half hour, to UMS,
+//                                                                          writing nothing (every 10 min, leads.yml), so a
+//                                                                          new lead reaches my CRM, and its WhatsApp alert, fast
 //
 // In GitHub Actions both keys are repo secrets that only this step sees. Without VAPI_STATS_KEY, or when Vapi doesn't
 // answer, the last numbers stay; without UMS_LEADS_KEY no leads are sent (and none are lost: the first run with
@@ -15,11 +18,12 @@ const KEY = process.env.VAPI_STATS_KEY;
 const UMS_KEY = process.env.UMS_LEADS_KEY;
 const UMS = process.env.UMS_URL || "https://ums.mrkatha.info";
 const ASSISTANTS = { web: "565fd9e8-717f-4720-bcf1-ade6b3c61c67", phone: "9fbf9d62-fb6c-4c42-845b-2364066f9dfc" };
-const SINCE = "2026-12-04T08:15:00.000Z"; // launch: my own test calls before it don't count
+const SINCE = "2026-12-04T09:10:00.000Z"; // launch: my own test calls before it (tuning, booking, Arabic and Urdu) don't count
 const out = new URL("../data/calls.json", import.meta.url);
+const LEADS_ONLY = process.argv.includes("--leads");
 
-async function calls(assistantId) {
-  const r = await fetch(`https://api.vapi.ai/call?assistantId=${assistantId}&createdAtGt=${SINCE}&limit=1000`, {
+async function calls(assistantId, since = SINCE) {
+  const r = await fetch(`https://api.vapi.ai/call?assistantId=${assistantId}&createdAtGt=${since}&limit=1000`, {
     headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(30000),
   });
   if (!r.ok) throw new Error(`Vapi answered ${r.status}`);
@@ -32,9 +36,9 @@ const spoke = (c) => (c.messages || []).some((m) => m.role === "user");
 // UMS takes a lead at POST /api/v1/leads (an API key with crm:write) and dedupes by source + external_id, here the
 // Vapi call id, so sending a call twice is harmless. Each run sends the calls that ended since the last good run,
 // with two hours of overlap. Returns the time to start from next run, or the old one if anything failed.
-async function sendLeads(list, from) {
+async function sendLeads(list, from, overlap = 2 * 3600e3) {
   if (!UMS_KEY) { console.log("leads: no UMS_LEADS_KEY, not sending"); return from; }
-  const start = from ? Date.parse(from) - 2 * 3600e3 : 0;
+  const start = from ? Date.parse(from) - overlap : 0;
   const ended = list.filter(([, c]) => c.status === "ended" && c.endedAt && Date.parse(c.endedAt) > start && c.analysis);
   let sent = 0, created = 0, skipped = 0, failed = 0;
   for (const [channel, c] of ended) {
@@ -46,7 +50,7 @@ async function sendLeads(list, from) {
       source: "github-voice-ai", external_id: c.id, our_company: "cuneihive", site: "https://github.com/MrKatha",
       name: d.visitorName || "Phone caller", email: d.email || undefined, phone: phone || undefined, company: d.company || undefined,
       message: [d.wantsBuilt && `Wants built: ${d.wantsBuilt}`, c.analysis.summary].filter(Boolean).join("\n\n").slice(0, 2000),
-      custom: { channel, interest: d.interest || "unclear", follow_up_requested: d.followUpRequested ? "yes" : "no", notes: d.notes || "", vapi_call_id: c.id },
+      custom: { channel, interest: d.interest || "unclear", follow_up_requested: d.followUpRequested ? "yes" : "no", booked_a_call: d.booked ? "yes" : "no", notes: d.notes || "", vapi_call_id: c.id },
     };
     try {
       const r = await fetch(`${UMS}/api/v1/leads`, {
@@ -64,6 +68,12 @@ async function sendLeads(list, from) {
 
 async function main() {
   if (!KEY) return console.log("calls: no VAPI_STATS_KEY, keeping the last numbers");
+  if (LEADS_ONLY) {
+    if (!UMS_KEY) return console.log("leads: no UMS_LEADS_KEY, not sending");
+    const list = [];
+    for (const [channel, id] of Object.entries(ASSISTANTS)) for (const c of await calls(id, new Date(Date.now() - 3 * 3600e3).toISOString())) list.push([channel, c]);
+    return void (await sendLeads(list.filter(([, c]) => spoke(c)), new Date(Date.now() - 30 * 60e3).toISOString(), 0));
+  }
   const last = JSON.parse(await readFile(out, "utf8").catch(() => "{}"));
   const list = [];
   for (const [channel, id] of Object.entries(ASSISTANTS)) for (const c of await calls(id)) list.push([channel, c]);

@@ -1253,14 +1253,14 @@ ${text(92, 298, "SOHAIB'S AI · CLAUDE HAIKU 5.5", "m", label11(t, t.accentText)
 // (the real thing is mrkatha.github.io/talk, a Vapi voice agent set up by scripts/talk-agent.mjs)
 function talk(t, calls) {
   const H = calls ? 676 : 548, T = 14, end = T - 0.4, startAt = 1.0, liveAt = 1.6, endAt = 9.8;
-  const out = [panelHead(t, "TALK TO MY AI", "Or just talk to it", ["A voice assistant in your browser that knows my work. Tell it what you want", "built and it tells you how I would approach it. No sign-up, five minutes."], "LIVE")];
+  const out = [panelHead(t, "TALK TO MY AI", "Or just talk to it", ["A voice assistant that knows my work, in English, Arabic or Urdu. Tell it", "what you want built, and it books our call while you talk. No sign-up."], "LIVE")];
   const defs = [], g = [];
   const L = [
     ["AI", "Hi, I'm Sohaib's AI. What brings you here?", 1.8],
     ["YOU", "We need an agent for our support inbox.", 3.4],
     ["AI", "He builds those. One cut triage by about 90%.", 5.1],
     ["YOU", "How would he start?", 6.8],
-    ["AI", "He maps your inbox first. Book a free call?", 7.9],
+    ["AI", "He maps your inbox first. Shall I book it?", 7.9],
   ];
   const step = (who) => (who === "AI" ? 0.028 : 0.034);
   const segs = L.map(([who, s, t0]) => ({ who, t0, t1: t0 + s.length * step(who) + 0.1 }));
@@ -1293,7 +1293,7 @@ function talk(t, calls) {
   const status = (a, b, label, color, pulse) => `<g opacity="${a ? 0 : 1}">${during(T, a, b)}<circle${pulse ? ` class="pulse"` : ""} cx="76" cy="358" r="4" fill="${pulse ? t.accent : t.fg3}"/>${text(88, 362, label, "m", label11(t, color))}</g>`;
   g.push(status(0, startAt, "READY", t.fg3), status(startAt, liveAt, "CONNECTING", t.fg2), status(liveAt, endAt, "LIVE", t.accentText, true), status(endAt, end, "CALL ENDED", t.fg3));
   for (let s = 0; liveAt + s < endAt; s++) {
-    const left = 300 - s;
+    const left = 420 - s; // a call lasts at most seven minutes
     g.push(`<g opacity="0">${during(T, liveAt + s, Math.min(endAt, liveAt + s + 1))}${text(312, 362, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`);
   }
 
@@ -1318,13 +1318,13 @@ function talk(t, calls) {
     `${text(276, 498, "or call", "m", `font-size="12" fill="${t.fg2}"`)}${text(334, 498, PHONE, "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}`);
   // the real one, in numbers: scripts/calls.mjs reads them from Vapi every 4 hours
   if (calls) {
-    const n = calls.conversations || 0, reply = calls.avgReplyMs || 1380; // 1380 ms = measured at launch
+    const n = calls.conversations || 0, reply = calls.avgReplyMs || 1180; // 1180 ms = measured after the turn-taking tuning, 2026-12-04
     const stat = (x, big, small) => text(x, 604, big, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`) + text(x, 628, small, "m", `font-size="12" fill="${t.fg2}"`);
     g.push(`<path d="M48 532.5 H792" stroke="${t.line}"/>`,
       text(48, 564, "THE REAL ONE, SO FAR", "m", label11(t, t.fg3)),
       text(792, 564, `${n && calls.lastCallAt ? `last call ${ago(calls.lastCallAt)} · ` : ""}live from Vapi, every 4 hours`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`),
       stat(48, n ? fmt(n) : "New", n ? `conversation${n === 1 ? "" : "s"} since ${fmtDay(calls.since)}` : `line opened ${fmtDay(calls.since)}`),
-      stat(312, `${(reply / 1000).toFixed(1)} s`, calls.avgReplyMs ? "average time to answer" : "time to answer, at launch"),
+      stat(312, `${(reply / 1000).toFixed(1)} s`, calls.avgReplyMs ? "average time to answer" : "time to answer, measured"),
       stat(576, "24/7", "in the browser or by phone"));
   }
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, caption(t, H, "the call above is illustrative · the real one runs on Claude Haiku 5.5 and Vapi")];

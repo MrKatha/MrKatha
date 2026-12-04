@@ -50,6 +50,14 @@ jobs:
           CUNEIHIVE_SITE_SUPABASE_URL: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_URL }}
           CUNEIHIVE_SITE_SUPABASE_ANON_KEY: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_ANON_KEY }}
 
+      # the voice AI lists my open times for the week in its prompt; they go stale, so every run refreshes them
+      - name: Refresh the voice AI's open times
+        run: node scripts/talk-agent.mjs --assistants-only
+        continue-on-error: true
+        env:
+          VAPI_PRIVATE_KEY: ${{ secrets.VAPI_STATS_KEY }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+
       - name: Commit if anything changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
