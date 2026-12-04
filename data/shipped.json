@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-04T11:06:51.283Z",
- "total": 25,
+ "updated": "2026-12-04T11:54:31.009Z",
+ "total": 26,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "05e7690",
+   "msg": "Konekt card credits its two founders: Hammad Saeedi and me, joined through the Konekt mark",
+   "at": "2026-12-04T11:54:04Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "762a99d",
@@ -38,12 +44,6 @@
    "sha": "a8c80d6",
    "msg": "Profile: every case study in a sliding carousel, a portrait that renders like a diffusion model, a faster voice AI that stops when you speak, call leads into UMS",
    "at": "2026-12-04T08:13:11Z"
-  },
-  {
-   "repo": "MrKatha",
-   "sha": "2388a67",
-   "msg": "Profile: a questions wall, a shipped-this-week terminal and live call numbers on the talk card",
-   "at": "2026-12-03T22:05:14Z"
   }
  ]
 }
