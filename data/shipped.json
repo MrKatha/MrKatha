@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-04T09:32:42.379Z",
- "total": 23,
+ "updated": "2026-12-04T09:35:47.267Z",
+ "total": 24,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "f6ffc42",
+   "msg": "Case studies come from UMS's new address; the 10-minute lead pass never reaches back before launch",
+   "at": "2026-12-04T09:35:16Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "5a1c38a",
@@ -38,12 +44,6 @@
    "sha": "785e2b5",
    "msg": "Profile: one flowing page, a demo call and a phone line in the voice AI card",
    "at": "2026-12-03T21:44:56Z"
-  },
-  {
-   "repo": "MrKatha.github.io",
-   "sha": "09c74dc",
-   "msg": "Talk page: the phone line, and outgoing links open in a new tab",
-   "at": "2026-12-03T21:44:20Z"
   }
  ]
 }
