@@ -23,7 +23,8 @@
   <img alt="The hive: an ASCII honeycomb with UMS, my command center, in the middle and Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code around it, with agents moving between the cells." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-light.svg" width="100%">
 </picture>
 
-<a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg"><img alt="Konekt, animated: one campaign spreads across five LinkedIn accounts, each with its own limits and IP, and every reply lands in one master inbox." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%"></picture></a>
+<a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg"><img alt="Konekt, animated: one campaign spreads across five LinkedIn accounts, each with its own limits and IP, and every reply lands in one master inbox. Below, its two co-founders, Sohaib Amin and Hammad Saeedi, joined through the Konekt mark." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%"></picture></a>
+<p align="center"><sub>Konekt is built by two: <a href="https://github.com/hammadsaedi"><b>Hammad Saeedi</b></a> builds the platform, I build the LinkedIn engine.</sub></p>
 
 <a href="https://cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-dark.svg"><img alt="Cuneihive, agent as a service, animated: diagnose what costs money, build the stack and the AI agents on it, then run them while counters climb." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihive-light.svg" width="100%"></picture></a>
 

@@ -306,7 +306,7 @@ function neofetch(t, s, shapes, now = "") {
   kv("Role", "AI Implementation Engineer");
   kv("", "Solution Consultant");
   kv("Founder", "Cuneihive · CuneiHire");
-  kv("Co-founder", "Konekt");
+  kv("Co-founder", "Konekt · with Hammad Saeedi");
   if (now) kv("Building", now);
   kv("Location", "Islamabad, Pakistan");
   kv("Uptime", uptime(s.createdAt));
@@ -585,8 +585,8 @@ const dotted = (t, d) => `<path d="${d}" fill="none" stroke="${t.fg3}" stroke-wi
 const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`);
 
 // ---------------------------------------------------------------- 9. Konekt: every account as one
-function konekt(t) {
-  const H = 516, T = 9, hold = 8.3;
+function konekt(t, founders = {}) {
+  const H = 584, T = 9, hold = 8.3;
   const out = [panelHead(t, "KONEKT · CO-FOUNDER", "Every LinkedIn account, run as one",
     ["One campaign spread across every account. Each account keeps its", "own limits and a dedicated IP. Every reply lands in one inbox."], "LIVE", "konekt")];
   const defs = [], lines = [], dots = [], boxes = [];
@@ -651,9 +651,29 @@ ${text(x + A.w - 12, ry + 4, `IP ${n}`, "m", `font-size="12" text-anchor="end" f
   });
   boxes.push(`<g class="e" ${delay(420)}>${ib.join("\n")}</g>`);
 
+  // the founders: Hammad and me, joined through Konekt. Once a loop a dot leaves each of us, they meet in the mark and
+  // it lights up. Avatars are our GitHub pictures, embedded by main(); initials if GitHub did not answer
+  const FY = 448, AR = 22, LA = 296, LB = W - 296, MID = W / 2, meet = [3.2, 4.0];
+  const face = (src, cx, initials, id) => src
+    ? `<clipPath id="${id}"><circle cx="${cx}" cy="${FY}" r="${AR}"/></clipPath><image href="${src}" x="${cx - AR}" y="${FY - AR}" width="${AR * 2}" height="${AR * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><circle cx="${cx}" cy="${FY}" r="${AR}" fill="none" stroke="${t.line}"/>`
+    : `<circle cx="${cx}" cy="${FY}" r="${AR}" fill="${t.surface}" stroke="${t.line}"/>${text(cx, FY + 5, initials, "s", `font-size="14" font-weight="600" text-anchor="middle" fill="${t.fg2}"`)}`;
+  const toMid = { me: `M${LA},${FY} L${MID - 18},${FY}`, him: `M${LB},${FY} L${MID + 18},${FY}` };
+  lines.push(dotted(t, toMid.me), dotted(t, toMid.him));
+  dots.push(dot(T, toMid.me, meet[0], meet[1], t.accent), dot(T, toMid.him, meet[0], meet[1], t.accent));
+  boxes.push(`<g class="e" ${delay(460)}>
+${text(MID, FY - 26, "CO-FOUNDERS", "m", `${label11(t, t.fg3)} text-anchor="middle"`)}
+${logo(t, "konekt", MID - 14, FY - 14, 28)}
+<g opacity="0">${anim("opacity", T, [[0, 0], [meet[1], 0], [meet[1] + 0.15, 1], [meet[1] + 1.2, 0]])}${logo({ ...t, fg: t.accent }, "konekt", MID - 14, FY - 14, 28)}</g>
+${face(founders.me, 48 + AR, "SA", "fme")}
+${text(48 + AR * 2 + 14, FY - 2, "Sohaib Amin", "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}
+${text(48 + AR * 2 + 14, FY + 17, "@MrKatha · LinkedIn engine", "m", `font-size="11" fill="${t.fg3}"`)}
+${face(founders.him, W - 48 - AR, "HS", "fhim")}
+${text(W - 48 - AR * 2 - 14, FY - 2, "Hammad Saeedi", "s", `font-size="15" font-weight="600" text-anchor="end" fill="${t.fg}"`)}
+${text(W - 48 - AR * 2 - 14, FY + 17, "platform · @hammadsaedi", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`)}</g>`);
+
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(200)}>${lines.join("")}</g>`, dots.join("\n"), boxes.join("\n"),
     cta(t, H - 86, "Visit konekt.so ↗", "live · anyone can subscribe"), caption(t, H, "works with ChatGPT, Claude, Cursor and Grok")];
-  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each with its own limits and IP, every reply in one master inbox" });
+  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each with its own limits and IP, every reply in one master inbox. Co-founded by Sohaib Amin and Hammad Saeedi" });
 }
 
 // ---------------------------------------------------------------- 10. Cuneihive: a voice agent on a call
@@ -1506,6 +1526,15 @@ async function main() {
   const stats = await loadStats();
   // the neofetch picture: my portrait, then my logo and my ventures' (scripts/make-ascii.py, make-logo-ascii.py); seconds each holds
   const SHAPES = [["sohaib", "assets/ascii.txt", 5], ["mrkatha", "assets/ascii-mrkatha.txt", 3], ["konekt", "assets/ascii-konekt.txt", 3], ["cuneihive", "assets/ascii-cuneihive.txt", 3], ["cuneihire", "assets/ascii-cuneihire.txt", 3]];
+  // the Konekt card's founders row: our GitHub pictures, embedded so the card loads nothing from outside
+  const avatar = async (login) => {
+    try {
+      const r = await fetch(`https://avatars.githubusercontent.com/${login}?s=96`, { signal: AbortSignal.timeout(15000) });
+      const type = r.headers.get("content-type") || "";
+      return r.ok && /^image\/(png|jpeg|gif|webp)$/.test(type) ? `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}` : "";
+    } catch { return ""; }
+  };
+  const founders = { me: await avatar("MrKatha"), him: await avatar("hammadsaedi") };
   const shapes = await Promise.all(SHAPES.map(async ([label, file, hold]) => ({ label, hold, rows: (await readFile(at(file), "utf8")).trimEnd().split("\n") })));
   const [work, revs, slots, asked, ship] = await Promise.all([loadWork(), loadReviews(), loadSlots(), loadQuestions(), loadShipped()]);
   const calls = JSON.parse(await readFile(at("data/calls.json"), "utf8").catch(() => "null")); // from scripts/calls.mjs
@@ -1527,7 +1556,7 @@ async function main() {
     if (work?.live?.length) files[`work-${name}.svg`] = carousel(t, work.live);
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
-    files[`konekt-${name}.svg`] = konekt(t);
+    files[`konekt-${name}.svg`] = konekt(t, founders);
     files[`voice-${name}.svg`] = voice(t);
     files[`cuneihire-${name}.svg`] = cuneihire(t);
     files[`session-${name}.svg`] = session(t);

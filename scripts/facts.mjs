@@ -29,7 +29,7 @@ CUNEIHIVE (he is the founder), cuneihive.com
 - Services: workflow and process automation (n8n, cross-tool sync, handoffs); AI voice and conversational agents (inbound, outbound, booking); CRM and revenue pipelines (lead routing, data sync); data and content intelligence (extraction, auto-reporting, RAG).
 - Results it has delivered: AI voice receptionists that answer around the clock and book appointments, with telecom compliance; AI support agents that cut ticket triage time by about 90%; n8n CRM automations that cut manual data entry by about 60%.
 
-KONEKT (he is a co-founder), konekt.so
+KONEKT (he co-founded it with Hammad Saeedi, a software engineer, github.com/hammadsaedi: Hammad builds the platform, Sohaib builds the LinkedIn engine), konekt.so
 - LinkedIn outreach software for teams and agencies: many LinkedIn accounts in one campaign, each with its own limits and IP, and every reply in one master inbox. Live; anyone can subscribe at konekt.so.
 
 CUNEIHIRE (he is the founder), cuneihire.com
