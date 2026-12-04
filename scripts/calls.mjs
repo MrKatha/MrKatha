@@ -16,7 +16,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const KEY = process.env.VAPI_STATS_KEY;
 const UMS_KEY = process.env.UMS_LEADS_KEY;
-const UMS = process.env.UMS_URL || "https://ums.mrkatha.info";
+const UMS = process.env.UMS_URL || "https://ums.cuneihive.com";
 const ASSISTANTS = { web: "565fd9e8-717f-4720-bcf1-ade6b3c61c67", phone: "9fbf9d62-fb6c-4c42-845b-2364066f9dfc" };
 const SINCE = "2026-12-04T09:10:00.000Z"; // launch: my own test calls before it (tuning, booking, Arabic and Urdu) don't count
 const out = new URL("../data/calls.json", import.meta.url);

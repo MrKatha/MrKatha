@@ -11,7 +11,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFile } from "node:fs/promises";
 
 const LOGIN = "MrKatha";
-const UMS = process.env.UMS_URL || "https://ums.mrkatha.info";
+const UMS = process.env.UMS_URL || "https://ums.cuneihive.com";
 const ME = "urn:li:person:heME_Yp9kf"; // my own LinkedIn profile, as UMS knows it (linkedin.status)
 const DRY = process.argv.includes("--dry-run") || !process.env.UMS_LINKEDIN_KEY;
 const MIN_COMMITS = 3;
