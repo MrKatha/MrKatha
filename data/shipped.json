@@ -1,8 +1,20 @@
 {
- "updated": "2026-12-04T09:10:59.008Z",
- "total": 20,
+ "updated": "2026-12-04T09:12:10.688Z",
+ "total": 22,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "cff9c6d",
+   "msg": "Voice AI books the call itself and speaks Arabic and Urdu; leads every 10 minutes; a weekly LinkedIn draft",
+   "at": "2026-12-04T09:11:46Z"
+  },
+  {
+   "repo": "MrKatha.github.io",
+   "sha": "5ce0cdb",
+   "msg": "Talk page: it books the call and speaks English, Arabic and Urdu; calls run up to 7 minutes",
+   "at": "2026-12-04T09:11:31Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "a8c80d6",
@@ -32,18 +44,6 @@
    "sha": "f7d7121",
    "msg": "Profile: my own arm waves, company logos and a button in every card, a lighter header",
    "at": "2026-12-03T21:25:48Z"
-  },
-  {
-   "repo": "MrKatha.github.io",
-   "sha": "f1130d1",
-   "msg": "Talk page: say which stage the call is in while it connects; credit Claude Haiku 5.5 and ElevenLabs",
-   "at": "2026-12-03T21:22:57Z"
-  },
-  {
-   "repo": "MrKatha",
-   "sha": "cddfcbe",
-   "msg": "Talk to my AI: a voice page at mrkatha.github.io/talk, linked from a new panel and button",
-   "at": "2026-12-03T20:59:16Z"
   }
  ]
 }
