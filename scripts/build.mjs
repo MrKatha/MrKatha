@@ -966,7 +966,7 @@ const shorten = (s, n) => {
 
 async function loadWork() {
   return cached("data/work.json", async () => {
-    const r = await fetch("https://ums.mrkatha.info/api/v1/gallery/projects?site=mrkatha", { signal: AbortSignal.timeout(20000) });
+    const r = await fetch("https://ums.cuneihive.com/api/v1/gallery/projects?site=mrkatha", { signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`the UMS gallery answered ${r.status}`);
     const all = ((await r.json()).data?.projects || []).filter((p) => OWN.has(p.company?.slug));
     const ai = (p) => p.category === "AI Automation";

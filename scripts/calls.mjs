@@ -71,7 +71,7 @@ async function main() {
   if (LEADS_ONLY) {
     if (!UMS_KEY) return console.log("leads: no UMS_LEADS_KEY, not sending");
     const list = [];
-    for (const [channel, id] of Object.entries(ASSISTANTS)) for (const c of await calls(id, new Date(Date.now() - 3 * 3600e3).toISOString())) list.push([channel, c]);
+    for (const [channel, id] of Object.entries(ASSISTANTS)) for (const c of await calls(id, new Date(Math.max(Date.parse(SINCE), Date.now() - 3 * 3600e3)).toISOString())) list.push([channel, c]);
     return void (await sendLeads(list.filter(([, c]) => spoke(c)), new Date(Date.now() - 30 * 60e3).toISOString(), 0));
   }
   const last = JSON.parse(await readFile(out, "utf8").catch(() => "{}"));
