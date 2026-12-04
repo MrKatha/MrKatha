@@ -294,7 +294,7 @@ ${p ? `<circle class="pulse" cx="17" cy="22" r="4" fill="${t.onAccent}"/>` : ""}
 }
 
 // ---------------------------------------------------------------- 3. neofetch
-function neofetch(t, s, ascii, wave = [], now = "") {
+function neofetch(t, s, ascii, now = "") {
   const rows = ascii.trimEnd().split("\n");
   const lh = 20, x0 = 392, top = 88;
   const KEY = 13;
@@ -337,25 +337,40 @@ function neofetch(t, s, ascii, wave = [], now = "") {
   // portrait
   const ah = rows.length * 12, ay = top - 12 + Math.max(0, (lines.length * lh - ah) / 2);
   out.push(`<defs><linearGradient id="pg" x1="0" y1="${ay}" x2="0" y2="${ay + ah}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.accent}"/><stop offset=".4" stop-color="${t.fg}"/><stop offset="1" stop-color="${t.fg2}"/></linearGradient></defs>`);
-  // the portrait prints itself row by row, then an orange scan line sweeps it every 7 s
-  // it waves with its own right arm: the first LEFT columns of each row come in frames from scripts/make-wave.py
-  // (arm down as photographed, rising, left, upright, right); the rest of each row is drawn once
-  const LEFT = 18, rowY = (i) => r1(ay + 10 + i * 12);
-  const tsp = (x, i, s) => (s.trim() ? `<tspan x="${x}" y="${rowY(i)}">${esc(s)}</tspan>` : "");
-  const still = rows.map((r, i) => tsp(32 + LEFT * 6, i, r.slice(LEFT))).join("");
-  const frames = [rows.map((r) => r.slice(0, LEFT)), ...wave.map((f) => f.split("\n"))];
-  const printed = rows.map((_, i) => r1((i + 1) * 12 + 4));
-  const top0 = r1(ay - 40), bottom0 = r1(ay + ah + 12);
-  out.push(`<defs><clipPath id="reveal"><rect x="24" y="${r1(ay - 2)}" width="360" height="0"><animate attributeName="height" begin="0.2s" dur="1.2s" fill="freeze" calcMode="discrete" values="0;${printed.join(";")}"/></rect></clipPath>
-<clipPath id="scan"><rect x="24" y="${top0}" width="360" height="30"><animate attributeName="y" begin="1.6s" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;1" values="${top0};${bottom0};${bottom0}" keySplines="${EASE};0 0 1 1"/></rect></clipPath></defs>`);
-  // every 6 s, starting once the portrait has printed: raise the arm, wave twice, lower it, rest
-  const moves = [[0, 1], [0.2, 3], [0.5, 2], [0.8, 3], [1.1, 4], [1.4, 3], [1.7, 2], [2.0, 3], [2.3, 4], [2.6, 3], [2.9, 1], [3.1, 0]];
-  const arm = (fill, weight = "") => (frames.length > 1 ? frames : frames.slice(0, 1)).map((fr, k) => {
-    const a = frames.length > 1 ? anim("opacity", 6, moves.map(([sec, f]) => [sec, f === k ? 1 : 0]), true).replace("<animate ", '<animate begin="1.6s" ') : "";
-    return `<g opacity="${k === 0 ? 1 : 0}">${a}<text class="m" font-size="10" fill="${fill}"${weight} xml:space="preserve">${fr.map((r, i) => tsp(32, i, r)).join("")}</text></g>`;
-  }).join("");
-  out.push(`<g clip-path="url(#reveal)"><text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${still}</text>${arm("url(#pg)")}</g>`);
-  out.push(`<g clip-path="url(#scan)"><text class="m" font-size="10" font-weight="800" fill="${t.accent}" xml:space="preserve">${still}</text>${arm(t.accent, ' font-weight="800"')}</g>`);
+  // the portrait renders the way a diffusion model makes an image: it starts as pure noise and each step removes some,
+  // until only the face is left (x_t = sqrt(a) * face + sqrt(1 - a) * noise, with a going from 0 to 1). It holds,
+  // dissolves back into noise and renders again. The noise is seeded, so every build draws the same frames.
+  const RAMP = " .:-=+*#%@", L = RAMP.length - 1, cols = Math.max(...rows.map((r) => r.length));
+  const rowY = (i) => r1(ay + 10 + i * 12);
+  const face = rows.map((r) => [...r.padEnd(cols)].map((c) => (Math.max(0, RAMP.indexOf(c)) / L) * 2 - 1));
+  const rand = rng(1990);
+  const gauss = () => Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand());
+  const noise = face.map((r) => r.map(() => gauss()));
+  const N = 14, STEP = 0.14, T = 14, hold = 12.4, back = (T - hold) / (N - 1);
+  const frame = (k) => {
+    const a = 1 - Math.pow(1 - k / (N - 1), 2), sa = Math.sqrt(a), sn = Math.sqrt(1 - a); // the face shows early, then sharpens
+    return face.map((r, i) => r.map((x, j) => RAMP[Math.round(Math.min(1, Math.max(0, (sa * x + sn * noise[i][j] + 1) / 2)) * L)]).join("").trimEnd());
+  };
+  // frame k shows once on the way in (step k) and once on the way back out; the clean frame holds in between
+  const windows = (k) => k === N - 1 ? [[STEP * k, hold]] : [[STEP * k, STEP * (k + 1)], [hold + back * (N - 2 - k), hold + back * (N - 1 - k)]];
+  const show = (ws) => {
+    const pts = [[0, 0]];
+    for (const [a, b] of ws) pts.push([a, 1], [b, 0]);
+    if (ws[0][0] === 0) pts.shift();
+    return anim("opacity", T, pts.sort((p, q) => p[0] - q[0]), true);
+  };
+  const lines0 = (fr) => fr.map((r, i) => (r.trim() ? `<tspan x="32" y="${rowY(i)}">${esc(r)}</tspan>` : "")).join("");
+  for (let k = 0; k < N; k++) {
+    out.push(`<g opacity="${k === 0 ? 1 : 0}">${show(windows(k))}<text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${lines0(frame(k))}</text></g>`);
+  }
+  // the sampler's progress, as a model's log line under the portrait
+  const ly = r1(ay + ah + 24), steps = 50;
+  const log = (ws, s, color = t.fg3) => `<g opacity="${ws[0][0] === 0 ? 1 : 0}">${show(ws)}${text(32, ly, s, "m", `font-size="11" fill="${color}"`)}</g>`;
+  for (let k = 0; k < N - 1; k++) {
+    out.push(log([[STEP * k, STEP * (k + 1)]], `denoising · step ${String(Math.round(((k + 1) / N) * steps)).padStart(2, "0")}/${steps}`));
+  }
+  out.push(log([[STEP * (N - 1), hold]], `✓ rendered · ${steps} steps · diffusion`, t.accentText));
+  out.push(log([[hold, T]], "adding noise · rendering again"));
 
   // info lines
   lines.forEach((l, i) => {
@@ -375,7 +390,7 @@ function neofetch(t, s, ascii, wave = [], now = "") {
   });
   const upd = new Date(s.updated || Date.now()).toISOString().slice(0, 10);
   out.push(text(W - 32, H - 24, `updated ${upd} · refreshed every 4 hours by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
-  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with a waving ASCII portrait: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
+  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with an ASCII portrait that renders out of noise like a diffusion model: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- 4. isometric skyline
@@ -953,14 +968,16 @@ async function loadWork() {
   return cached("data/work.json", async () => {
     const r = await fetch("https://ums.mrkatha.info/api/v1/gallery/projects?site=mrkatha", { signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`the UMS gallery answered ${r.status}`);
-    const all = ((await r.json()).data?.projects || []).filter((p) => OWN.has(p.company?.slug) && p.category === "AI Automation");
+    const all = ((await r.json()).data?.projects || []).filter((p) => OWN.has(p.company?.slug));
+    const ai = (p) => p.category === "AI Automation";
     const rank = (a, b) => (b.featured - a.featured) || ((b.metrics || []).length - (a.metrics || []).length) || ((a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-    const live = all.filter((p) => p.status === "live").sort(rank).slice(0, 4).map((p) => ({
+    const isLive = (p) => p.status === "live";
+    const live = [...all.filter((p) => isLive(p) && ai(p)).sort(rank), ...all.filter((p) => isLive(p) && !ai(p)).sort(rank)].slice(0, 12).map((p) => ({
       slug: p.siteSlug || p.slug, name: clean(p.name), industry: clean(p.industry), client: clean(p.clientName),
       tagline: clean(p.tagline || p.summary), tags: (p.tags || []).slice(0, 4).map(clean),
       metrics: (p.metrics || []).slice(0, 3).map((m) => ({ value: clean(m.value), label: clean(m.label) })),
     }));
-    const now = all.filter((p) => p.status === "building").sort(rank).map((p) => shorten(p.name, 36));
+    const now = all.filter((p) => p.status === "building" && ai(p)).sort(rank).map((p) => shorten(p.name, 36));
     if (!live.length) throw new Error("no live projects came back");
     return { live, now };
   });
@@ -1077,7 +1094,7 @@ function cuneihive(t) {
 }
 
 // ---------------------------------------------------------------- selected work: one card per live case, from UMS
-function workCard(p, t) {
+function cardBody(p, t) {
   const w = 412, h = 320;
   const out = [];
   out.push(`<g class="e">${text(24, 40, p.industry.toUpperCase(), "m", label11(t, t.accentText))}${text(w - 24, 40, (p.client || "Cuneihive").toUpperCase(), "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
@@ -1101,7 +1118,42 @@ function workCard(p, t) {
   }
   out.push(`<line x1="24" y1="${h - 42}" x2="${w - 24}" y2="${h - 42}" stroke="${t.line}"/>`);
   out.push(`<g class="e" ${delay(240)}>${text(24, h - 18, "Read the case ↗", "m", `font-size="12" font-weight="700" fill="${t.accentText}"`)}<circle class="pulse" cx="${w - 64}" cy="${h - 22}" r="3.5" fill="${t.accent}"/>${text(w - 24, h - 18, "LIVE", "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
-  return svg(w, h, t, out.join("\n"), { title: `${p.name}: ${p.tagline}`, frame: true });
+  return out.join("\n");
+}
+function workCard(p, t) {
+  return svg(412, 320, t, cardBody(p, t), { title: `${p.name}: ${p.tagline}`, frame: true });
+}
+
+// ---------------------------------------------------------------- selected work: every live case study, sliding by
+// One card shows at a time with the next peeking in from the right; every 4 s the row slides one card to the left,
+// and after the last card it is back at the first (the first two are drawn again at the end, so the loop is seamless).
+// An image on GitHub can carry only one link, so the panel opens the case-study index; the cards underneath open each case.
+function carousel(t, list) {
+  const N = list.length, cw = 412, ch = 320, gap = 24, step = cw + gap, P = 4, S = 0.6, T = N * P, top = 196;
+  const r4 = (n) => Math.round(n * 10000) / 10000;
+  const out = [panelHead(t, "SELECTED WORK", "Case studies, live in production", ["Systems I built and still run, pulled from my command center (UMS).", `All ${N} slide by here; open any one from the list underneath.`], `${N} LIVE`)];
+  const cards = [...list, ...list.slice(0, 2)].map((p, i) => `<g transform="translate(${48 + i * step} ${top})"><rect x=".5" y=".5" width="${cw - 1}" height="${ch - 1}" rx="15.5" fill="${t.surface}" stroke="${t.line}"/>${cardBody(p, t)}</g>`);
+  const vals = [], keys = [], splines = [];
+  for (let k = 0; k < N; k++) {
+    vals.push(`${-k * step} 0`, `${-k * step} 0`);
+    keys.push(r4((k * P) / T), r4((k * P + P - S) / T));
+    splines.push("0 0 1 1", EASE);
+  }
+  vals.push(`${-N * step} 0`); keys.push(1);
+  const slide = `<animateTransform attributeName="transform" type="translate" dur="${T}s" repeatCount="indefinite" calcMode="spline" keyTimes="${keys.join(";")}" values="${vals.join(";")}" keySplines="${splines.join(";")}"/>`;
+  out.push(`<defs><clipPath id="wclip"><rect x="47" y="${top - 8}" width="${W - 48 - 47}" height="${ch + 16}"/></clipPath>
+<linearGradient id="wfade" x1="0" x2="${W}" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="${r4(700 / W)}" stop-color="#fff"/><stop offset="${r4((W - 48) / W)}" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="wmask"><rect x="0" y="${top - 8}" width="${W}" height="${ch + 16}" fill="url(#wfade)"/></mask></defs>`);
+  out.push(`<g clip-path="url(#wclip)" mask="url(#wmask)"><g>${slide}${cards.join("\n")}</g></g>`);
+  // which card is in front: one dot each, orange while its card leads
+  const dy = top + ch + 28;
+  out.push(list.map((_, k) => {
+    const pts = k === 0 ? [[0, t.accent], [P - S / 2, t.fg3], [T - S / 2, t.accent]] : [[0, t.fg3], [k * P - S / 2, t.accent], [(k + 1) * P - S / 2, t.fg3]];
+    return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
+  }).join("") + text(48 + N * 16 + 8, dy, `${N} case studies · a new one every ${P} seconds`, "m", `font-size="11" fill="${t.fg3}"`));
+  out.push(cta(t, dy + 28, "See every case study ↗", "msa.cuneihive.com/projects"));
+  const H = dy + 28 + 44 + 40;
+  return svg(W, H, t, out.join("\n"), { title: `Selected work, ${N} case studies live in production: ${list.map((p) => `${p.name} (${p.tagline})`).join("; ")}` });
 }
 
 // ---------------------------------------------------------------- what clients say (approved reviews from cuneihive.com)
@@ -1392,8 +1444,21 @@ function shipped(t, s, stats) {
 // ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
 async function writeWorkBlock(work) {
   const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
-  const cards = work.live.map((p, i) => `  <a href="https://msa.cuneihive.com/projects/${encodeURIComponent(p.slug)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${raw}/work-${i + 1}-dark.svg"><img alt="${esc(`${p.name}: ${p.tagline}`)}" src="${raw}/work-${i + 1}-light.svg" width="49%"></picture></a>`);
-  const block = `<!-- work:start (written by scripts/build.mjs from the UMS gallery; edit there, not here) -->\n<p align="center">\n${cards.join("\n")}\n</p>\n<!-- work:end -->`;
+  const pic = (f, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${raw}/${f}-dark.svg"><img alt="${esc(alt)}" src="${raw}/${f}-light.svg" width="${width}"></picture>`;
+  const n = work.live.length;
+  const block = [
+    "<!-- work:start (written by scripts/build.mjs from the UMS gallery; edit there, not here) -->",
+    `<a href="https://msa.cuneihive.com/projects">${pic("work", `Selected work: ${n} case studies live in production, sliding by one at a time: ${work.live.map((p) => p.name).join(", ")}. Click for every case study.`, "100%")}</a>`,
+    "",
+    "<details>",
+    `<summary><b>Open a case study</b> · ${n} live systems, one card each</summary>`,
+    "<br>",
+    '<p align="center">',
+    ...work.live.map((p, k) => `  <a href="https://msa.cuneihive.com/projects/${encodeURIComponent(p.slug)}">${pic(`work-${k + 1}`, `${p.name}: ${p.tagline}`, "49%")}</a>`),
+    "</p>",
+    "</details>",
+    "<!-- work:end -->",
+  ].join("\n");
   const readme = await readFile(at("README.md"), "utf8");
   const next = readme.replace(/<!-- work:start[\s\S]*?<!-- work:end -->/, block);
   if (next !== readme) await writeFile(at("README.md"), next);
@@ -1413,7 +1478,6 @@ async function main() {
   }
   const stats = await loadStats();
   const ascii = await readFile(at("assets/ascii.txt"), "utf8");
-  const wave = (await readFile(at("assets/wave.txt"), "utf8")).trimEnd().split("\n~\n");
   const [work, revs, slots, asked, ship] = await Promise.all([loadWork(), loadReviews(), loadSlots(), loadQuestions(), loadShipped()]);
   const calls = JSON.parse(await readFile(at("data/calls.json"), "utf8").catch(() => "null")); // from scripts/calls.mjs
   console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots, ${asked?.length ?? 0} featured questions, ${ship?.total ?? 0} public commits this week, ${calls ? calls.conversations : "no"} calls`);
@@ -1421,7 +1485,7 @@ async function main() {
   const files = {};
   for (const [name, t] of Object.entries(THEMES)) {
     files[`hero-${name}.svg`] = hero(t);
-    files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii, wave, work?.now?.[0] || "");
+    files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii, work?.now?.[0] || "");
     files[`ventures-${name}.svg`] = ventures(t);
     files[`cuneihive-${name}.svg`] = cuneihive(t);
     if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
@@ -1431,6 +1495,7 @@ async function main() {
     if (asked?.length) files[`questions-${name}.svg`] = questions(t, asked);
     files[`shipped-${name}.svg`] = shipped(t, ship, stats);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
+    if (work?.live?.length) files[`work-${name}.svg`] = carousel(t, work.live);
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
     files[`konekt-${name}.svg`] = konekt(t);

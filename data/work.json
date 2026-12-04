@@ -81,6 +81,62 @@
     "RAG Embeddings"
    ],
    "metrics": []
+  },
+  {
+   "slug": "immutable-crypto-knowledge-topic-generator",
+   "name": "Immutable Crypto Knowledge Topic Generator",
+   "industry": "Market Intelligence",
+   "client": "",
+   "tagline": "A multi-agent AI system aggregating 15+ market and news sources through specialist agents to generate predictive daily crypto intelligence reports.",
+   "tags": [
+    "n8n",
+    "Pinecone",
+    "Vector Storage",
+    "RAG Backend"
+   ],
+   "metrics": []
+  },
+  {
+   "slug": "code-pixel-web",
+   "name": "Code & Pixel Minimalist Black-White Web",
+   "industry": "",
+   "client": "",
+   "tagline": "",
+   "tags": [
+    "React",
+    "Minimalist Design",
+    "Tailwind CSS",
+    "Vite"
+   ],
+   "metrics": []
+  },
+  {
+   "slug": "cuneihive-website",
+   "name": "Cuneihive Website",
+   "industry": "",
+   "client": "Cuneihive",
+   "tagline": "We find what's actually costing you money. Then we build the fix.",
+   "tags": [
+    "Headless CMS and admin panel",
+    "Search and AI-answer tooling",
+    "Positioning and service architecture",
+    "Full site build"
+   ],
+   "metrics": []
+  },
+  {
+   "slug": "mr-katha-website",
+   "name": "Mr Katha Website",
+   "industry": "",
+   "client": "Mr. Katha",
+   "tagline": "AI consultant and implementor, and founder of Cuneihive.",
+   "tags": [
+    "Headless CMS, built to be reused",
+    "Admin panel",
+    "Gallery and portfolio structure",
+    "Full site build"
+   ],
+   "metrics": []
   }
  ],
  "now": [

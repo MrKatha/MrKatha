@@ -35,11 +35,12 @@ jobs:
         with:
           node-version: 22
 
-      # the Vapi key is given to this step alone; without it the last numbers stay
-      - name: Read the voice AI's call numbers
+      # the Vapi and UMS keys are given to this step alone; without them the last numbers stay and no leads are sent
+      - name: Read the voice AI's calls (numbers for the card, leads for UMS)
         run: node scripts/calls.mjs
         env:
           VAPI_STATS_KEY: ${{ secrets.VAPI_STATS_KEY }}
+          UMS_LEADS_KEY: ${{ secrets.UMS_LEADS_KEY }}
 
       - name: Draw the SVGs
         run: node scripts/build.mjs

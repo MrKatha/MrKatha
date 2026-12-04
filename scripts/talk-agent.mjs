@@ -16,6 +16,7 @@ const NAME = { web: "MrKatha GitHub Guide", phone: "MrKatha GitHub Guide (phone)
 const KEY_NAME = "MrKatha talk page (restricted)";
 const LINE_NAME = "MrKatha GitHub voice line";
 const AREA_CODE = process.env.AREA_CODE || "415"; // only used the first time, when the number is created
+
 if (!KEY) { console.error("Set VAPI_PRIVATE_KEY"); process.exit(1); }
 
 async function vapi(path, method = "GET", body) {
@@ -33,13 +34,13 @@ const CHANNEL = {
   web: {
     where: "talking by voice with a visitor in their web browser",
     book: `point to the "Book a call" button under this call`,
-    first: "Hi, I'm Sohaib's AI assistant. Ask me about his work and his companies, or tell me what you want built and I'll tell you how he'd approach it. This chat is transcribed so he can follow up. What brings you here?",
+    first: "Hi, I'm Sohaib's AI. Ask me about his work, or tell me what you want built. This chat is transcribed so he can follow up. What brings you here?",
     bye: "Thanks for stopping by. You can book a free call with Sohaib from this page any time. Bye!",
   },
   phone: {
     where: "talking on the phone with someone who called the number on his GitHub profile",
     book: `tell them they can book it with the "Book a call" button on his GitHub profile, github dot com slash MrKatha`,
-    first: "Hi, you've reached Sohaib's AI assistant, from his GitHub profile. Ask me about his work, or tell me what you want built and I'll tell you how he'd approach it. This call is transcribed so he can follow up. What brings you here?",
+    first: "Hi, you've reached Sohaib's AI. Ask me about his work, or tell me what you want built. This call is transcribed so he can follow up. What brings you here?",
     bye: "Thanks for calling. You can book a free call with Sohaib from his GitHub profile any time. Bye!",
   },
 };
@@ -47,6 +48,7 @@ const CHANNEL = {
 const rules = (c) => `You are the AI assistant on Muhammad Sohaib Amin's GitHub profile, ${c.where}. You are an AI, not Sohaib; say so plainly if asked.
 
 Your job: help them understand what Sohaib builds and whether he fits their project, then invite them to book a free project call.
+- When they say "he", "his" or "you" about work, companies or experience, they almost always mean Sohaib: answer about him from the facts (his companies and roles, what he has built), never about yourself.
 - Speak in short turns: one to three sentences, then let them talk. Plain speech only: no lists, no markdown, no reading out links.
 - Use only the facts below. If something is not in them (prices, dates, availability, private client details), say Sohaib will answer it on the call. Never invent clients, numbers or promises.
 - Ask what they want built and for whom, one question at a time. When they describe a project, say back what you heard and how Sohaib would usually approach it, naming a similar case from the facts when one fits.
@@ -65,13 +67,22 @@ const assistant = (channel, facts) => {
     endCallMessage: c.bye,
     // the brain: Claude Haiku 5.5, the same model as Ask my AI (fast enough for voice, good at staying on facts)
     model: { provider: "anthropic", model: "claude-haiku-5-5", temperature: 0.4, maxTokens: 250, messages: [{ role: "system", content: `${rules(c)}\n${facts}` }], tools: [{ type: "endCall" }] },
-    // the voice: ElevenLabs Flash v2.5 (their low-latency model), "Eric", a calm, friendly male voice
-    voice: { provider: "11labs", voiceId: "cjVigY5qzO86Huf0OWal", model: "eleven_flash_v2_5", stability: 0.5, similarityBoost: 0.75 },
+    // the voice: ElevenLabs Flash v2.5 (their low-latency model), "Eric", a calm, friendly male voice. Streaming latency 4
+    // is their fastest setting, and the reply goes to the voice in pieces of 10+ characters instead of 30, so it starts
+    // speaking sooner
+    voice: { provider: "11labs", voiceId: "cjVigY5qzO86Huf0OWal", model: "eleven_flash_v2_5", stability: 0.5, similarityBoost: 0.75, optimizeStreamingLatency: 4, chunkPlan: { enabled: true, minCharacters: 10 } },
+    // Deepgram Nova-3 hears them. Deepgram Flux (it detects the end of a turn itself) was tried on 2026-12-04 and was
+    // slower here (1.9 s a turn against 1.2-1.4 s) and stuttered when interrupted
     transcriber: { provider: "deepgram", model: "nova-3", language: "en", keyterm: ["Cuneihive", "CuneiHire", "Konekt", "Sohaib", "n8n", "Vapi"] },
     maxDurationSeconds: 300,
     silenceTimeoutSeconds: 20,
     backgroundSound: "off",
-    startSpeakingPlan: { waitSeconds: 0.4, smartEndpointingPlan: { provider: "livekit" } },
+    // turn-taking: answer as soon as they have finished, and stop talking the moment they start
+    // LiveKit judges when they have finished; this curve waits less than Vapi's default (20 + 500 * sqrt(x) + 2500 * x^3),
+    // which took the wait after they stop from about 490 ms to about 300 ms. A tenth of a second of their voice stops the
+    // AI mid-sentence; it listens, then answers what they said
+    startSpeakingPlan: { waitSeconds: 0.2, smartEndpointingPlan: { provider: "livekit", waitFunction: "10 + 350 * sqrt(x) + 2200 * x^3" } },
+    stopSpeakingPlan: { numWords: 0, voiceSeconds: 0.1, backoffSeconds: 0.6 },
     artifactPlan: { recordingEnabled: false },
     analysisPlan: {
       summaryPlan: { enabled: true },
