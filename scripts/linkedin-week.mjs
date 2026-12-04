@@ -45,6 +45,7 @@ Write one post, in his voice, about what he shipped last week, from the commits 
 - A first line that makes a business owner stop scrolling. Then the one or two things that matter most from the week, what each does for the person using it, and one honest lesson or decision behind it.
 - 120 to 220 words, short paragraphs, plain text only: no markdown, no bullet symbols, no emojis, no em dashes.
 - Only what the commits say. Never invent numbers, clients or results. Never say Konekt was built with Claude Code.
+- Never describe how Konekt works inside: no infrastructure, IP addresses, proxies, account-safety or sending mechanics.
 - End with an invitation to see it at github.com/MrKatha, then at most three hashtags on the last line.
 Answer with the post text only.`;
 

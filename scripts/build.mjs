@@ -558,9 +558,15 @@ function liveTag(t, label) {
   const w = label.length * 6.6 + (label.length - 1) * 1.5;
   return `<circle class="pulse" cx="${r1(W - 48 - w - 12)}" cy="68" r="4" fill="${t.accent}"/>${text(W - 48, 72, label, "m", `${label11(t, t.fg2)} text-anchor="end"`)}`;
 }
-function panelHead(t, label, title, sub, tag, brand) {
+// a card's website, as a small chip right after its header label (the whole card links there in the README)
+function siteChip(t, x, site) {
+  const s = `${site} ↗`, w = r1(s.length * 7.2 + 20);
+  return `<rect x="${x}" y="57.5" width="${w}" height="22" rx="11" fill="none" stroke="${t.fg3}"/>${text(r1(x + w / 2), 72, s, "m", `font-size="12" text-anchor="middle" fill="${t.fg2}"`)}`;
+}
+function panelHead(t, label, title, sub, tag, brand, site) {
+  const lx = brand ? 84 : 48, lw = label.length * 7.8 + (label.length - 1) * 2; // 13 px mono with 2 px letter-spacing
   return [
-    `<g class="e">${brand ? logo(t, brand, 48, 55, 24) : ""}${text(brand ? 84 : 48, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${tag ? liveTag(t, tag) : ""}</g>`,
+    `<g class="e">${brand ? logo(t, brand, 48, 55, 24) : ""}${text(lx, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${site ? siteChip(t, r1(lx + lw + 14), site) : ""}${tag ? liveTag(t, tag) : ""}</g>`,
     `<g class="e" ${delay(60)}>${text(48, 112, title, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`)}</g>`,
     `<g class="e" ${delay(120)}>${sub.map((l, i) => text(48, 142 + i * 22, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}</g>`,
   ].join("\n");
@@ -586,9 +592,9 @@ const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-a
 
 // ---------------------------------------------------------------- 9. Konekt: every account as one
 function konekt(t, founders = {}) {
-  const H = 584, T = 9, hold = 8.3;
+  const H = 520, T = 9, hold = 8.3;
   const out = [panelHead(t, "KONEKT · CO-FOUNDER", "Every LinkedIn account, run as one",
-    ["One campaign spread across every account. Each account keeps its", "own limits and a dedicated IP. Every reply lands in one inbox."], "LIVE", "konekt")];
+    ["One campaign spread across every account, each within its own", "daily limits. Every reply lands in one inbox."], "LIVE", "konekt", "konekt.so")];
   const defs = [], lines = [], dots = [], boxes = [];
   const rows = [0, 1, 2, 3, 4].map((i) => 228 + i * 36);
   const C = { x: 48, y: 256, w: 168, h: 88 }, cy = 300;
@@ -620,8 +626,8 @@ ${text(C.x + 16, C.y + 50, "5 accounts", "s", `font-size="15" font-weight="600" 
 ${text(C.x + 16, C.y + 72, "░".repeat(sends.length), "m", `font-size="12" fill="${t.fg3}"`)}
 ${text(C.x + 16, C.y + 72, "█".repeat(sends.length), "m", `font-size="12" fill="${t.accent}" clip-path="url(#cbar)"`)}</g>`);
 
-  // accounts, each with its own limits and IP
-  boxes.push(`<g class="e" ${delay(180)}>${text(A.x + 26, 200, "ACCOUNT", "m", label11(t, t.fg3))}${text(A.x + 112, 200, "LIMITS", "m", label11(t, t.fg3))}${text(A.x + A.w - 12, 200, "OWN IP", "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
+  // accounts, each within its own limits, counting what it has sent
+  boxes.push(`<g class="e" ${delay(180)}>${text(A.x + 26, 200, "ACCOUNT", "m", label11(t, t.fg3))}${text(A.x + 112, 200, "LIMITS", "m", label11(t, t.fg3))}${text(A.x + A.w - 12, 200, "SENT", "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
   rows.forEach((ry, i) => {
     const n = String(i + 1).padStart(2, "0"), x = A.x;
     const flash = [[0, t.fg3]];
@@ -634,7 +640,7 @@ ${text(C.x + 16, C.y + 72, "█".repeat(sends.length), "m", `font-size="12" fill
 ${text(x + 26, ry + 4, `account ${n}`, "m", `font-size="12" fill="${t.fg}"`)}
 ${text(x + 112, ry + 4, "░░░░░", "m", `font-size="12" fill="${t.fg3}"`)}
 ${text(x + 112, ry + 4, "█████", "m", `font-size="12" fill="${t.fg2}" clip-path="url(#lim${i})"`)}
-${text(x + A.w - 12, ry + 4, `IP ${n}`, "m", `font-size="12" text-anchor="end" fill="${t.fg3}"`)}</g>`);
+${[0, ...arrivals[i]].map((s, k, all) => `<g opacity="${k ? 0 : 1}">${k ? during(T, s, k + 1 < all.length ? all[k + 1] : hold + 0.3) : anim("opacity", T, [[0, 1], [all[1], 0], [hold + 0.3, 1]], true)}${text(x + A.w - 12, ry + 4, String(k), "m", `font-size="12" text-anchor="end" fill="${k ? t.fg : t.fg3}"`)}</g>`).join("")}</g>`);
   });
 
   // master inbox
@@ -666,14 +672,14 @@ ${logo(t, "konekt", MID - 14, FY - 14, 28)}
 <g opacity="0">${anim("opacity", T, [[0, 0], [meet[1], 0], [meet[1] + 0.15, 1], [meet[1] + 1.2, 0]])}${logo({ ...t, fg: t.accent }, "konekt", MID - 14, FY - 14, 28)}</g>
 ${face(founders.me, 48 + AR, "SA", "fme")}
 ${text(48 + AR * 2 + 14, FY - 2, "Sohaib Amin", "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}
-${text(48 + AR * 2 + 14, FY + 17, "@MrKatha · LinkedIn engine", "m", `font-size="11" fill="${t.fg3}"`)}
+${text(48 + AR * 2 + 14, FY + 17, "@MrKatha", "m", `font-size="11" fill="${t.fg3}"`)}
 ${face(founders.him, W - 48 - AR, "HS", "fhim")}
 ${text(W - 48 - AR * 2 - 14, FY - 2, "Hammad Saeedi", "s", `font-size="15" font-weight="600" text-anchor="end" fill="${t.fg}"`)}
-${text(W - 48 - AR * 2 - 14, FY + 17, "platform · @hammadsaedi", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`)}</g>`);
+${text(W - 48 - AR * 2 - 14, FY + 17, "@hammadsaedi", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`)}</g>`);
 
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(200)}>${lines.join("")}</g>`, dots.join("\n"), boxes.join("\n"),
-    cta(t, H - 86, "Visit konekt.so ↗", "live · anyone can subscribe"), caption(t, H, "works with ChatGPT, Claude, Cursor and Grok")];
-  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each with its own limits and IP, every reply in one master inbox. Co-founded by Sohaib Amin and Hammad Saeedi" });
+    caption(t, H, "works with ChatGPT, Claude, Cursor and Grok")];
+  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each within its own daily limits, every reply in one master inbox. Co-founded by Sohaib Amin and Hammad Saeedi" });
 }
 
 // ---------------------------------------------------------------- 10. Cuneihive: a voice agent on a call
@@ -740,9 +746,9 @@ function voice(t) {
 
 // ---------------------------------------------------------------- 11. CuneiHire: applicants to hires
 function cuneihire(t) {
-  const H = 512, T = 12, hold = 11.3;
+  const H = 456, T = 12, hold = 11.3;
   const out = [panelHead(t, "CUNEIHIRE · FOUNDER", "Custom-deployed hiring platforms",
-    ["Every client gets its own deployment, brand and database, run and watched", "by us. Desk is live with a demo; Agency adds AI screening and interviews."], "LIVE DEMO", "cuneihire")];
+    ["Every client gets its own deployment, brand and database, run and watched", "by us. Desk is live with a demo; Agency adds AI screening and interviews."], "LIVE DEMO", "cuneihire", "cuneihire.com")];
   const stages = ["APPLY", "AI SCREEN", "SHORTLIST", "INTERVIEW", "OFFER", "ONBOARD"];
   const xs = stages.map((_, i) => 48 + 124 * (i + 0.5));
   const lanes = [0, 1, 2, 3, 4].map((j) => 248 + j * 24);
@@ -774,7 +780,7 @@ function cuneihire(t) {
     ts.forEach((s, n) => counters.push(`<g opacity="0">${during(T, s, n + 1 < ts.length ? ts[n + 1] : hold + 0.3)}${num(String(n + 1), k === stages.length - 1 ? t.accentText : t.fg)}</g>`));
   });
   const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, cand.join("\n"), `<g class="f" ${delay(240)}>${counters.join("\n")}</g>`,
-    cta(t, H - 86, "Visit cuneihire.com ↗", "live demo at desk.cuneihire.com"), caption(t, H, "an illustrative flow")];
+    caption(t, H, "an illustrative flow")];
   return svg(W, H, t, body.join("\n"), { title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
 }
 
@@ -1057,8 +1063,8 @@ async function loadSlots() {
 
 // ---------------------------------------------------------------- ventures: the companies and my role in each
 function ventures(t) {
-  const H = 408;
-  const out = [panelHead(t, "VENTURES", "The companies I run", ["I founded Cuneihive and CuneiHire and co-founded Konekt.", "The panels below show each one at work."], "OPEN TO PROJECTS")];
+  const H = 344;
+  const out = [panelHead(t, "VENTURES", "The companies I run", ["I founded Cuneihive and CuneiHire and co-founded Konekt.", "The panels below show each one at work."], "OPEN TO PROJECTS", null, "msa.cuneihive.com")];
   const cols = [
     { role: "CO-FOUNDER", brand: "konekt", name: "Konekt", line: "LinkedIn outreach for teams", url: "konekt.so", state: "selling" },
     { role: "FOUNDER", brand: "cuneihive", name: "Cuneihive", line: "AI agents built and run for you", url: "cuneihive.com", state: "consulting" },
@@ -1073,16 +1079,15 @@ ${text(x + 20, 252, c.name, "s", `font-size="20" font-weight="700" letter-spacin
 ${text(x + 20, 274, c.line, "s", `font-size="13" fill="${t.fg2}"`)}
 ${text(x + 20, 290, c.url, "m", `font-size="11" fill="${t.fg3}"`)}</g>`);
   });
-  out.push(cta(t, H - 86, "Visit my website ↗", "msa.cuneihive.com · case studies and contact"));
   return svg(W, H, t, out.join("\n"), { title: "Ventures: co-founder of Konekt (LinkedIn outreach for teams), founder of Cuneihive (AI agents, built and run for you) and founder of CuneiHire (custom-deployed hiring platforms)" });
 }
 
 // ---------------------------------------------------------------- Cuneihive: agent as a service
 // Loop of 12 s: diagnose (0-3 s), build (3-6 s), run (6-12 s).
 function cuneihive(t) {
-  const H = 548, T = 12;
+  const H = 484, T = 12;
   const out = [panelHead(t, "CUNEIHIVE · FOUNDER", "We build the system. The agents do the work.",
-    ["AI consulting and implementation, sold as a service: we find what is costing", "you money, build the stack and the AI agents on it, and keep them running."], "LIVE", "cuneihive")];
+    ["AI consulting and implementation, sold as a service: we find what is costing", "you money, build the stack and the AI agents on it, and keep them running."], "LIVE", "cuneihive", "cuneihive.com")];
   const X0 = 184;
   const infra = ["server", "database", "CRM", "phone lines", "inbox", "n8n"].map((n, j) => ({ n, x: X0 + j * 104, cx: X0 + j * 104 + 44 }));
   const agents = [
@@ -1136,7 +1141,7 @@ function cuneihive(t) {
   });
   [["finding what is costing you money", 0, 3], ["building on your stack, your data", 3, 6], ["agents live 24/7, run and watched by us", 6, 12]]
     .forEach(([l, a, b]) => g.push(`<g opacity="${a === 0 ? 1 : 0}">${during(T, a, b)}${text(W - 48, 428, l, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`));
-  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), cta(t, H - 86, "Visit cuneihive.com ↗", "AI agents, built and run for you"), caption(t, H, "an illustrative run")];
+  const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), caption(t, H, "an illustrative run")];
   return svg(W, H, t, body.join("\n"), { title: "Cuneihive, agent as a service: diagnose what costs money, build the stack and AI agents on it, then run them; counters show calls answered, leads qualified, tickets resolved and reports sent" });
 }
 
@@ -1178,7 +1183,7 @@ function workCard(p, t) {
 function carousel(t, list) {
   const N = list.length, cw = 412, ch = 320, gap = 24, step = cw + gap, P = 4, S = 0.6, T = N * P, top = 196;
   const r4 = (n) => Math.round(n * 10000) / 10000;
-  const out = [panelHead(t, "SELECTED WORK", "Case studies, live in production", ["Systems I built and still run, pulled from my command center (UMS).", `All ${N} slide by here; open any one from the list underneath.`], `${N} LIVE`)];
+  const out = [panelHead(t, "SELECTED WORK", "Case studies, live in production", ["Systems I built and still run, pulled from my command center (UMS).", `All ${N} slide by here; open any one from the list underneath.`], `${N} LIVE`, null, "msa.cuneihive.com/projects")];
   const cards = [...list, ...list.slice(0, 2)].map((p, i) => `<g transform="translate(${48 + i * step} ${top})"><rect x=".5" y=".5" width="${cw - 1}" height="${ch - 1}" rx="15.5" fill="${t.surface}" stroke="${t.line}"/>${cardBody(p, t)}</g>`);
   const vals = [], keys = [], splines = [];
   for (let k = 0; k < N; k++) {
@@ -1198,8 +1203,7 @@ function carousel(t, list) {
     const pts = k === 0 ? [[0, t.accent], [P - S / 2, t.fg3], [T - S / 2, t.accent]] : [[0, t.fg3], [k * P - S / 2, t.accent], [(k + 1) * P - S / 2, t.fg3]];
     return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
   }).join("") + text(48 + N * 16 + 8, dy, `${N} case studies · a new one every ${P} seconds`, "m", `font-size="11" fill="${t.fg3}"`));
-  out.push(cta(t, dy + 28, "See every case study ↗", "msa.cuneihive.com/projects"));
-  const H = dy + 28 + 44 + 40;
+  const H = dy + 40;
   return svg(W, H, t, out.join("\n"), { title: `Selected work, ${N} case studies live in production: ${list.map((p) => `${p.name} (${p.tagline})`).join("; ")}` });
 }
 
@@ -1210,7 +1214,7 @@ function reviews(t, list) {
     for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r; pts.push(`${r1(x + rr * Math.cos(a))},${r1(y + rr * Math.sin(a))}`); }
     return pts.join(" ");
   };
-  const out = [panelHead(t, "CLIENTS", "What clients say", ["Reviews clients left on cuneihive.com, word for word."], null, "cuneihive")];
+  const out = [panelHead(t, "CLIENTS", "What clients say", ["Reviews clients left on cuneihive.com, word for word."], null, "cuneihive", "cuneihive.com")];
   let y = 196;
   list.forEach((r, n) => {
     const lines = wrap(r.text, 88);
@@ -1222,8 +1226,7 @@ ${text(68, top + lines.length * 24 + 16, `${r.name}${r.company ? ` · ${r.compan
 ${[0, 1, 2, 3, 4].map((k) => `<polygon points="${star(W - 120 + k * 16, top + lines.length * 24 + 12, 6)}" fill="${k < r.rating ? t.fg3 : "none"}" stroke="${t.fg3}" stroke-width="1">${k < r.rating ? anim("fill", T, [[0, t.fg3], [0.4 + n * 0.8 + k * 0.12, t.accent], [T - 0.3, t.fg3]], true) : ""}</polygon>`).join("")}</g>`);
     y = top + lines.length * 24 + 64;
   });
-  out.push(cta(t, y - 16, "Visit cuneihive.com ↗", "every review is from a real client, word for word"));
-  const H = y + 68;
+  const H = y;
   return svg(W, H, t, out.join("\n"), { title: `What clients say: ${list.map((r) => `"${r.text}" (${r.name}${r.company ? `, ${r.company}` : ""})`).join(" ")}` });
 }
 
