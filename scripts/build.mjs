@@ -71,8 +71,8 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const FONT = { I: "", M: "" };
 
 // frame: draw the panel as a box (terminal windows and small cards); everything else sits straight on the page
-function svg(width, height, t, body, { title, extraCss = "", fonts = "IM", frame = false } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
+function svg(width, height, t, body, { title, extraCss = "", fonts = "IM", frame = false, top = 0 } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height - top}" viewBox="0 ${top} ${width} ${height - top}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
 <style>
 ${[...fonts].map((f) => FONT[f]).join("\n")}
@@ -554,22 +554,50 @@ const during = (T, a, b) => anim("opacity", T, a <= 0 ? [[0, 1], [b, 0]] : [[0, 
 // seeded random, so the daily build writes the same file when nothing changed
 function rng(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
 const label11 = (t, fill) => `font-size="11" font-weight="700" letter-spacing="1.5" fill="${fill}"`;
-function liveTag(t, label) {
+function liveTag(t, label, right = W - 48) {
   const w = label.length * 6.6 + (label.length - 1) * 1.5;
-  return `<circle class="pulse" cx="${r1(W - 48 - w - 12)}" cy="68" r="4" fill="${t.accent}"/>${text(W - 48, 72, label, "m", `${label11(t, t.fg2)} text-anchor="end"`)}`;
+  return `<circle class="pulse" cx="${r1(right - w - 12)}" cy="68" r="4" fill="${t.accent}"/>${text(right, 72, label, "m", `${label11(t, t.fg2)} text-anchor="end"`)}`;
 }
-// a card's website, as a small chip right after its header label (the whole card links there in the README)
-function siteChip(t, x, site) {
-  const s = `${site} ↗`, w = r1(s.length * 7.2 + 20);
-  return `<rect x="${x}" y="57.5" width="${w}" height="22" rx="11" fill="none" stroke="${t.fg3}"/>${text(r1(x + w / 2), 72, s, "m", `font-size="12" text-anchor="middle" fill="${t.fg2}"`)}`;
-}
+// Cards whose only link is their website: GitHub shows an SVG as one picture with one link, so for these the header
+// row (logo, label, tag) and the website chip are their own pictures (headPieces), the chip being the link, and the
+// card itself starts below the header (HEAD_H). panelHead hands the header over in lastHead; main() collects it.
+const HEAD_H = 88;
+let lastHead = null;
 function panelHead(t, label, title, sub, tag, brand, site) {
-  const lx = brand ? 84 : 48, lw = label.length * 7.8 + (label.length - 1) * 2; // 13 px mono with 2 px letter-spacing
+  if (site) lastHead = { label, tag, brand, site };
   return [
-    `<g class="e">${brand ? logo(t, brand, 48, 55, 24) : ""}${text(lx, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${site ? siteChip(t, r1(lx + lw + 14), site) : ""}${tag ? liveTag(t, tag) : ""}</g>`,
+    site ? "" : `<g class="e">${brand ? logo(t, brand, 48, 55, 24) : ""}${text(brand ? 84 : 48, 72, label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${tag ? liveTag(t, tag) : ""}</g>`,
     `<g class="e" ${delay(60)}>${text(48, 112, title, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${t.fg}"`)}</g>`,
     `<g class="e" ${delay(120)}>${sub.map((l, i) => text(48, 142 + i * 22, l, "s", `font-size="15" fill="${t.fg2}"`)).join("")}</g>`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
+}
+// the header row as two pictures: logo, label and tag; then the website chip at the right edge (the link)
+function headPieces(t, h) {
+  const s = `${h.site} ↗`, cw = r1(s.length * 7.2 + 20), cx = W - 48 - cw, at = Math.floor(cx - 12);
+  const head = svg(at, HEAD_H, t, `<g class="e">${h.brand ? logo(t, h.brand, 48, 55, 24) : ""}${text(h.brand ? 84 : 48, 72, h.label, "m", `font-size="13" font-weight="700" letter-spacing="2" fill="${t.accentText}"`)}${h.tag ? liveTag(t, h.tag, at - 4) : ""}</g>`,
+    { title: [h.label, h.tag].filter(Boolean).join(" · "), fonts: "M" });
+  const chip = svg(W - at, HEAD_H, t, `<g class="e" ${delay(60)}><rect x="${r1(cx - at) + 0.5}" y="57.5" width="${cw}" height="22" rx="11" fill="none" stroke="${t.fg3}"/>${text(r1(cx - at + cw / 2), 72, s, "m", `font-size="12" text-anchor="middle" fill="${t.fg2}"`)}</g>`,
+    { title: `${h.site}, opens the site`, fonts: "M" });
+  return { head, chip, at };
+}
+// Konekt's co-founders as three pictures under its card, so each of us links to our own GitHub: me, the Konekt mark
+// joining us (once a loop a dot leaves each side, they meet in it and it lights up), Hammad. GitHub avatars, embedded
+// by main(); initials if GitHub did not answer
+const FOUNDERS_H = 88;
+function foundersPieces(t, founders) {
+  const PW = W / 3, cy = 44, AR = 22, T = 9, meet = [3.2, 4.0], mid = PW / 2;
+  const face = (src, cx, initials, id) => src
+    ? `<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${AR}"/></clipPath><image href="${src}" x="${cx - AR}" y="${cy - AR}" width="${AR * 2}" height="${AR * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><circle cx="${cx}" cy="${cy}" r="${AR}" fill="none" stroke="${t.line}"/>`
+    : `<circle cx="${cx}" cy="${cy}" r="${AR}" fill="${t.surface}" stroke="${t.line}"/>${text(cx, cy + 5, initials, "m", `font-size="14" font-weight="700" text-anchor="middle" fill="${t.fg2}"`)}`;
+  const person = (src, right, name, handle, initials, id) => {
+    const cx = right ? PW - 48 - AR : 48 + AR, tx = right ? cx - AR - 14 : cx + AR + 14, end = right ? ' text-anchor="end"' : "";
+    return svg(PW, FOUNDERS_H, t, `<g class="e" ${delay(120)}>${face(src, cx, initials, id)}${text(tx, cy - 2, name, "s", `font-size="15" font-weight="600"${end} fill="${t.fg}"`)}${text(tx, cy + 17, handle, "m", `font-size="11"${end} fill="${t.fg3}"`)}</g>`,
+      { title: `${name}, co-founder of Konekt, on GitHub`, fonts: "M" });
+  };
+  const L = `M8,${cy} L${mid - 18},${cy}`, R = `M${PW - 8},${cy} L${mid + 18},${cy}`;
+  const link = svg(PW, FOUNDERS_H, t, `<g class="f" ${delay(120)}>${dotted(t, L)}${dotted(t, R)}</g>${dot(T, L, meet[0], meet[1], t.accent)}${dot(T, R, meet[0], meet[1], t.accent)}<g class="e" ${delay(120)}>${text(mid, 18, "CO-FOUNDERS", "m", `${label11(t, t.fg3)} text-anchor="middle"`)}${logo(t, "konekt", mid - 14, cy - 14, 28)}<g opacity="0">${anim("opacity", T, [[0, 0], [meet[1], 0], [meet[1] + 0.15, 1], [meet[1] + 1.2, 0]])}${logo({ ...t, fg: t.accent }, "konekt", mid - 14, cy - 14, 28)}</g></g>`,
+    { title: "Konekt's two co-founders, joined through the Konekt mark", fonts: "M" });
+  return { me: person(founders.me, false, "Sohaib Amin", "@MrKatha", "SA", "fme"), link, him: person(founders.him, true, "Hammad Saeedi", "@hammadsaedi", "HS", "fhim") };
 }
 // company logos in the theme's ink: masks from scripts/make-logos.py, Konekt's mark drawn as vector
 const LOGO = { cuneihive: "", cuneihire: "" };
@@ -591,8 +619,8 @@ const dotted = (t, d) => `<path d="${d}" fill="none" stroke="${t.fg3}" stroke-wi
 const caption = (t, H, s) => text(W - 32, H - 20, s, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`);
 
 // ---------------------------------------------------------------- 9. Konekt: every account as one
-function konekt(t, founders = {}) {
-  const H = 520, T = 9, hold = 8.3;
+function konekt(t) {
+  const H = 432, T = 9, hold = 8.3;
   const out = [panelHead(t, "KONEKT · CO-FOUNDER", "Every LinkedIn account, run as one",
     ["One campaign spread across every account, each within its own", "daily limits. Every reply lands in one inbox."], "LIVE", "konekt", "konekt.so")];
   const defs = [], lines = [], dots = [], boxes = [];
@@ -657,29 +685,10 @@ ${[0, ...arrivals[i]].map((s, k, all) => `<g opacity="${k ? 0 : 1}">${k ? during
   });
   boxes.push(`<g class="e" ${delay(420)}>${ib.join("\n")}</g>`);
 
-  // the founders: Hammad and me, joined through Konekt. Once a loop a dot leaves each of us, they meet in the mark and
-  // it lights up. Avatars are our GitHub pictures, embedded by main(); initials if GitHub did not answer
-  const FY = 448, AR = 22, LA = 296, LB = W - 296, MID = W / 2, meet = [3.2, 4.0];
-  const face = (src, cx, initials, id) => src
-    ? `<clipPath id="${id}"><circle cx="${cx}" cy="${FY}" r="${AR}"/></clipPath><image href="${src}" x="${cx - AR}" y="${FY - AR}" width="${AR * 2}" height="${AR * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><circle cx="${cx}" cy="${FY}" r="${AR}" fill="none" stroke="${t.line}"/>`
-    : `<circle cx="${cx}" cy="${FY}" r="${AR}" fill="${t.surface}" stroke="${t.line}"/>${text(cx, FY + 5, initials, "s", `font-size="14" font-weight="600" text-anchor="middle" fill="${t.fg2}"`)}`;
-  const toMid = { me: `M${LA},${FY} L${MID - 18},${FY}`, him: `M${LB},${FY} L${MID + 18},${FY}` };
-  lines.push(dotted(t, toMid.me), dotted(t, toMid.him));
-  dots.push(dot(T, toMid.me, meet[0], meet[1], t.accent), dot(T, toMid.him, meet[0], meet[1], t.accent));
-  boxes.push(`<g class="e" ${delay(460)}>
-${text(MID, FY - 26, "CO-FOUNDERS", "m", `${label11(t, t.fg3)} text-anchor="middle"`)}
-${logo(t, "konekt", MID - 14, FY - 14, 28)}
-<g opacity="0">${anim("opacity", T, [[0, 0], [meet[1], 0], [meet[1] + 0.15, 1], [meet[1] + 1.2, 0]])}${logo({ ...t, fg: t.accent }, "konekt", MID - 14, FY - 14, 28)}</g>
-${face(founders.me, 48 + AR, "SA", "fme")}
-${text(48 + AR * 2 + 14, FY - 2, "Sohaib Amin", "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}
-${text(48 + AR * 2 + 14, FY + 17, "@MrKatha", "m", `font-size="11" fill="${t.fg3}"`)}
-${face(founders.him, W - 48 - AR, "HS", "fhim")}
-${text(W - 48 - AR * 2 - 14, FY - 2, "Hammad Saeedi", "s", `font-size="15" font-weight="600" text-anchor="end" fill="${t.fg}"`)}
-${text(W - 48 - AR * 2 - 14, FY + 17, "@hammadsaedi", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`)}</g>`);
 
   const body = [out.join("\n"), `<defs>${defs.join("")}</defs>`, `<g class="f" ${delay(200)}>${lines.join("")}</g>`, dots.join("\n"), boxes.join("\n"),
     caption(t, H, "works with ChatGPT, Claude, Cursor and Grok")];
-  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each within its own daily limits, every reply in one master inbox. Co-founded by Sohaib Amin and Hammad Saeedi" });
+  return svg(W, H, t, body.join("\n"), { title: "Konekt: one campaign spread across every LinkedIn account, each within its own daily limits, every reply in one master inbox", top: HEAD_H });
 }
 
 // ---------------------------------------------------------------- 10. Cuneihive: a voice agent on a call
@@ -781,7 +790,7 @@ function cuneihire(t) {
   });
   const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, cand.join("\n"), `<g class="f" ${delay(240)}>${counters.join("\n")}</g>`,
     caption(t, H, "an illustrative flow")];
-  return svg(W, H, t, body.join("\n"), { title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
+  return svg(W, H, t, body.join("\n"), { top: HEAD_H, title: "CuneiHire: applicants flow through AI screening, shortlist, interview and offer to onboarding" });
 }
 
 // ---------------------------------------------------------------- 12. a Claude Code session, replayed
@@ -1079,7 +1088,7 @@ ${text(x + 20, 252, c.name, "s", `font-size="20" font-weight="700" letter-spacin
 ${text(x + 20, 274, c.line, "s", `font-size="13" fill="${t.fg2}"`)}
 ${text(x + 20, 290, c.url, "m", `font-size="11" fill="${t.fg3}"`)}</g>`);
   });
-  return svg(W, H, t, out.join("\n"), { title: "Ventures: co-founder of Konekt (LinkedIn outreach for teams), founder of Cuneihive (AI agents, built and run for you) and founder of CuneiHire (custom-deployed hiring platforms)" });
+  return svg(W, H, t, out.join("\n"), { top: HEAD_H, title: "Ventures: co-founder of Konekt (LinkedIn outreach for teams), founder of Cuneihive (AI agents, built and run for you) and founder of CuneiHire (custom-deployed hiring platforms)" });
 }
 
 // ---------------------------------------------------------------- Cuneihive: agent as a service
@@ -1142,7 +1151,7 @@ function cuneihive(t) {
   [["finding what is costing you money", 0, 3], ["building on your stack, your data", 3, 6], ["agents live 24/7, run and watched by us", 6, 12]]
     .forEach(([l, a, b]) => g.push(`<g opacity="${a === 0 ? 1 : 0}">${during(T, a, b)}${text(W - 48, 428, l, "m", `font-size="12" text-anchor="end" fill="${t.fg2}"`)}</g>`));
   const body = [out.join("\n"), `<g class="f" ${delay(160)}>${g.join("\n")}</g>`, dots.join("\n"), caption(t, H, "an illustrative run")];
-  return svg(W, H, t, body.join("\n"), { title: "Cuneihive, agent as a service: diagnose what costs money, build the stack and AI agents on it, then run them; counters show calls answered, leads qualified, tickets resolved and reports sent" });
+  return svg(W, H, t, body.join("\n"), { top: HEAD_H, title: "Cuneihive, agent as a service: diagnose what costs money, build the stack and AI agents on it, then run them; counters show calls answered, leads qualified, tickets resolved and reports sent" });
 }
 
 // ---------------------------------------------------------------- selected work: one card per live case, from UMS
@@ -1204,7 +1213,7 @@ function carousel(t, list) {
     return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
   }).join("") + text(48 + N * 16 + 8, dy, `${N} case studies · a new one every ${P} seconds`, "m", `font-size="11" fill="${t.fg3}"`));
   const H = dy + 40;
-  return svg(W, H, t, out.join("\n"), { title: `Selected work, ${N} case studies live in production: ${list.map((p) => `${p.name} (${p.tagline})`).join("; ")}` });
+  return svg(W, H, t, out.join("\n"), { top: HEAD_H, title: `Selected work, ${N} case studies live in production: ${list.map((p) => `${p.name} (${p.tagline})`).join("; ")}` });
 }
 
 // ---------------------------------------------------------------- what clients say (approved reviews from cuneihive.com)
@@ -1227,7 +1236,7 @@ ${[0, 1, 2, 3, 4].map((k) => `<polygon points="${star(W - 120 + k * 16, top + li
     y = top + lines.length * 24 + 64;
   });
   const H = y;
-  return svg(W, H, t, out.join("\n"), { title: `What clients say: ${list.map((r) => `"${r.text}" (${r.name}${r.company ? `, ${r.company}` : ""})`).join(" ")}` });
+  return svg(W, H, t, out.join("\n"), { top: HEAD_H, title: `What clients say: ${list.map((r) => `"${r.text}" (${r.name}${r.company ? `, ${r.company}` : ""})`).join(" ")}` });
 }
 
 // ---------------------------------------------------------------- work with me: book a call, with the next open slots
@@ -1491,14 +1500,44 @@ function shipped(t, s, stats) {
   return svg(W, H, t, out.join("\n"), { title: `Shipped this week: ${summary}. ${rows.map((c) => `${c.repo}: ${c.msg}`).join("; ")}`, fonts: "M", frame: true });
 }
 
+// ---------------------------------------------------------------- README: cards whose only link is their website chip
+// One paragraph per card: the header row and the chip (a link) side by side, then the card, with percent widths so the
+// pieces stay in one row at any width. Konekt adds its co-founders row, each of us linking to our own GitHub.
+const RAW = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
+const readmePic = (f, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${RAW}/${f}-dark.svg"><img alt="${esc(alt)}" src="${RAW}/${f}-light.svg" width="${width}"></picture>`;
+const pct = (n) => `${Math.floor(n * 100) / 100}%`;
+function cardHtml(id, cut, alt, extra = "") {
+  return `<p>${readmePic(`${id}-head`, [cut.label, cut.tag].filter(Boolean).join(" · "), pct((cut.at / W) * 100))}<a href="https://${cut.site}">${readmePic(`${id}-chip`, `${cut.site}, opens the site`, pct(((W - cut.at) / W) * 100 - 0.1))}</a><br>${readmePic(id, alt, "100%")}${extra}</p>`;
+}
+const CARD_ALT = {
+  ventures: "Ventures: co-founder of Konekt, founder of Cuneihive and founder of CuneiHire. Open to projects.",
+  konekt: "Konekt, animated: one campaign spreads across five LinkedIn accounts, each within its own daily limits, and every reply lands in one master inbox.",
+  cuneihive: "Cuneihive, agent as a service, animated: diagnose what costs money, build the stack and the AI agents on it, then run them while counters climb.",
+  cuneihire: "CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage.",
+  reviews: "What clients say: reviews left on cuneihive.com.",
+};
+async function writeCardBlocks(cuts) {
+  const before = await readFile(at("README.md"), "utf8");
+  let readme = before;
+  for (const [id, alt] of Object.entries(CARD_ALT)) {
+    if (!cuts[id]) continue;
+    const extra = id === "konekt"
+      ? `<br><a href="https://github.com/MrKatha">${readmePic("konekt-me", "Sohaib Amin, co-founder of Konekt, on GitHub", "33.3%")}</a>${readmePic("konekt-founders", "Konekt's two co-founders, joined through the Konekt mark", "33.3%")}<a href="https://github.com/hammadsaedi">${readmePic("konekt-him", "Hammad Saeedi, co-founder of Konekt, on GitHub", "33.3%")}</a>`
+      : "";
+    const block = `<!-- card:${id}:start (written by scripts/build.mjs) -->\n${cardHtml(id, cuts[id], alt, extra)}\n<!-- card:${id}:end -->`;
+    readme = readme.replace(new RegExp(`<!-- card:${id}:start[^>]*-->[\\s\\S]*?<!-- card:${id}:end -->`), () => block);
+  }
+  if (readme !== before) await writeFile(at("README.md"), readme);
+}
+
 // ---------------------------------------------------------------- README: the Selected work block, drawn from UMS
-async function writeWorkBlock(work) {
+async function writeWorkBlock(work, cut) {
   const raw = "https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets";
   const pic = (f, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${raw}/${f}-dark.svg"><img alt="${esc(alt)}" src="${raw}/${f}-light.svg" width="${width}"></picture>`;
   const n = work.live.length;
   const block = [
     "<!-- work:start (written by scripts/build.mjs from the UMS gallery; edit there, not here) -->",
-    `<a href="https://msa.cuneihive.com/projects">${pic("work", `Selected work: ${n} case studies live in production, sliding by one at a time: ${work.live.map((p) => p.name).join(", ")}. Click for every case study.`, "100%")}</a>`,
+    cardHtml("work", cut, `Selected work: ${n} case studies live in production, sliding by one at a time: ${work.live.map((p) => p.name).join(", ")}.`),
     "",
     "<details>",
     `<summary><b>Open a case study</b> · ${n} live systems, one card each</summary>`,
@@ -1543,25 +1582,40 @@ async function main() {
   const calls = JSON.parse(await readFile(at("data/calls.json"), "utf8").catch(() => "null")); // from scripts/calls.mjs
   console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots, ${asked?.length ?? 0} featured questions, ${ship?.total ?? 0} public commits this week, ${calls ? calls.conversations : "no"} calls`);
   await mkdir(at("assets/"), { recursive: true });
-  const files = {};
+  const files = {}, cuts = {}; // cuts: the cards split into header, chip and body, for the README
   for (const [name, t] of Object.entries(THEMES)) {
+    // a card whose only link is its website chip: the card, its header row and its chip, as three files
+    const card = (id, body) => {
+      files[`${id}-${name}.svg`] = body;
+      const h = lastHead;
+      lastHead = null;
+      if (!h) return;
+      const p = headPieces(t, h);
+      files[`${id}-head-${name}.svg`] = p.head;
+      files[`${id}-chip-${name}.svg`] = p.chip;
+      cuts[id] = { ...h, at: p.at };
+    };
     files[`hero-${name}.svg`] = hero(t);
     files[`neofetch-${name}.svg`] = neofetch(t, stats, shapes, work?.now?.[0] || "");
-    files[`ventures-${name}.svg`] = ventures(t);
-    files[`cuneihive-${name}.svg`] = cuneihive(t);
-    if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
+    card("ventures", ventures(t));
+    card("cuneihive", cuneihive(t));
+    if (revs?.length) card("reviews", reviews(t, revs));
     files[`book-${name}.svg`] = book(t, slots);
     files[`ask-${name}.svg`] = ask(t);
     files[`talk-${name}.svg`] = talk(t, calls);
     if (asked?.length) files[`questions-${name}.svg`] = questions(t, asked);
     files[`shipped-${name}.svg`] = shipped(t, ship, stats);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = workCard(p, t); });
-    if (work?.live?.length) files[`work-${name}.svg`] = carousel(t, work.live);
+    if (work?.live?.length) card("work", carousel(t, work.live));
     files[`skyline-${name}.svg`] = skyline(t, stats);
     files[`system-${name}.svg`] = system(t);
-    files[`konekt-${name}.svg`] = konekt(t, founders);
+    card("konekt", konekt(t));
+    const fp = foundersPieces(t, founders);
+    files[`konekt-me-${name}.svg`] = fp.me;
+    files[`konekt-founders-${name}.svg`] = fp.link;
+    files[`konekt-him-${name}.svg`] = fp.him;
     files[`voice-${name}.svg`] = voice(t);
-    files[`cuneihire-${name}.svg`] = cuneihire(t);
+    card("cuneihire", cuneihire(t));
     files[`session-${name}.svg`] = session(t);
     files[`hive-${name}.svg`] = hive(t);
     files[`guestbook-${name}.svg`] = guestbook(t, signed);
@@ -1571,7 +1625,8 @@ async function main() {
   }
   for (const [f, content] of Object.entries(files)) await writeFile(at(`assets/${f}`), content);
   await writeFile(at("data/stats.json"), JSON.stringify(stats, null, 1) + "\n");
-  if (work?.live?.length) await writeWorkBlock(work);
+  if (work?.live?.length) await writeWorkBlock(work, cuts.work);
+  await writeCardBlocks(cuts);
   if (asked) await writeQuestionsBlock(asked);
   const sizes = await Promise.all(Object.keys(files).map(async (f) => (await readFile(at(`assets/${f}`))).length));
   console.log(`wrote ${Object.keys(files).length} SVGs, ${Math.round(sizes.reduce((a, b) => a + b, 0) / 1024)} KB in total`);
