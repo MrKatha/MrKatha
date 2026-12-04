@@ -294,8 +294,8 @@ ${p ? `<circle class="pulse" cx="17" cy="22" r="4" fill="${t.onAccent}"/>` : ""}
 }
 
 // ---------------------------------------------------------------- 3. neofetch
-function neofetch(t, s, ascii, now = "") {
-  const rows = ascii.trimEnd().split("\n");
+function neofetch(t, s, shapes, now = "") {
+  const rows = shapes[0].rows; // the portrait sets the size; the logos sit centred in it
   const lh = 20, x0 = 392, top = 88;
   const KEY = 13;
   const lines = [];
@@ -337,40 +337,67 @@ function neofetch(t, s, ascii, now = "") {
   // portrait
   const ah = rows.length * 12, ay = top - 12 + Math.max(0, (lines.length * lh - ah) / 2);
   out.push(`<defs><linearGradient id="pg" x1="0" y1="${ay}" x2="0" y2="${ay + ah}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.accent}"/><stop offset=".4" stop-color="${t.fg}"/><stop offset="1" stop-color="${t.fg2}"/></linearGradient></defs>`);
-  // the portrait renders the way a diffusion model makes an image: it starts as pure noise and each step removes some,
-  // until only the face is left (x_t = sqrt(a) * face + sqrt(1 - a) * noise, with a going from 0 to 1). It holds,
-  // dissolves back into noise and renders again. The noise is seeded, so every build draws the same frames.
-  const RAMP = " .:-=+*#%@", L = RAMP.length - 1, cols = Math.max(...rows.map((r) => r.length));
+  // the portrait, then my logo and my ventures' logos, each rendered the way a diffusion model makes an image: pure noise,
+  // a little less each step, until only the shape is left (x_t = sqrt(a) * shape + sqrt(1 - a) * noise, a from 0 to 1).
+  // A shape holds, dissolves back into the same noise, and the next one renders out of it. The noise is seeded, so
+  // every build draws the same frames.
+  const RAMP = " .:-=+*#%@", L = RAMP.length - 1;
+  const R = rows.length, C = Math.max(...shapes.flatMap((sh) => sh.rows.map((r) => r.length)));
   const rowY = (i) => r1(ay + 10 + i * 12);
-  const face = rows.map((r) => [...r.padEnd(cols)].map((c) => (Math.max(0, RAMP.indexOf(c)) / L) * 2 - 1));
+  const grid = (sr) => { // a shape's characters as -1..1, centred in the portrait's R x C box
+    const w = Math.max(...sr.map((r) => r.length)), top = Math.floor((R - sr.length) / 2), left = Math.floor((C - w) / 2);
+    return Array.from({ length: R }, (_, i) => [...(" ".repeat(left) + (sr[i - top] ?? "")).padEnd(C).slice(0, C)].map((c) => (Math.max(0, RAMP.indexOf(c)) / L) * 2 - 1));
+  };
   const rand = rng(1990);
   const gauss = () => Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand());
-  const noise = face.map((r) => r.map(() => gauss()));
-  const N = 14, STEP = 0.14, T = 14, hold = 12.4, back = (T - hold) / (N - 1);
-  const frame = (k) => {
-    const a = 1 - Math.pow(1 - k / (N - 1), 2), sa = Math.sqrt(a), sn = Math.sqrt(1 - a); // the face shows early, then sharpens
-    return face.map((r, i) => r.map((x, j) => RAMP[Math.round(Math.min(1, Math.max(0, (sa * x + sn * noise[i][j] + 1) / 2)) * L)]).join("").trimEnd());
+  const noise = Array.from({ length: R }, () => Array.from({ length: C }, () => gauss()));
+  const N = 12, STEP = 0.12, BACK = 0.08; // N noise levels; seconds per level rendering in, and dissolving out
+  const frame = (g, k) => {
+    const a = 1 - Math.pow(1 - k / (N - 1), 2), sa = Math.sqrt(a), sn = Math.sqrt(1 - a); // the shape shows early, then sharpens
+    return g.map((r, i) => r.map((x, j) => RAMP[Math.round(Math.min(1, Math.max(0, (sa * x + sn * noise[i][j] + 1) / 2)) * L)]).join("").trimEnd());
   };
-  // frame k shows once on the way in (step k) and once on the way back out; the clean frame holds in between
-  const windows = (k) => k === N - 1 ? [[STEP * k, hold]] : [[STEP * k, STEP * (k + 1)], [hold + back * (N - 2 - k), hold + back * (N - 1 - k)]];
+  // the timeline: per shape, levels 0..N-1 in (STEP each), the clean shape for its hold, levels N-2..1 out (BACK each)
+  let at0 = 0;
+  const seg = shapes.map((sh) => {
+    const g = { t0: at0, clean: at0 + STEP * (N - 1) };
+    g.out = g.clean + sh.hold;
+    g.end = g.out + BACK * (N - 2);
+    at0 = g.end;
+    return g;
+  });
+  const T = Math.round(at0 * 100) / 100;
   const show = (ws) => {
     const pts = [[0, 0]];
     for (const [a, b] of ws) pts.push([a, 1], [b, 0]);
     if (ws[0][0] === 0) pts.shift();
     return anim("opacity", T, pts.sort((p, q) => p[0] - q[0]), true);
   };
-  const lines0 = (fr) => fr.map((r, i) => (r.trim() ? `<tspan x="32" y="${rowY(i)}">${esc(r)}</tspan>` : "")).join("");
-  for (let k = 0; k < N; k++) {
-    out.push(`<g opacity="${k === 0 ? 1 : 0}">${show(windows(k))}<text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${lines0(frame(k))}</text></g>`);
-  }
-  // the sampler's progress, as a model's log line under the portrait
-  const ly = r1(ay + ah + 24), steps = 50;
+  // each row starts where its first character is (10 px JetBrains Mono advances 6 px), so no run of spaces is stored
+  const lines0 = (fr) => fr.map((r, i) => {
+    const body = r.trimStart();
+    return body ? `<tspan x="${r1(32 + (r.length - body.length) * 6)}" y="${rowY(i)}">${esc(body)}</tspan>` : "";
+  }).join("");
+  const layer = (ws, fr) => `<g opacity="${ws[0][0] === 0 ? 1 : 0}">${show(ws)}<text class="m" font-size="10" fill="url(#pg)" xml:space="preserve">${lines0(fr)}</text></g>`;
+  // pure noise is the same for every shape: one layer, shown at the start of each
+  out.push(layer(seg.map((g) => [g.t0, g.t0 + STEP]), frame(grid(rows), 0)));
+  shapes.forEach((sh, s) => {
+    const g = seg[s], fg = grid(sh.rows);
+    for (let k = 1; k < N; k++) {
+      // level k shows once on the way in and once on the way out; the clean shape holds in between
+      const ws = k === N - 1 ? [[g.clean, g.out]] : [[g.t0 + STEP * k, g.t0 + STEP * (k + 1)], [g.out + BACK * (N - 2 - k), g.out + BACK * (N - 1 - k)]];
+      out.push(layer(ws, frame(fg, k)));
+    }
+  });
+  // the sampler's progress, as a model's log line under the picture
+  const ly = r1(ay + R * 12 + 24), steps = 50;
   const log = (ws, s, color = t.fg3) => `<g opacity="${ws[0][0] === 0 ? 1 : 0}">${show(ws)}${text(32, ly, s, "m", `font-size="11" fill="${color}"`)}</g>`;
   for (let k = 0; k < N - 1; k++) {
-    out.push(log([[STEP * k, STEP * (k + 1)]], `denoising · step ${String(Math.round(((k + 1) / N) * steps)).padStart(2, "0")}/${steps}`));
+    out.push(log(seg.map((g) => [g.t0 + STEP * k, g.t0 + STEP * (k + 1)]), `denoising · step ${String(Math.round(((k + 1) / N) * steps)).padStart(2, "0")}/${steps}`));
   }
-  out.push(log([[STEP * (N - 1), hold]], `✓ rendered · ${steps} steps · diffusion`, t.accentText));
-  out.push(log([[hold, T]], "adding noise · rendering again"));
+  shapes.forEach((sh, s) => {
+    out.push(log([[seg[s].clean, seg[s].out]], `✓ "${sh.label}" · ${steps} steps · diffusion`, t.accentText));
+    out.push(log([[seg[s].out, seg[s].end]], `adding noise · next: "${shapes[(s + 1) % shapes.length].label}"`));
+  });
 
   // info lines
   lines.forEach((l, i) => {
@@ -390,7 +417,7 @@ function neofetch(t, s, ascii, now = "") {
   });
   const upd = new Date(s.updated || Date.now()).toISOString().slice(0, 10);
   out.push(text(W - 32, H - 24, `updated ${upd} · refreshed every 4 hours by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
-  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card with an ASCII portrait that renders out of noise like a diffusion model: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
+  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card where my ASCII portrait, then my logo and the Konekt, Cuneihive and CuneiHire logos, render out of noise like a diffusion model: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- 4. isometric skyline
@@ -1477,7 +1504,9 @@ async function main() {
     return;
   }
   const stats = await loadStats();
-  const ascii = await readFile(at("assets/ascii.txt"), "utf8");
+  // the neofetch picture: my portrait, then my logo and my ventures' (scripts/make-ascii.py, make-logo-ascii.py); seconds each holds
+  const SHAPES = [["sohaib", "assets/ascii.txt", 5], ["mrkatha", "assets/ascii-mrkatha.txt", 3], ["konekt", "assets/ascii-konekt.txt", 3], ["cuneihive", "assets/ascii-cuneihive.txt", 3], ["cuneihire", "assets/ascii-cuneihire.txt", 3]];
+  const shapes = await Promise.all(SHAPES.map(async ([label, file, hold]) => ({ label, hold, rows: (await readFile(at(file), "utf8")).trimEnd().split("\n") })));
   const [work, revs, slots, asked, ship] = await Promise.all([loadWork(), loadReviews(), loadSlots(), loadQuestions(), loadShipped()]);
   const calls = JSON.parse(await readFile(at("data/calls.json"), "utf8").catch(() => "null")); // from scripts/calls.mjs
   console.log(`live data: ${work?.live?.length ?? 0} cases, ${revs?.length ?? 0} reviews, ${slots.length} open slots, ${asked?.length ?? 0} featured questions, ${ship?.total ?? 0} public commits this week, ${calls ? calls.conversations : "no"} calls`);
@@ -1485,7 +1514,7 @@ async function main() {
   const files = {};
   for (const [name, t] of Object.entries(THEMES)) {
     files[`hero-${name}.svg`] = hero(t);
-    files[`neofetch-${name}.svg`] = neofetch(t, stats, ascii, work?.now?.[0] || "");
+    files[`neofetch-${name}.svg`] = neofetch(t, stats, shapes, work?.now?.[0] || "");
     files[`ventures-${name}.svg`] = ventures(t);
     files[`cuneihive-${name}.svg`] = cuneihive(t);
     if (revs?.length) files[`reviews-${name}.svg`] = reviews(t, revs);
