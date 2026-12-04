@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-04T12:03:35.571Z",
- "total": 27,
+ "updated": "2026-12-04T12:14:14.045Z",
+ "total": 28,
  "repos": 2,
  "list": [
+  {
+   "repo": "MrKatha",
+   "sha": "28cb77c",
+   "msg": "Only the website chip is a link; Konekt's co-founders link to their own GitHub",
+   "at": "2026-12-04T12:13:55Z"
+  },
   {
    "repo": "MrKatha",
    "sha": "b6c07ed",
@@ -38,12 +44,6 @@
    "sha": "cff9c6d",
    "msg": "Voice AI books the call itself and speaks Arabic and Urdu; leads every 10 minutes; a weekly LinkedIn draft",
    "at": "2026-12-04T09:11:46Z"
-  },
-  {
-   "repo": "MrKatha.github.io",
-   "sha": "5ce0cdb",
-   "msg": "Talk page: it books the call and speaks English, Arabic and Urdu; calls run up to 7 minutes",
-   "at": "2026-12-04T09:11:31Z"
   }
  ]
 }
