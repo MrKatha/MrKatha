@@ -1,0 +1,79 @@
+# Redraws every SVG on the profile with fresh data: GitHub stats, my UMS project gallery (Selected work),
+# approved reviews from cuneihive.com, open slots on my Cal ID booking page,
+# the ask: questions I label "featured" and the voice AI's call numbers from Vapi.
+# Runs every 4 hours (so the slots stay current), when the build script changes, when I add or remove the
+# "featured" label on a question, and by hand.
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+  issues:
+    types: [labeled, unlabeled]
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # only my "featured" label matters here (only people with write access can label issues)
+    if: github.event_name != 'issues' || github.event.label.name == 'featured'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # the Vapi and UMS keys are given to this step alone; without them the last numbers stay and no leads are sent
+      - name: Read the voice AI's calls (numbers for the card, leads for UMS)
+        run: node scripts/calls.mjs
+        env:
+          VAPI_STATS_KEY: ${{ secrets.VAPI_STATS_KEY }}
+          UMS_LEADS_KEY: ${{ secrets.UMS_LEADS_KEY }}
+
+      - name: Draw the SVGs
+        run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+          CUNEIHIVE_SITE_SUPABASE_URL: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_URL }}
+          CUNEIHIVE_SITE_SUPABASE_ANON_KEY: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_ANON_KEY }}
+
+      # the voice AI lists my open times for the week in its prompt; they go stale, so every run refreshes them
+      - name: Refresh the voice AI's open times
+        run: node scripts/talk-agent.mjs --assistants-only
+        continue-on-error: true
+        env:
+          VAPI_PRIVATE_KEY: ${{ secrets.VAPI_STATS_KEY }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+
+      - name: Commit if anything changed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CALID_API_KEY: ${{ secrets.CALID_API_KEY }}
+          CUNEIHIVE_SITE_SUPABASE_URL: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_URL }}
+          CUNEIHIVE_SITE_SUPABASE_ANON_KEY: ${{ secrets.CUNEIHIVE_SITE_SUPABASE_ANON_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add assets data README.md
+            if git diff --cached --quiet; then echo "nothing changed"; break; fi
+            git commit -q -m "chore: refresh profile"
+            if git push -q origin HEAD:main; then break; fi
+            # someone signed the guestbook meanwhile: start from their commit and draw again
+            sleep $((attempt * 5))
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/build.mjs
+          done

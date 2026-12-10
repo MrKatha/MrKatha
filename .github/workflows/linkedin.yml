@@ -1,0 +1,30 @@
+# Every Monday at 10:00 Pakistan time: a LinkedIn post about what I shipped last week, as a DRAFT in my UMS LinkedIn
+# queue (scripts/linkedin-week.mjs). Nothing is posted until I approve it in UMS. A quiet week gets no draft.
+name: Weekly LinkedIn draft
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install the Claude SDK
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.17.0
+      - name: Draft the post into UMS
+        run: node scripts/linkedin-week.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          UMS_LINKEDIN_KEY: ${{ secrets.UMS_LINKEDIN_KEY }}

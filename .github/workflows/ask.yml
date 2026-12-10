@@ -1,0 +1,39 @@
+# Ask my AI: a visitor opens an issue whose title starts with "ask", Claude Haiku 5.5 answers it from the
+# public facts on this profile (scripts/facts.mjs) as a comment, and the issue closes.
+# Untrusted issue text never reaches the shell: scripts/ask.mjs reads it from the event file.
+# 3 questions per person per day; replies are cleaned before posting (own links only, no images or mentions).
+name: Ask my AI
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ask-${{ github.event.issue.number }}
+
+jobs:
+  answer:
+    if: startsWith(github.event.issue.title, 'ask') && github.event.issue.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install the Claude SDK (pinned, install scripts off)
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.17.0
+
+      - name: Answer the question
+        run: node scripts/ask.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          TALK_LIVE: "1" # the voice page at mrkatha.github.io/talk is live, so answers link to it

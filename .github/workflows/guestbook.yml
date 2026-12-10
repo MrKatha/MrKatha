@@ -1,0 +1,50 @@
+# Guestbook: a visitor opens an issue titled "guestbook", this redraws the wall on the profile,
+# thanks them and closes the issue. The issue list is the database (scripts/build.mjs reads it),
+# so two signatures at once never conflict. Untrusted issue text is never put into a command:
+# only the issue number and the GitHub login reach the shell, through environment variables.
+name: Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sign:
+    if: startsWith(github.event.issue.title, 'guestbook')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Redraw the wall and push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/build.mjs guestbook
+            git add assets data
+            if git diff --cached --quiet; then echo "wall unchanged"; break; fi
+            git commit -q -m "guestbook: redraw the wall"
+            if git push -q origin HEAD:main; then break; fi
+            sleep $((attempt * 5))
+          done
+
+      - name: Thank and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+          SIGNER: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$NUMBER" -R "$GITHUB_REPOSITORY" --body "Thanks @$SIGNER, you are on the wall: https://github.com/${GITHUB_REPOSITORY%%/*}"
+          gh issue close "$NUMBER" -R "$GITHUB_REPOSITORY" --reason completed
