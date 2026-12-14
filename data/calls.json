@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-13T11:52:33.424Z",
+ "updated": "2026-12-14T03:21:33.505Z",
  "since": "2026-12-04T09:10:00.000Z",
- "conversations": 1,
- "web": 1,
+ "conversations": 3,
+ "web": 3,
  "phone": 0,
- "minutes": 5,
- "avgReplyMs": 1717,
- "lastCallAt": "2026-12-04T10:09:06.039Z",
- "leadsSentUntil": "2026-12-13T11:52:33.425Z"
+ "minutes": 7,
+ "avgReplyMs": 2251,
+ "lastCallAt": "2026-12-13T18:34:42.746Z",
+ "leadsSentUntil": "2026-12-14T03:21:33.506Z"
 }
