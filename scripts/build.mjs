@@ -1101,6 +1101,45 @@ function cardBody(p, t) {
   out.push(`<g class="e" ${delay(240)}>${text(24, h - 18, "Read the case ↗", "m", `font-size="12" font-weight="700" fill="${t.accentText}"`)}<circle class="pulse" cx="${w - 64}" cy="${h - 22}" r="3.5" fill="${t.accent}"/>${text(w - 24, h - 18, "LIVE", "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
   return out.join("\n");
 }
+// ---------------------------------------------------------------- inside the work: screenshots, one at a time
+// Real screens from the case studies on msa.cuneihive.com: n8n workflows as they look in the editor, then products.
+// The JPEGs in assets/shots are already cropped and fitted to the frame (1116 x 600, shown at 744 x 400).
+const SHOTS = [
+  { file: "01-linkedin-growth-engine.jpg", kind: "N8N WORKFLOW", name: "Autonomous LinkedIn Growth Engine" },
+  { file: "02-outbound-ai-calling.jpg", kind: "N8N WORKFLOW", name: "Compliant high-volume outbound AI calling" },
+  { file: "03-whatsapp-assistant.jpg", kind: "N8N WORKFLOW", name: "WhatsApp AI assistant: support, triage, calendar" },
+  { file: "04-linkedin-engagement-loop.jpg", kind: "N8N WORKFLOW", name: "LinkedIn engagement loop, up close" },
+  { file: "05-calling-pipeline-full.jpg", kind: "N8N WORKFLOW", name: "The whole outbound calling pipeline, zoomed out" },
+  { file: "06-genie.jpg", kind: "PRODUCT", name: "Genie: AI inbound calling and lead generation SaaS" },
+  { file: "07-beeba.jpg", kind: "PRODUCT", name: "Beeba: market intelligence and content strategy SaaS" },
+  { file: "08-help-center.jpg", kind: "PRODUCT", name: "AI customer success: the help center behind Intercom" },
+];
+function shots(t) {
+  const N = SHOTS.length, P = 4, S = 0.6, T = N * P, top = 196, fw = W - 96, fh = 400;
+  const out = [panelHead(t, "INSIDE THE WORK", "n8n workflows and products, as they look", ["Screens from my case studies: the workflows in the n8n editor,", "then products I built. A new one every 4 seconds."], `${N} SCREENS`)];
+  // later slides sit on top: each fades in over the one before, which stays solid until it is covered;
+  // the last fades out to uncover the first, so the loop has no gap
+  const imgs = SHOTS.map((sh, k) => {
+    const pts = k === 0 ? [[0, 1]] : k === N - 1 ? [[0, 0], [k * P - S, 0], [k * P, 1], [T - S, 1], [T, 0]] : [[0, 0], [k * P - S, 0], [k * P, 1], [(k + 1) * P, 1], [(k + 1) * P + 0.02, 0]];
+    return `<image href="data:image/jpeg;base64,${sh.b64}" x="48" y="${top}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"${k ? ' opacity="0"' : ""}>${k ? anim("opacity", T, pts) : ""}</image>`;
+  });
+  out.push(`<defs><clipPath id="shotclip"><rect x="48" y="${top}" width="${fw}" height="${fh}" rx="12"/></clipPath></defs>`);
+  out.push(`<g clip-path="url(#shotclip)">${imgs.join("\n")}</g><rect x="48.5" y="${top + 0.5}" width="${fw - 1}" height="${fh - 1}" rx="11.5" fill="none" stroke="${t.line}"/>`);
+  // the caption under the frame: dips out and back in at each change, so two captions never overlap
+  const cy = top + fh + 34;
+  out.push(SHOTS.map((sh, k) => {
+    const a = k * P, b = k === N - 1 ? T - S : (k + 1) * P - S;
+    const pts = k === 0 ? [[0, 1], [b, 1], [b + 0.3, 0], [T - 0.3, 0], [T, 1]] : [[0, 0], [a - 0.3, 0], [a, 1], [b, 1], [b + 0.3, 0]];
+    return `<g opacity="${k ? 0 : 1}">${anim("opacity", T, pts)}${text(48, cy, sh.kind, "m", `font-size="12" font-weight="700" letter-spacing="1.5" fill="${t.accentText}"`)}${text(48 + sh.kind.length * 8.6 + 16, cy, sh.name, "s", `font-size="15" fill="${t.fg}"`)}</g>`;
+  }).join(""));
+  const dy = cy + 30;
+  out.push(SHOTS.map((_, k) => {
+    const pts = k === 0 ? [[0, t.accent], [P - S / 2, t.fg3], [T - S / 2, t.accent]] : [[0, t.fg3], [k * P - S / 2, t.accent], [(k + 1) * P - S / 2, t.fg3]];
+    return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
+  }).join("") + text(48 + N * 16 + 8, dy, "from the case studies on msa.cuneihive.com · click to open them", "m", `font-size="11" fill="${t.fg3}"`));
+  return svg(W, dy + 40, t, out.join("\n"), { title: "Inside the work: real n8n workflows in the editor and products I built", frame: true });
+}
+
 // ---------------------------------------------------------------- tiles: one small card per project or case study
 // GitHub gives each picture one link, so every project and every case study is its own small picture in a grid of
 // three (32.5% each). The card is drawn inset in its canvas, so the grid gets gaps without any CSS.
@@ -1491,6 +1530,7 @@ async function main() {
   const b64 = async (p) => (await readFile(at(p))).toString("base64");
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
   for (const k of Object.keys(LOGO)) LOGO[k] = await b64(`scripts/logos/${k}.png`);
+  for (const sh of SHOTS) sh.b64 = await b64(`assets/shots/${sh.file}`);
   FONT.M = `@font-face{font-family:M;src:url(data:font/woff2;base64,${await b64("scripts/fonts/jetbrains-mono.woff2")}) format("woff2");font-weight:400 800}`;
   const signed = await loadGuestbook();
   await writeFile(at("data/guestbook.json"), JSON.stringify(signed, null, 1) + "\n");
@@ -1538,6 +1578,7 @@ async function main() {
     if (asked?.length) files[`questions-${name}.svg`] = questions(t, asked);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = caseTile(t, p); });
     files[`proj-head-${name}.svg`] = projectsHead(t);
+    files[`shots-${name}.svg`] = shots(t);
     PROJECTS.forEach((p, i) => { files[`proj-${i + 1}-${name}.svg`] = projectTile(t, p); });
     if (work?.live?.length) card("work", carousel(t, work.live));
     files[`skyline-${name}.svg`] = skyline(t, stats);
