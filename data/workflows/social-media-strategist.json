@@ -1,0 +1,5615 @@
+{
+ "slug": "social-media-strategist",
+ "kind": "SOCIAL AUTOMATION",
+ "title": "AI social media strategist",
+ "how": "Scrapes a company's and its top five competitors' Facebook, Instagram, LinkedIn and TikTok, turns that into a strategy and a content calendar with AI, generates posts with images and video, and publishes them from an app.",
+ "case": null,
+ "featured": false,
+ "rev": "0336341537d7",
+ "stats": {
+  "nodes": 244,
+  "ai": 26,
+  "apps": [
+   "Apify",
+   "OpenAI",
+   "Supabase",
+   "Gemini",
+   "LinkedIn",
+   "Facebook"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Router of Social Media Data",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    2352,
+    4704
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n1",
+   "name": "Top 5 Competitors Scrap",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    1680,
+    4832
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Company Social router",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    2576,
+    3920
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Top 5 Competitors",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1904,
+    4832
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Split FB social Link",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    2576,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Split Out LD Links",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    2576,
+    4832
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Competitors Facebook Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    4448
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n7",
+   "name": "Competitors Instagram Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    4640
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n8",
+   "name": "Competitors Linkedin Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    4832
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n9",
+   "name": "Competitors Tiktok Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    5024
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n10",
+   "name": "Company Facebook Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    3872
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n11",
+   "name": "Company Instagram Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    3680
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n12",
+   "name": "Company Linkedin Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    4064
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n13",
+   "name": "Company Tiktok Scrape",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    2800,
+    4256
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n14",
+   "name": "Generic company profile + social link Parser",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2128,
+    3952
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Generic company profile + social link extractor",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    880,
+    4448
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   }
+  },
+  {
+   "id": "n16",
+   "name": "Company-search",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    208,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Assistant Analyst",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    4144,
+    4256
+   ],
+   "parameters": {
+    "resource": "assistant"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n18",
+   "name": "Split Out",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    2576,
+    4640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Split Out1",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    2576,
+    5024
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Ecapsulation FB",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Ecapsulation IG",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    4640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Ecapsulation LD",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    4832
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Ecapsulation TK",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    5024
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "Code17",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4496,
+    4256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Create a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    4288,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Content generation",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    3744,
+    1120
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "Respond to Webhook",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    6832,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Research Competitors",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    1104,
+    4832
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n29",
+   "name": "Parse",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1456,
+    4832
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n30",
+   "name": "https setting",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    432,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Respond to Webhook1",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    4944,
+    4256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Search Query Save",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    656,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n33",
+   "name": "Save Analysis",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    4720,
+    4256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n34",
+   "name": "Get a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3312,
+    320
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n35",
+   "name": "strategic calender",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    2864,
+    320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    3040,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n37",
+   "name": "Create a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    4336,
+    320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n38",
+   "name": "Respond to Webhook3",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    4560,
+    320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n39",
+   "name": "Get many rows",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3264,
+    1200
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n40",
+   "name": "Code1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4064,
+    1120
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n41",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    3488,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n42",
+   "name": "Code2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3088,
+    320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n43",
+   "name": "Schedule Trigger",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    7616,
+    7808
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n44",
+   "name": "Get many rows from Schedule Table",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    7840,
+    7808
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n45",
+   "name": "Time Check",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    8064,
+    7808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n46",
+   "name": "Get Main content",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    8288,
+    7808
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n47",
+   "name": "Check Platform",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    8512,
+    7792
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n48",
+   "name": "Linkedin Post",
+   "type": "n8n-nodes-base.linkedIn",
+   "typeVersion": 1,
+   "position": [
+    8960,
+    8000
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n49",
+   "name": "Instagram Post",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    8736,
+    7616
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n50",
+   "name": "Facebook Publish",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    8960,
+    7808
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n51",
+   "name": "Linkedin Publish",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    8960,
+    7616
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n52",
+   "name": "Object get",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    8736,
+    7808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n53",
+   "name": "Object Get",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    8736,
+    8000
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n54",
+   "name": "Webhook1",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    1520,
+    9072
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n55",
+   "name": "Get Main content1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1776,
+    9072
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n56",
+   "name": "Check Platform1",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    2000,
+    9056
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n57",
+   "name": "Linkedin Post1",
+   "type": "n8n-nodes-base.linkedIn",
+   "typeVersion": 1,
+   "position": [
+    2448,
+    9264
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n58",
+   "name": "Instagram Post1",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    2384,
+    8864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n59",
+   "name": "Facebook Publish1",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    2448,
+    9072
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n60",
+   "name": "Linkedin Publish1",
+   "type": "n8n-nodes-base.facebookGraphApi",
+   "typeVersion": 1,
+   "position": [
+    2608,
+    8864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n61",
+   "name": "Object get1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2224,
+    9072
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n62",
+   "name": "Object Get1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2224,
+    9264
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n63",
+   "name": "Respond to Webhook4",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    2688,
+    9056
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n64",
+   "name": "Switch",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    3536,
+    288
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n65",
+   "name": "Tiktok Strategic Calendar",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    3760,
+    224
+   ],
+   "parameters": {
+    "resource": "assistant"
+   }
+  },
+  {
+   "id": "n66",
+   "name": "Facebook Strategic Calendar",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    3760,
+    32
+   ],
+   "parameters": {
+    "resource": "assistant"
+   }
+  },
+  {
+   "id": "n67",
+   "name": "Linkedin Strategic Calendar",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    3760,
+    416
+   ],
+   "parameters": {
+    "resource": "assistant"
+   }
+  },
+  {
+   "id": "n68",
+   "name": "Instagram Strategic Calendar",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    3760,
+    608
+   ],
+   "parameters": {
+    "resource": "assistant"
+   }
+  },
+  {
+   "id": "n69",
+   "name": "Parse Calendar",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4112,
+    320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n70",
+   "name": "Ecapsulation IG my company",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    3680
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n71",
+   "name": "Ecapsulation FB my company",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    3872
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n72",
+   "name": "Ecapsulation LD my company",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    4064
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n73",
+   "name": "Ecapsulation TK my company",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3024,
+    4256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n74",
+   "name": "IG Update",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    3680
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n75",
+   "name": "FB Update",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    3872
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n76",
+   "name": "LD Update",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    4064
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n77",
+   "name": "TK Update",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    4256
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n78",
+   "name": "FB Competitors Push",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    4448
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n79",
+   "name": "IG Competitors Push",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    4640
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n80",
+   "name": "LD Competitors Push",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    4832
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n81",
+   "name": "TK Competitors Push",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3248,
+    5024
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n82",
+   "name": "Merge My company",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    3472,
+    3824
+   ],
+   "parameters": {
+    "numberInputs": 4
+   }
+  },
+  {
+   "id": "n83",
+   "name": "Merge Competitors",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    3472,
+    4608
+   ],
+   "parameters": {
+    "numberInputs": 4
+   }
+  },
+  {
+   "id": "n84",
+   "name": "Merge",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    3696,
+    4256
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n85",
+   "name": "Get row of query",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3920,
+    4256
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n86",
+   "name": "Update a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2352,
+    3952
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n87",
+   "name": "Generate an image2",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1632,
+    6064
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n88",
+   "name": "If3",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    832,
+    5968
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n89",
+   "name": "Save video data to database",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2880,
+    5680
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n90",
+   "name": "URL to Object1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2432,
+    5680
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n91",
+   "name": "Save video1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2656,
+    5680
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n92",
+   "name": "Veo",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    2208,
+    5680
+   ],
+   "parameters": {
+    "resource": "video"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n93",
+   "name": "Save image supabucket1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3104,
+    6144
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n94",
+   "name": "Merge3",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    2208,
+    6112
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n95",
+   "name": "Edit Image1",
+   "type": "n8n-nodes-base.editImage",
+   "typeVersion": 1,
+   "position": [
+    2656,
+    6208
+   ],
+   "parameters": {
+    "operation": "multiStep"
+   }
+  },
+  {
+   "id": "n96",
+   "name": "HTTP Request1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1344,
+    6384
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n97",
+   "name": "If1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1056,
+    5904
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n98",
+   "name": "Resize1",
+   "type": "n8n-nodes-base.editImage",
+   "typeVersion": 1,
+   "position": [
+    1632,
+    6576
+   ],
+   "parameters": {
+    "operation": "resize"
+   }
+  },
+  {
+   "id": "n99",
+   "name": "Message a model1",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1280,
+    5872
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n100",
+   "name": "Generate an image3",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1920,
+    5872
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n101",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1632,
+    5872
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n102",
+   "name": "Generate-Media",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    160,
+    5968
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n103",
+   "name": "Respond to Webhook5",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    3104,
+    5728
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n104",
+   "name": "Get a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    384,
+    5872
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n105",
+   "name": "Message a model",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1280,
+    6064
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n106",
+   "name": "Message a model2",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1856,
+    5680
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n107",
+   "name": "Merge4",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1920,
+    6192
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n108",
+   "name": "Save image supabucket",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2656,
+    6496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n109",
+   "name": "Update DB URL",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    5280,
+    11232
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n110",
+   "name": "Edit Image",
+   "type": "n8n-nodes-base.editImage",
+   "typeVersion": 1,
+   "position": [
+    2432,
+    6400
+   ],
+   "parameters": {
+    "operation": "multiStep"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n111",
+   "name": "Loop Over Items1",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    2880,
+    6112
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n112",
+   "name": "save images",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3328,
+    6208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n113",
+   "name": "Save single image",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2880,
+    6496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n114",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -2016,
+    4096
+   ],
+   "parameters": {
+    "hasOutputParser": true,
+    "needsFallback": true
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n115",
+   "name": "Generic company profile + social link extractor1",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    -2464,
+    4224
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   }
+  },
+  {
+   "id": "n116",
+   "name": "Company profile assurance1",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    -2416,
+    4096
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n117",
+   "name": "https setting1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -2864,
+    4224
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n118",
+   "name": "Search Query Save1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    -2688,
+    4224
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n119",
+   "name": "OpenAI Chat Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -2176,
+    4368
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n120",
+   "name": "Webhook2",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    128,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n121",
+   "name": "Get Main content2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    352,
+    2480
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n122",
+   "name": "Check Platform2",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    800,
+    2352
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n123",
+   "name": "Get Image/video",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1696,
+    2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n124",
+   "name": "Run an Actor and get dataset in Apify",
+   "type": "@apify/n8n-nodes-apify.apifyTool",
+   "typeVersion": 1,
+   "position": [
+    -1856,
+    4288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n125",
+   "name": "Get a row2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    352,
+    2288
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n126",
+   "name": "HTTP Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2816,
+    2576
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n127",
+   "name": "If2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1024,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n128",
+   "name": "Get many rows1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1248,
+    2576
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n129",
+   "name": "Initialize Images",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1472,
+    2576
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n130",
+   "name": "Upload Images -",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1920,
+    2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n131",
+   "name": "Aggregate1",
+   "type": "n8n-nodes-base.aggregate",
+   "typeVersion": 1,
+   "position": [
+    1696,
+    2480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n132",
+   "name": "Merge2",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    2144,
+    2576
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n133",
+   "name": "Code4",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1920,
+    2480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n134",
+   "name": "Code5",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2592,
+    2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n135",
+   "name": "Update a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3040,
+    2576
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n136",
+   "name": "Get a row3",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1248,
+    2192
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n137",
+   "name": "Get video",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1472,
+    2192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n138",
+   "name": "Upload Video",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2592,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n139",
+   "name": "Code3",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2816,
+    2096
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n140",
+   "name": "Merge5",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    3040,
+    2192
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n141",
+   "name": "HTTP Request5",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2816,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n142",
+   "name": "Initialize Video",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1920,
+    2192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n143",
+   "name": "Code8",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1696,
+    2192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n144",
+   "name": "Video",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2144,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n145",
+   "name": "Post Video",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3264,
+    2192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n146",
+   "name": "Update a row3",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3488,
+    2192
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n147",
+   "name": "OpenAI Chat Model2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -1424,
+    4272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n148",
+   "name": "Structured Output Parser1",
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    -1712,
+    4320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n149",
+   "name": "Code7",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2128,
+    4736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n150",
+   "name": "Google Gemini Chat Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -2016,
+    4384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n151",
+   "name": "Webhook3",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -3088,
+    4224
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n152",
+   "name": "Router of Social Media Data1",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -1056,
+    3648
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n153",
+   "name": "Code9",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1200,
+    3904
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n154",
+   "name": "INSTAMON",
+   "type": "@apify/n8n-nodes-apify.apifyTool",
+   "typeVersion": 1,
+   "position": [
+    -1168,
+    4336
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n155",
+   "name": "LINKEDINMON",
+   "type": "@apify/n8n-nodes-apify.apifyTool",
+   "typeVersion": 1,
+   "position": [
+    -1072,
+    4336
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n156",
+   "name": "FACEBOOKMON",
+   "type": "@apify/n8n-nodes-apify.apifyTool",
+   "typeVersion": 1,
+   "position": [
+    -976,
+    4336
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n157",
+   "name": "TIKTOKMON",
+   "type": "@apify/n8n-nodes-apify.apifyTool",
+   "typeVersion": 1,
+   "position": [
+    -864,
+    4336
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n158",
+   "name": "Google Gemini Chat Model2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1264,
+    4336
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n159",
+   "name": "ANALYSIS SETUP",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -1280,
+    4112
+   ],
+   "parameters": {
+    "hasOutputParser": true,
+    "needsFallback": true
+   }
+  },
+  {
+   "id": "n160",
+   "name": "Wait1",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    2368,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n161",
+   "name": "Google Gemini Chat Model3",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1472,
+    4448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n162",
+   "name": "Update a row4",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    -1552,
+    4096
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n163",
+   "name": "Update a row5",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2128,
+    4928
+   ],
+   "parameters": {
+    "operation": "update"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n164",
+   "name": "Merge Content",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    576,
+    2384
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n165",
+   "name": "Is Video?1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1024,
+    3040
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n166",
+   "name": "Create Image Container1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1472,
+    2864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n167",
+   "name": "Create Video Container1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1248,
+    3136
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n168",
+   "name": "Check Video Status1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1472,
+    3136
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n169",
+   "name": "Is Processing Complete?1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1696,
+    3056
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n170",
+   "name": "Wait 5 Seconds1",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1920,
+    3184
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n171",
+   "name": "Publish to Instagram1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1920,
+    2912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n172",
+   "name": "Update Post Status3",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2144,
+    2912
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n173",
+   "name": "Respond Success1",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    2368,
+    2912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n174",
+   "name": "Webhook4",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    64,
+    368
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n175",
+   "name": "Get a row4",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    288,
+    272
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n176",
+   "name": "Get a row5",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    288,
+    464
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n177",
+   "name": "Merge1",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    512,
+    368
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n178",
+   "name": "Webhook - Delete Post Trigger",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1.1,
+   "position": [
+    336,
+    1104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n179",
+   "name": "Get Social Account",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    560,
+    1008
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n180",
+   "name": "Merge Post & Account Data",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3,
+   "position": [
+    784,
+    1104
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n181",
+   "name": "Http Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1232,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n182",
+   "name": "Delete Instagram Post",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1456,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n183",
+   "name": "Respond Success",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1904,
+    1104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n184",
+   "name": "Get Post Details1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    560,
+    1200
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n185",
+   "name": "Delete Facebook Post1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1456,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n186",
+   "name": "Update Post Status2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1680,
+    1104
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "s187",
+   "name": "Note 187",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    896
+   ],
+   "parameters": {
+    "content": "## Delete Post",
+    "height": 608,
+    "width": 2528
+   }
+  },
+  {
+   "id": "n188",
+   "name": "Respond to Webhook6",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    3264,
+    2576
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n189",
+   "name": "Respond to Webhook9",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    3712,
+    2192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n190",
+   "name": "Switch2",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    736,
+    368
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n191",
+   "name": "HTTP Request3",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2080,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n192",
+   "name": "HTTP Request7",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1856,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n193",
+   "name": "If4",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2368,
+    2576
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n194",
+   "name": "Code6",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2592,
+    2480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n195",
+   "name": "Wait3",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1696,
+    2864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n196",
+   "name": "Code10",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    960,
+    368
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n197",
+   "name": "Code11",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    960,
+    560
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n198",
+   "name": "Merge6",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1184,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n199",
+   "name": "Get many rows2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1024,
+    1760
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n200",
+   "name": "Replace Me1",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1920,
+    2000
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n201",
+   "name": "Upload Video to Facebook",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2144,
+    1808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n202",
+   "name": "Object get5",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1920,
+    1808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n203",
+   "name": "Loop Over Items2",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    1696,
+    1952
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n204",
+   "name": "Post Multiple Images to Facebook2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2592,
+    1808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n205",
+   "name": "Http Request 2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1248,
+    1760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n206",
+   "name": "Update Post Status4",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2816,
+    1808
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n207",
+   "name": "Post Video/Reel to Facebook1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2592,
+    1616
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n208",
+   "name": "Check Media Type1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1472,
+    1760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n209",
+   "name": "Update Post Status5",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2816,
+    1616
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n210",
+   "name": "Respond to Webhook10",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    3040,
+    1712
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n211",
+   "name": "Object get6",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2368,
+    1616
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n212",
+   "name": "Code12",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2368,
+    1808
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n213",
+   "name": "Respond to Webhook11",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    2304,
+    368
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n214",
+   "name": "If5",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1008,
+    1104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n215",
+   "name": "HTTP Request4",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1408,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n216",
+   "name": "Split Out2",
+   "type": "n8n-nodes-base.splitOut",
+   "typeVersion": 1,
+   "position": [
+    1632,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n217",
+   "name": "Filter",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1856,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n218",
+   "name": "HTTP Request8",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2080,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s219",
+   "name": "Note 219",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "content": "## Edit Post",
+    "height": 816,
+    "width": 2528,
+    "color": 3
+   }
+  },
+  {
+   "id": "s220",
+   "name": "Note 220",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    1536
+   ],
+   "parameters": {
+    "content": "## Post Now",
+    "height": 1888,
+    "width": 3904,
+    "color": 5
+   }
+  },
+  {
+   "id": "s221",
+   "name": "Note 221",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    16,
+    3504
+   ],
+   "parameters": {
+    "content": "## Analysis",
+    "height": 1888,
+    "width": 5344,
+    "color": 6
+   }
+  },
+  {
+   "id": "s222",
+   "name": "Note 222",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    2560,
+    0
+   ],
+   "parameters": {
+    "content": "## Strategic Calendar",
+    "height": 816,
+    "width": 2272,
+    "color": 2
+   }
+  },
+  {
+   "id": "s223",
+   "name": "Note 223",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    2576,
+    896
+   ],
+   "parameters": {
+    "content": "## Content Generation",
+    "height": 608,
+    "width": 2288,
+    "color": 3
+   }
+  },
+  {
+   "id": "s224",
+   "name": "Note 224",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    32,
+    5488
+   ],
+   "parameters": {
+    "content": "## Image Video Generation",
+    "height": 1216,
+    "width": 3760
+   }
+  },
+  {
+   "id": "n225",
+   "name": "Get a row6",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    384,
+    6064
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n226",
+   "name": "Merge7",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    608,
+    5968
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "s227",
+   "name": "Note 227",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    48,
+    6800
+   ],
+   "parameters": {
+    "content": "## Template media remake",
+    "height": 1536,
+    "width": 3952,
+    "color": 4
+   }
+  },
+  {
+   "id": "n228",
+   "name": "Get Post Data",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    944,
+    7424
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n229",
+   "name": "Get Template Data",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    944,
+    7616
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n230",
+   "name": "Download Template from Supabase Storage",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    1216,
+    7216
+   ],
+   "parameters": {
+    "resource": "__CUSTOM_API_CALL__"
+   }
+  },
+  {
+   "id": "n231",
+   "name": "Convert Image to Base64",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1,
+   "position": [
+    1216,
+    7888
+   ],
+   "parameters": {
+    "operation": "toBinary"
+   }
+  },
+  {
+   "id": "n232",
+   "name": "Generate New Image",
+   "type": "n8n-nodes-base.openAi",
+   "typeVersion": 1,
+   "position": [
+    2352,
+    7680
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n233",
+   "name": "Upload Generated Image to Supabase",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2592,
+    7280
+   ],
+   "parameters": {
+    "operation": "upload"
+   }
+  },
+  {
+   "id": "n234",
+   "name": "Update Post with Image URL",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2752,
+    7696
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n235",
+   "name": "Webhook5",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1.1,
+   "position": [
+    736,
+    7504
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n236",
+   "name": "Respond to Webhook8",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1,
+   "position": [
+    3184,
+    7536
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n237",
+   "name": "Analyze image1",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1456,
+    7616
+   ],
+   "parameters": {
+    "resource": "image",
+    "operation": "analyze"
+   }
+  },
+  {
+   "id": "n238",
+   "name": "Get Image/video1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1136,
+    7616
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n239",
+   "name": "Merge8",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1840,
+    7584
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n240",
+   "name": "Generate an image",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    2368,
+    7552
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n241",
+   "name": "Message a model3",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    2016,
+    7456
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n242",
+   "name": "Generate an image in Google Gemini",
+   "type": "@n8n/n8n-nodes-langchain.googleGeminiTool",
+   "typeVersion": 1,
+   "position": [
+    1888,
+    7792
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n243",
+   "name": "Generate an image1",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    2176,
+    7696
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n244",
+   "name": "Save image supabucket2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2560,
+    7520
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n245",
+   "name": "Save image reference",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2768,
+    7520
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n246",
+   "name": "Analyze image",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    1536,
+    7984
+   ],
+   "parameters": {
+    "resource": "image",
+    "operation": "analyze"
+   }
+  },
+  {
+   "id": "n247",
+   "name": "HTTP Request2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1360,
+    7760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n248",
+   "name": "Schedule Trigger1",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    96,
+    2048
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n249",
+   "name": "Get content",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    272,
+    2048
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n250",
+   "name": "If",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2208,
+    6496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n251",
+   "name": "If6",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2432,
+    6112
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Router of Social Media Data": {
+   "main": [
+    [
+     {
+      "node": "Split FB social Link",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split Out",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split Out LD Links",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split Out1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Top 5 Competitors Scrap": {
+   "main": [
+    [
+     {
+      "node": "Top 5 Competitors",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company Social router": {
+   "main": [
+    [
+     {
+      "node": "Company Instagram Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Company Facebook Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Company Linkedin Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Company Tiktok Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Top 5 Competitors": {
+   "main": [
+    [
+     {
+      "node": "Update a row5",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Code7",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split FB social Link": {
+   "main": [
+    [
+     {
+      "node": "Competitors Facebook Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split Out LD Links": {
+   "main": [
+    [
+     {
+      "node": "Competitors Linkedin Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Competitors Facebook Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation FB",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Competitors Instagram Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation IG",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Competitors Linkedin Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation LD",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Competitors Tiktok Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation TK",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company Facebook Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation FB my company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company Instagram Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation IG my company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company Linkedin Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation LD my company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company Tiktok Scrape": {
+   "main": [
+    [
+     {
+      "node": "Ecapsulation TK my company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generic company profile + social link Parser": {
+   "main": [
+    [
+     {
+      "node": "Update a row1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generic company profile + social link extractor": {
+   "main": [
+    [
+     {
+      "node": "Generic company profile + social link Parser",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Research Competitors",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Company-search": {
+   "main": [
+    [
+     {
+      "node": "https setting",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Assistant Analyst": {
+   "main": [
+    [
+     {
+      "node": "Code17",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split Out": {
+   "main": [
+    [
+     {
+      "node": "Competitors Instagram Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split Out1": {
+   "main": [
+    [
+     {
+      "node": "Competitors Tiktok Scrape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation FB": {
+   "main": [
+    [
+     {
+      "node": "FB Competitors Push",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation IG": {
+   "main": [
+    [
+     {
+      "node": "IG Competitors Push",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation LD": {
+   "main": [
+    [
+     {
+      "node": "LD Competitors Push",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code17": {
+   "main": [
+    [
+     {
+      "node": "Save Analysis",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create a row": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Content generation": {
+   "main": [
+    [
+     {
+      "node": "Code1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation TK": {
+   "main": [
+    [
+     {
+      "node": "TK Competitors Push",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Research Competitors": {
+   "main": [
+    [
+     {
+      "node": "Parse",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse": {
+   "main": [
+    [
+     {
+      "node": "Top 5 Competitors Scrap",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "https setting": {
+   "main": [
+    [
+     {
+      "node": "Search Query Save",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Search Query Save": {
+   "main": [
+    [
+     {
+      "node": "Generic company profile + social link extractor",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Analysis": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "strategic calender": {
+   "main": [
+    [
+     {
+      "node": "Code2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row": {
+   "main": [
+    [
+     {
+      "node": "Switch",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Get many rows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create a row1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code1": {
+   "main": [
+    [
+     {
+      "node": "Create a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Content generation",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code2": {
+   "main": [
+    [
+     {
+      "node": "Get a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger": {
+   "main": [
+    [
+     {
+      "node": "Get many rows from Schedule Table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows from Schedule Table": {
+   "main": [
+    [
+     {
+      "node": "Time Check",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Time Check": {
+   "main": [
+    [
+     {
+      "node": "Get Main content",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Main content": {
+   "main": [
+    [
+     {
+      "node": "Check Platform",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Platform": {
+   "main": [
+    [
+     {
+      "node": "Instagram Post",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Object get",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Object Get",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Instagram Post": {
+   "main": [
+    [
+     {
+      "node": "Linkedin Publish",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object get": {
+   "main": [
+    [
+     {
+      "node": "Facebook Publish",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object Get": {
+   "main": [
+    [
+     {
+      "node": "Linkedin Post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Platform1": {
+   "main": [
+    [
+     {
+      "node": "Instagram Post1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Object get1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Object Get1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Instagram Post1": {
+   "main": [
+    [
+     {
+      "node": "Linkedin Publish1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object get1": {
+   "main": [
+    [
+     {
+      "node": "Facebook Publish1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object Get1": {
+   "main": [
+    [
+     {
+      "node": "Linkedin Post1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Main content1": {
+   "main": [
+    [
+     {
+      "node": "Check Platform1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Linkedin Publish1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Facebook Publish1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Linkedin Post1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch": {
+   "main": [
+    [
+     {
+      "node": "Facebook Strategic Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Tiktok Strategic Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Linkedin Strategic Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Instagram Strategic Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Facebook Strategic Calendar": {
+   "main": [
+    [
+     {
+      "node": "Parse Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tiktok Strategic Calendar": {
+   "main": [
+    [
+     {
+      "node": "Parse Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Linkedin Strategic Calendar": {
+   "main": [
+    [
+     {
+      "node": "Parse Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Instagram Strategic Calendar": {
+   "main": [
+    [
+     {
+      "node": "Parse Calendar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse Calendar": {
+   "main": [
+    [
+     {
+      "node": "Create a row1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation IG my company": {
+   "main": [
+    [
+     {
+      "node": "IG Update",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation FB my company": {
+   "main": [
+    [
+     {
+      "node": "FB Update",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation LD my company": {
+   "main": [
+    [
+     {
+      "node": "LD Update",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ecapsulation TK my company": {
+   "main": [
+    [
+     {
+      "node": "TK Update",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG Update": {
+   "main": [
+    [
+     {
+      "node": "Merge My company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "FB Update": {
+   "main": [
+    [
+     {
+      "node": "Merge My company",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "LD Update": {
+   "main": [
+    [
+     {
+      "node": "Merge My company",
+      "type": "main",
+      "index": 2
+     }
+    ]
+   ]
+  },
+  "TK Update": {
+   "main": [
+    [
+     {
+      "node": "Merge My company",
+      "type": "main",
+      "index": 3
+     }
+    ]
+   ]
+  },
+  "FB Competitors Push": {
+   "main": [
+    [
+     {
+      "node": "Merge Competitors",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG Competitors Push": {
+   "main": [
+    [
+     {
+      "node": "Merge Competitors",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "LD Competitors Push": {
+   "main": [
+    [
+     {
+      "node": "Merge Competitors",
+      "type": "main",
+      "index": 2
+     }
+    ]
+   ]
+  },
+  "TK Competitors Push": {
+   "main": [
+    [
+     {
+      "node": "Merge Competitors",
+      "type": "main",
+      "index": 3
+     }
+    ]
+   ]
+  },
+  "Merge My company": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge Competitors": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge": {
+   "main": [
+    [
+     {
+      "node": "Get row of query",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get row of query": {
+   "main": [
+    [
+     {
+      "node": "Assistant Analyst",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row1": {
+   "main": [
+    [
+     {
+      "node": "Company Social router",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate an image2": {
+   "main": [
+    [
+     {
+      "node": "Merge4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If3": {
+   "main": [
+    [
+     {
+      "node": "Message a model2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "If1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "HTTP Request1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save video data to database": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "URL to Object1": {
+   "main": [
+    [
+     {
+      "node": "Save video1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save video1": {
+   "main": [
+    [
+     {
+      "node": "Save video data to database",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Veo": {
+   "main": [
+    [
+     {
+      "node": "URL to Object1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save image supabucket1": {
+   "main": [
+    [
+     {
+      "node": "save images",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge3": {
+   "main": [
+    [
+     {
+      "node": "If6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Image1": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request1": {
+   "main": [
+    [
+     {
+      "node": "Resize1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Merge4",
+      "type": "main",
+      "index": 1
+     },
+     {
+      "node": "Merge3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If1": {
+   "main": [
+    [
+     {
+      "node": "Message a model1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Message a model",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Resize1": {
+   "main": [
+    [
+     {
+      "node": "Merge3",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Merge4",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Generate an image3": {
+   "main": [
+    [
+     {
+      "node": "Merge3",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "Generate an image3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate-Media": {
+   "main": [
+    [
+     {
+      "node": "Get a row1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Get a row6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row1": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model1": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model": {
+   "main": [
+    [
+     {
+      "node": "Generate an image2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model2": {
+   "main": [
+    [
+     {
+      "node": "Veo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save image supabucket": {
+   "main": [
+    [
+     {
+      "node": "Save single image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Image": {
+   "main": [
+    [
+     {
+      "node": "Save image supabucket",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge4": {
+   "main": [
+    [
+     {
+      "node": "If",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items1": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Save image supabucket1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "save images": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save single image": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "https setting1": {
+   "main": [
+    [
+     {
+      "node": "Search Query Save1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Search Query Save1": {
+   "main": [
+    [
+     {
+      "node": "Generic company profile + social link extractor1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Update a row4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook2": {
+   "main": [
+    [
+     {
+      "node": "Get a row2",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Get Main content2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Main content2": {
+   "main": [
+    [
+     {
+      "node": "Merge Content",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Check Platform2": {
+   "main": [
+    [
+     {
+      "node": "Is Video?1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Get many rows2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "If2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Image/video": {
+   "main": [
+    [
+     {
+      "node": "Upload Images -",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row2": {
+   "main": [
+    [
+     {
+      "node": "Merge Content",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If2": {
+   "main": [
+    [
+     {
+      "node": "Get a row3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Get many rows1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows1": {
+   "main": [
+    [
+     {
+      "node": "Initialize Images",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Initialize Images": {
+   "main": [
+    [
+     {
+      "node": "Get Image/video",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Aggregate1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload Images -": {
+   "main": [
+    [
+     {
+      "node": "Merge2",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Aggregate1": {
+   "main": [
+    [
+     {
+      "node": "Code4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge2": {
+   "main": [
+    [
+     {
+      "node": "If4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code4": {
+   "main": [
+    [
+     {
+      "node": "Merge2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code5": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request": {
+   "main": [
+    [
+     {
+      "node": "Update a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row3": {
+   "main": [
+    [
+     {
+      "node": "Get video",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get video": {
+   "main": [
+    [
+     {
+      "node": "Code8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload Video": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code3": {
+   "main": [
+    [
+     {
+      "node": "Merge5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge5": {
+   "main": [
+    [
+     {
+      "node": "Post Video",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Initialize Video": {
+   "main": [
+    [
+     {
+      "node": "Code3",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Video",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code8": {
+   "main": [
+    [
+     {
+      "node": "Initialize Video",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Video": {
+   "main": [
+    [
+     {
+      "node": "Wait1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Video": {
+   "main": [
+    [
+     {
+      "node": "Update a row3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request5": {
+   "main": [
+    [
+     {
+      "node": "Merge5",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Code7": {
+   "main": [
+    [
+     {
+      "node": "Router of Social Media Data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook3": {
+   "main": [
+    [
+     {
+      "node": "https setting1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code9": {
+   "main": [
+    [
+     {
+      "node": "Router of Social Media Data1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait1": {
+   "main": [
+    [
+     {
+      "node": "Upload Video",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model3": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Structured Output Parser1",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge Content": {
+   "main": [
+    [
+     {
+      "node": "Check Platform2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Video?1": {
+   "main": [
+    [
+     {
+      "node": "Create Video Container1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Create Image Container1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create Image Container1": {
+   "main": [
+    [
+     {
+      "node": "Wait3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create Video Container1": {
+   "main": [
+    [
+     {
+      "node": "Check Video Status1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Video Status1": {
+   "main": [
+    [
+     {
+      "node": "Is Processing Complete?1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Processing Complete?1": {
+   "main": [
+    [
+     {
+      "node": "Publish to Instagram1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Wait 5 Seconds1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait 5 Seconds1": {
+   "main": [
+    [
+     {
+      "node": "Check Video Status1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Publish to Instagram1": {
+   "main": [
+    [
+     {
+      "node": "Update Post Status3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update Post Status3": {
+   "main": [
+    [
+     {
+      "node": "Respond Success1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook4": {
+   "main": [
+    [
+     {
+      "node": "Get a row4",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Get a row5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row4": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row5": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge1": {
+   "main": [
+    [
+     {
+      "node": "Switch2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook - Delete Post Trigger": {
+   "main": [
+    [
+     {
+      "node": "Get Social Account",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Get Post Details1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Social Account": {
+   "main": [
+    [
+     {
+      "node": "Merge Post & Account Data",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge Post & Account Data": {
+   "main": [
+    [
+     {
+      "node": "If5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Http Request": {
+   "main": [
+    [
+     {
+      "node": "Delete Facebook Post1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Delete Instagram Post": {
+   "main": [
+    [
+     {
+      "node": "Update Post Status2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Post Details1": {
+   "main": [
+    [
+     {
+      "node": "Merge Post & Account Data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Delete Facebook Post1": {
+   "main": [
+    [
+     {
+      "node": "Update Post Status2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update Post Status2": {
+   "main": [
+    [
+     {
+      "node": "Respond Success",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row3": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook9",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch2": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request7",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Code11",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Code10",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request3": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request7": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If4": {
+   "main": [
+    [
+     {
+      "node": "Code6",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Code5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code6": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait3": {
+   "main": [
+    [
+     {
+      "node": "Publish to Instagram1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code10": {
+   "main": [
+    [
+     {
+      "node": "Merge6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code11": {
+   "main": [
+    [
+     {
+      "node": "Merge6",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge6": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows2": {
+   "main": [
+    [
+     {
+      "node": "Http Request 2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Replace Me1": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload Video to Facebook": {
+   "main": [
+    [
+     {
+      "node": "Code12",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object get5": {
+   "main": [
+    [
+     {
+      "node": "Upload Video to Facebook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items2": {
+   "main": [
+    [
+     {
+      "node": "Object get5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Replace Me1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Multiple Images to Facebook2": {
+   "main": [
+    [
+     {
+      "node": "Update Post Status4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Http Request 2": {
+   "main": [
+    [
+     {
+      "node": "Check Media Type1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update Post Status4": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook10",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Video/Reel to Facebook1": {
+   "main": [
+    [
+     {
+      "node": "Update Post Status5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Media Type1": {
+   "main": [
+    [
+     {
+      "node": "Object get6",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update Post Status5": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook10",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Object get6": {
+   "main": [
+    [
+     {
+      "node": "Post Video/Reel to Facebook1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code12": {
+   "main": [
+    [
+     {
+      "node": "Post Multiple Images to Facebook2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If5": {
+   "main": [
+    [
+     {
+      "node": "Delete Instagram Post",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Http Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request4": {
+   "main": [
+    [
+     {
+      "node": "Split Out2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split Out2": {
+   "main": [
+    [
+     {
+      "node": "Filter",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filter": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request8": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook11",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge7": {
+   "main": [
+    [
+     {
+      "node": "If3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row6": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Get Template Data": {
+   "main": [
+    [
+     {
+      "node": "Get Image/video1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook5": {
+   "main": [
+    [
+     {
+      "node": "Get Post Data",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Get Template Data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Analyze image1": {
+   "main": [
+    [
+     {
+      "node": "Merge8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Image/video1": {
+   "main": [
+    [
+     {
+      "node": "Analyze image1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "HTTP Request2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge8": {
+   "main": [
+    [
+     {
+      "node": "Message a model3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Post Data": {
+   "main": [
+    [
+     {
+      "node": "Merge8",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Generate an image": {
+   "main": [
+    [
+     {
+      "node": "Save image supabucket2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model3": {
+   "main": [
+    [
+     {
+      "node": "Generate an image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate an image1": {
+   "main": [
+    [
+     {
+      "node": "Generate New Image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save image supabucket2": {
+   "main": [
+    [
+     {
+      "node": "Save image reference",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save image reference": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger1": {
+   "main": [
+    [
+     {
+      "node": "Get content",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If": {
+   "main": [
+    [
+     {
+      "node": "Save image supabucket",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Edit Image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If6": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Edit Image1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

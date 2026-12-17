@@ -1,0 +1,1064 @@
+{
+ "slug": "email-triage",
+ "kind": "AI AGENTS + RAG",
+ "title": "AI email triage and replies",
+ "how": "Sorts every email into meetings, support, leads and jobs. AI agents answer from a Pinecone knowledge base, meeting requests get times from my calendar, and important mail pings me on Discord.",
+ "case": null,
+ "featured": true,
+ "rev": "6e80ed744bc4",
+ "stats": {
+  "nodes": 48,
+  "ai": 10,
+  "apps": [
+   "Gemini",
+   "Pinecone",
+   "Discord",
+   "Gmail",
+   "Email"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -2928,
+    2112
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Google Gemini Chat Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -2928,
+    2304
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s2",
+   "name": "Note 2",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -3136,
+    1744
+   ],
+   "parameters": {
+    "content": "## Categories ##",
+    "height": 288,
+    "width": 400
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Meeting",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -1072,
+    1952
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Support",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -1904,
+    3216
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Leads / Prospects / Work -- Important but Not Repliable",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    752,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Other",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -1920,
+    3488
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Pinecone Vector Store",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    -960,
+    592
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n8",
+   "name": "Email Classifier",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -2544,
+    2112
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "Separator",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -736,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Pinecone Vector Store1",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    -1632,
+    3488
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n11",
+   "name": "Support Ai",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1696,
+    3376
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Support Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -1696,
+    3200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Support Embedding ",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1632,
+    3648
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Lead/Prospects/Work Embedding",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -960,
+    768
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Leads / Prospects / Work Ai",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1024,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Leads / Prospects / Work Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -1024,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Separator1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1344,
+    3200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Switch",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -1136,
+    3344
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n19",
+   "name": "Leads / Prospects / Work Agent1",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    1024,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Leads / Prospects / Work Ai1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    1024,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Pinecone Vector Store2",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    -800,
+    2256
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n22",
+   "name": "Lead/Prospects/Work Embedding1",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -800,
+    2416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Get availability in a calendar in Google Calendar",
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    -512,
+    2336
+   ],
+   "parameters": {
+    "resource": "calendar"
+   }
+  },
+  {
+   "id": "n24",
+   "name": "Get availability in a calendar in Google Calendar1",
+   "type": "n8n-nodes-base.googleCalendarTool",
+   "typeVersion": 1.3,
+   "position": [
+    -384,
+    2256
+   ],
+   "parameters": {
+    "resource": "calendar"
+   }
+  },
+  {
+   "id": "n25",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -448,
+    1936
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Job",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -2688,
+    656
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "Job Alert",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -2448,
+    640
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n28",
+   "name": "Leads / Prospects / Work -- Important and Repliable",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -1232,
+    304
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "Leads / Prospects / Work -- Important and Repliable Alert",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -256,
+    512
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n30",
+   "name": "Leads / Prospects / Work -- Important and Repliable Mail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Leads / Prospects / Work -- Important but Not Repliable Alert",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    1600,
+    992
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n32",
+   "name": "Jason Output to Schema",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1344,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n33",
+   "name": "Meeting Alert",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -192,
+    2000
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n34",
+   "name": "Meeting Mail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    144,
+    1536
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n35",
+   "name": "Support Mail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    -752,
+    2944
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "Support Alert",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -912,
+    3392
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n37",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -3376,
+    2000
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n38",
+   "name": "Meeting Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -800,
+    1936
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n39",
+   "name": "Switch1",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -384,
+    160
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n40",
+   "name": "Switch2",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -192,
+    1792
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n41",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    176
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n42",
+   "name": "Send email1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    144,
+    1696
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n43",
+   "name": "Send email2",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    144,
+    1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n44",
+   "name": "Switch3",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -1136,
+    3120
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n45",
+   "name": "Send email3",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    -752,
+    3104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n46",
+   "name": "Send email4",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    -752,
+    3248
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n47",
+   "name": "Send email5",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    -16,
+    352
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n48",
+   "name": "Google Gemini Chat Model1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -864,
+    2112
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Google Gemini Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Email Classifier",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Meeting": {
+   "main": [
+    [
+     {
+      "node": "Meeting Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store": {
+   "ai_tool": [
+    [
+     {
+      "node": "Leads / Prospects / Work Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email Classifier": {
+   "main": [
+    [
+     {
+      "node": "Support",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Meeting",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Leads / Prospects / Work -- Important but Not Repliable",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Leads / Prospects / Work -- Important and Repliable",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Other",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Job",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Separator": {
+   "main": [
+    [
+     {
+      "node": "Leads / Prospects / Work -- Important and Repliable Alert",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Switch1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Support": {
+   "main": [
+    [
+     {
+      "node": "Support Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store1": {
+   "ai_tool": [
+    [
+     {
+      "node": "Support Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Support Ai": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Support Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Support Embedding ": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store1",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Lead/Prospects/Work Embedding": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work Ai": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Leads / Prospects / Work Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work Agent": {
+   "main": [
+    [
+     {
+      "node": "Separator",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Separator1": {
+   "main": [
+    [
+     {
+      "node": "Switch",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Switch3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Support Agent": {
+   "main": [
+    [
+     {
+      "node": "Separator1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch": {
+   "main": [
+    [
+     {
+      "node": "Support Alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work -- Important but Not Repliable": {
+   "main": [
+    [
+     {
+      "node": "Leads / Prospects / Work Agent1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work Ai1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Leads / Prospects / Work Agent1",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work Agent1": {
+   "main": [
+    [
+     {
+      "node": "Jason Output to Schema",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store2": {
+   "ai_tool": [
+    [
+     {
+      "node": "Meeting Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Lead/Prospects/Work Embedding1": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store2",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get availability in a calendar in Google Calendar": {
+   "ai_tool": [
+    [
+     {
+      "node": "Meeting Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get availability in a calendar in Google Calendar1": {
+   "ai_tool": [
+    [
+     {
+      "node": "Meeting Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "Meeting Alert",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Switch2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Job": {
+   "main": [
+    [
+     {
+      "node": "Job Alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leads / Prospects / Work -- Important and Repliable": {
+   "main": [
+    [
+     {
+      "node": "Leads / Prospects / Work Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Jason Output to Schema": {
+   "main": [
+    [
+     {
+      "node": "Leads / Prospects / Work -- Important but Not Repliable Alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Meeting Agent": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch1": {
+   "main": [
+    [
+     {
+      "node": "Leads / Prospects / Work -- Important and Repliable Mail",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [],
+    [
+     {
+      "node": "Send email5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch2": {
+   "main": [
+    [
+     {
+      "node": "Meeting Mail",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch3": {
+   "main": [
+    [
+     {
+      "node": "Support Mail",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Meeting Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

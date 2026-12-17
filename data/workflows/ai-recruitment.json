@@ -1,0 +1,1070 @@
+{
+ "slug": "ai-recruitment",
+ "kind": "AI HIRING",
+ "title": "AI recruitment over WhatsApp",
+ "how": "Reads incoming CVs, scores each one like an ATS, invites the qualified people to a final interview and schedules it over WhatsApp and email.",
+ "case": null,
+ "featured": false,
+ "rev": "cdf0f9ce4d61",
+ "stats": {
+  "nodes": 46,
+  "ai": 7,
+  "apps": [
+   "OpenAI",
+   "Gmail",
+   "WhatsApp",
+   "Supabase"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    2672,
+    416
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   }
+  },
+  {
+   "id": "n1",
+   "name": "OpenAI Chat Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    2640,
+    640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Structured Output Parser",
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    2864,
+    640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Extract from File",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    1472,
+    320
+   ],
+   "parameters": {
+    "operation": "pdf"
+   }
+  },
+  {
+   "id": "n4",
+   "name": "If",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    3856,
+    608
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Send a message1",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    4128,
+    992
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n6",
+   "name": "Send message1",
+   "type": "n8n-nodes-base.whatsApp",
+   "typeVersion": 1,
+   "position": [
+    4128,
+    800
+   ],
+   "parameters": {
+    "operation": "send"
+   },
+   "disabled": true
+  },
+  {
+   "id": "n7",
+   "name": "Schedule Trigger",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    96,
+    400
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Get a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    336,
+    400
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n9",
+   "name": "HTTP Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    576,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "If1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    800,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Compression",
+   "type": "n8n-nodes-base.compression",
+   "typeVersion": 1.1,
+   "position": [
+    1248,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Filter",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1024,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Extract from File1",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    1472,
+    512
+   ],
+   "parameters": {
+    "operation": "pdf"
+   }
+  },
+  {
+   "id": "n14",
+   "name": "Information Extractor",
+   "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+   "typeVersion": 1.2,
+   "position": [
+    1920,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "OpenAI Chat Model1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    1872,
+    608
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Create a row2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3840,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Get a row2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2272,
+    416
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n18",
+   "name": "AI Agent1",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    4576,
+    608
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "OpenAI Chat Model2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    4544,
+    864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Edit Fields",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    2496,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Merge",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1696,
+    416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4928,
+    608
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "AI Agent2",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    2352,
+    1328
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   }
+  },
+  {
+   "id": "n24",
+   "name": "OpenAI Chat Model3",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    2352,
+    1552
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Structured Output Parser1",
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    2496,
+    1552
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Edit Fields1",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    2704,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "Create a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2944,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Get a row3",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    560,
+    1328
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n29",
+   "name": "Get a row4",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    784,
+    1328
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n30",
+   "name": "Extract from File3",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    1904,
+    1232
+   ],
+   "parameters": {
+    "operation": "pdf"
+   }
+  },
+  {
+   "id": "n31",
+   "name": "If2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1232,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Compression1",
+   "type": "n8n-nodes-base.compression",
+   "typeVersion": 1.1,
+   "position": [
+    1680,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n33",
+   "name": "Filter1",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1456,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n34",
+   "name": "Extract from File4",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    1904,
+    1424
+   ],
+   "parameters": {
+    "operation": "pdf"
+   }
+  },
+  {
+   "id": "n35",
+   "name": "Merge1",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    2128,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "HTTP Request1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1008,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n37",
+   "name": "Filter2",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    336,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n38",
+   "name": "Qualified For Final INterview",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    4128,
+    608
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n39",
+   "name": "Get Job Data",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    4352,
+    608
+   ],
+   "parameters": {
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n40",
+   "name": "Update a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    3600,
+    96
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n41",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    128,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s42",
+   "name": "Note 42",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "content": "## ATS SCore",
+    "height": 1184,
+    "width": 5392,
+    "color": 3
+   }
+  },
+  {
+   "id": "s43",
+   "name": "Note 43",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    16,
+    1216
+   ],
+   "parameters": {
+    "content": "## Final Interview",
+    "height": 544,
+    "width": 3168
+   }
+  },
+  {
+   "id": "s44",
+   "name": "Note 44",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    3232,
+    1216
+   ],
+   "parameters": {
+    "content": "## Meeting Scheduling",
+    "height": 544,
+    "width": 2176,
+    "color": 4
+   }
+  },
+  {
+   "id": "n45",
+   "name": "Webhook1",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    3360,
+    1440
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n46",
+   "name": "Update a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    5152,
+    608
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n47",
+   "name": "Send message2",
+   "type": "n8n-nodes-base.whatsApp",
+   "typeVersion": 1,
+   "position": [
+    4352,
+    432
+   ],
+   "parameters": {
+    "operation": "send"
+   },
+   "disabled": true
+  },
+  {
+   "id": "n48",
+   "name": "Send message",
+   "type": "n8n-nodes-base.whatsApp",
+   "typeVersion": 1,
+   "position": [
+    3648,
+    1440
+   ],
+   "parameters": {
+    "operation": "send"
+   }
+  }
+ ],
+ "connections": {
+  "OpenAI Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "If",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Update a row",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Create a row2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Structured Output Parser": {
+   "ai_outputParser": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_outputParser",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract from File": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If": {
+   "main": [
+    [
+     {
+      "node": "Qualified For Final INterview",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send message2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send a message1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send message1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger": {
+   "main": [
+    [
+     {
+      "node": "Get a row1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row1": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request": {
+   "main": [
+    [
+     {
+      "node": "If1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If1": {
+   "main": [
+    [
+     {
+      "node": "Extract from File",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Filter",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filter": {
+   "main": [
+    [
+     {
+      "node": "Compression",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compression": {
+   "main": [
+    [
+     {
+      "node": "Extract from File1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract from File1": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Information Extractor": {
+   "main": [
+    [
+     {
+      "node": "Get a row2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Information Extractor",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row2": {
+   "main": [
+    [
+     {
+      "node": "Edit Fields",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model2": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent1",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent1": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Fields": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge": {
+   "main": [
+    [
+     {
+      "node": "Information Extractor",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "Update a row1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model3": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Structured Output Parser1": {
+   "ai_outputParser": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_outputParser",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent2": {
+   "main": [
+    [
+     {
+      "node": "Edit Fields1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Fields1": {
+   "main": [
+    [
+     {
+      "node": "Create a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row3": {
+   "main": [
+    [
+     {
+      "node": "Get a row4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get a row4": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract from File3": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If2": {
+   "main": [
+    [
+     {
+      "node": "Extract from File3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Filter1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compression1": {
+   "main": [
+    [
+     {
+      "node": "Extract from File4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filter1": {
+   "main": [
+    [
+     {
+      "node": "Compression1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract from File4": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge1": {
+   "main": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request1": {
+   "main": [
+    [
+     {
+      "node": "If2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filter2": {
+   "main": [
+    [
+     {
+      "node": "Get a row3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qualified For Final INterview": {
+   "main": [
+    [
+     {
+      "node": "Get Job Data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Job Data": {
+   "main": [
+    [
+     {
+      "node": "AI Agent1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Filter2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook1": {
+   "main": [
+    [
+     {
+      "node": "Send message",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

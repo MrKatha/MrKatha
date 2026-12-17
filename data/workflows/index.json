@@ -5,12 +5,15 @@
   "title": "Autonomous LinkedIn growth engine",
   "how": "Turns the news into posts with AI, asks me to approve them on Discord, publishes on a schedule, and likes and comments every 30 minutes, paced like a person.",
   "case": "linkedin-automation-",
+  "featured": true,
+  "rev": "f0ad4bcd808c",
   "stats": {
    "nodes": 128,
    "ai": 6,
    "apps": [
     "Telegram",
     "Gemini",
+    "LinkedIn",
     "Discord",
     "Google Sheets",
     "Supabase",
@@ -25,6 +28,8 @@
   "title": "High-volume outbound AI calling",
   "how": "Spreads calls across several voice AI accounts, waits for each call to end, has AI read the summary, and logs every outcome.",
   "case": "compliant-high-volume-outbound-ai-calling-architecture",
+  "featured": true,
+  "rev": "a1a507bad55b",
   "stats": {
    "nodes": 315,
    "ai": 11,
@@ -40,6 +45,8 @@
   "title": "WhatsApp AI assistant",
   "how": "Answers WhatsApp messages with an AI agent that has memory, contact search and a document knowledge base, books meetings and sends the reminders.",
   "case": null,
+  "featured": true,
+  "rev": "3e620a7b9d4d",
   "stats": {
    "nodes": 84,
    "ai": 7,
@@ -56,12 +63,212 @@
   "title": "Crypto market intelligence",
   "how": "Ten specialist AI agents each read one market or news source, then one agent weighs what matters and posts the briefing to Discord.",
   "case": "immutable-crypto-knowledge-topic-generator",
+  "featured": true,
+  "rev": "e14009149810",
   "stats": {
    "nodes": 42,
    "ai": 22,
    "apps": [
     "Gemini",
     "Discord"
+   ]
+  }
+ },
+ {
+  "slug": "email-triage",
+  "kind": "AI AGENTS + RAG",
+  "title": "AI email triage and replies",
+  "how": "Sorts every email into meetings, support, leads and jobs. AI agents answer from a Pinecone knowledge base, meeting requests get times from my calendar, and important mail pings me on Discord.",
+  "case": null,
+  "featured": true,
+  "rev": "6e80ed744bc4",
+  "stats": {
+   "nodes": 48,
+   "ai": 10,
+   "apps": [
+    "Gemini",
+    "Pinecone",
+    "Discord",
+    "Gmail",
+    "Email"
+   ]
+  }
+ },
+ {
+  "slug": "ai-hiring-platform",
+  "kind": "AI HIRING",
+  "title": "AI hiring platform backend",
+  "how": "Takes applications from a hiring site, reads each CV, has AI agents score candidates against the job and analyse their video answers, and emails every candidate the next step.",
+  "case": null,
+  "featured": true,
+  "rev": "cedf1b6da3b5",
+  "stats": {
+   "nodes": 60,
+   "ai": 11,
+   "apps": [
+    "OpenAI",
+    "Supabase",
+    "Gemini",
+    "PDF Vector",
+    "Email"
+   ]
+  }
+ },
+ {
+  "slug": "social-media-strategist",
+  "kind": "SOCIAL AUTOMATION",
+  "title": "AI social media strategist",
+  "how": "Scrapes a company's and its top five competitors' Facebook, Instagram, LinkedIn and TikTok, turns that into a strategy and a content calendar with AI, generates posts with images and video, and publishes them from an app.",
+  "case": null,
+  "featured": false,
+  "rev": "0336341537d7",
+  "stats": {
+   "nodes": 244,
+   "ai": 26,
+   "apps": [
+    "Apify",
+    "OpenAI",
+    "Supabase",
+    "Gemini",
+    "LinkedIn",
+    "Facebook"
+   ]
+  }
+ },
+ {
+  "slug": "ai-recruitment",
+  "kind": "AI HIRING",
+  "title": "AI recruitment over WhatsApp",
+  "how": "Reads incoming CVs, scores each one like an ATS, invites the qualified people to a final interview and schedules it over WhatsApp and email.",
+  "case": null,
+  "featured": false,
+  "rev": "cdf0f9ce4d61",
+  "stats": {
+   "nodes": 46,
+   "ai": 7,
+   "apps": [
+    "OpenAI",
+    "Gmail",
+    "WhatsApp",
+    "Supabase"
+   ]
+  }
+ },
+ {
+  "slug": "ai-calling-erp",
+  "kind": "VOICE AI",
+  "title": "AI calls that book meetings into an ERP",
+  "how": "Takes pending customers from the ERP, fits calls into the free slots, has a voice AI call each one, reads the summary with AI when the call ends, and sends the booked meeting back.",
+  "case": null,
+  "featured": false,
+  "rev": "84703e54dc77",
+  "stats": {
+   "nodes": 27,
+   "ai": 0,
+   "apps": [
+    "Google Sheets"
+   ]
+  }
+ },
+ {
+  "slug": "linkedin-engagement",
+  "kind": "SOCIAL AUTOMATION",
+  "title": "LinkedIn engagement loop",
+  "how": "Every 30 minutes reads my feed, likes posts with human pauses in between, recovers the ones that fail, and writes a relevant comment with AI before cooling down.",
+  "case": null,
+  "featured": false,
+  "rev": "c1f2846da95b",
+  "stats": {
+   "nodes": 29,
+   "ai": 0,
+   "apps": [
+    "Telegram"
+   ]
+  }
+ },
+ {
+  "slug": "ai-media-generation",
+  "kind": "GENERATIVE AI",
+  "title": "AI image and video generation API",
+  "how": "One webhook runs five generation modes on rented GPUs (ComfyUI on RunPod): text or image to image with Flux and Z-Image, and text or image to video with Wan 2.2 and an ElevenLabs voice.",
+  "case": null,
+  "featured": false,
+  "rev": "cbe72c0b2227",
+  "stats": {
+   "nodes": 44,
+   "ai": 0,
+   "apps": []
+  }
+ },
+ {
+  "slug": "youtube-content-engine",
+  "kind": "GENERATIVE AI",
+  "title": "Blog and video to a new YouTube script",
+  "how": "Takes a competitor's YouTube video or a set of blog posts, pulls the transcript or text, has Claude and OpenAI write a new script, voices it with ElevenLabs and saves it all to Google Drive.",
+  "case": null,
+  "featured": false,
+  "rev": "7d52e6166748",
+  "stats": {
+   "nodes": 33,
+   "ai": 4,
+   "apps": [
+    "Supadata",
+    "Claude",
+    "OpenAI",
+    "Google Drive",
+    "ElevenLabs"
+   ]
+  }
+ },
+ {
+  "slug": "maps-lead-scraper",
+  "kind": "LEAD GENERATION",
+  "title": "Google Maps lead scraper",
+  "how": "Runs a Google Maps search through Apify on request, drops the businesses already in the sheet and appends the new leads, spread over three scraper accounts.",
+  "case": null,
+  "featured": false,
+  "rev": "9a8ca6d07aaa",
+  "stats": {
+   "nodes": 33,
+   "ai": 0,
+   "apps": [
+    "Google Sheets"
+   ]
+  }
+ },
+ {
+  "slug": "ai-data-pipeline",
+  "kind": "DATA + AI",
+  "title": "High-volume AI data pipeline",
+  "how": "Picks up pending report rows in batches of 50, cleans dates and amounts in code, has an AI agent with structured output fix the messy rows, and uploads the result to AWS S3.",
+  "case": null,
+  "featured": false,
+  "rev": "7bbfc3aea476",
+  "stats": {
+   "nodes": 21,
+   "ai": 2,
+   "apps": [
+    "Google Sheets",
+    "Gemini",
+    "AWS S3"
+   ]
+  }
+ },
+ {
+  "slug": "property-listing-finder",
+  "kind": "DATA + AI",
+  "title": "Property listing finder",
+  "how": "On a schedule scrapes two property portals page by page, filters the listings by keyword, has AI judge each one, and adds only the new ones to a sheet.",
+  "case": null,
+  "featured": false,
+  "rev": "c5815d60f38b",
+  "stats": {
+   "nodes": 24,
+   "ai": 2,
+   "apps": [
+    "Apify",
+    "Google Sheets",
+    "OpenAI"
    ]
   }
  }

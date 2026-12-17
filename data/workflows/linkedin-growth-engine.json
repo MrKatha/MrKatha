@@ -4,12 +4,15 @@
  "title": "Autonomous LinkedIn growth engine",
  "how": "Turns the news into posts with AI, asks me to approve them on Discord, publishes on a schedule, and likes and comments every 30 minutes, paced like a person.",
  "case": "linkedin-automation-",
+ "featured": true,
+ "rev": "f0ad4bcd808c",
  "stats": {
   "nodes": 128,
   "ai": 6,
   "apps": [
    "Telegram",
    "Gemini",
+   "LinkedIn",
    "Discord",
    "Google Sheets",
    "Supabase",

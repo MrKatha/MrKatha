@@ -1,0 +1,1097 @@
+{
+ "slug": "ai-media-generation",
+ "kind": "GENERATIVE AI",
+ "title": "AI image and video generation API",
+ "how": "One webhook runs five generation modes on rented GPUs (ComfyUI on RunPod): text or image to image with Flux and Z-Image, and text or image to video with Wan 2.2 and an ElevenLabs voice.",
+ "case": null,
+ "featured": false,
+ "rev": "cbe72c0b2227",
+ "stats": {
+  "nodes": 44,
+  "ai": 0,
+  "apps": []
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -1056,
+    592
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Route by Type",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.4,
+   "position": [
+    -816,
+    560
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n2",
+   "name": "Respond to Webhook",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    2320,
+    528
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Strip Base64 Prefix - I2I",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    -224,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Convert Base64 to Binary - I2I",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    -32,
+    496
+   ],
+   "parameters": {
+    "operation": "toBinary"
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Upload to ComfyUI - I2I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    192,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Build Workflow - I2I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    416,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Queue to ComfyUI - I2I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    640,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Extract Prompt ID - I2I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    864,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "Wait - I2I",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1088,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Get History - I2I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1312,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Extract Filename - I2I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1536,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Download Image - I2I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1744,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s13",
+   "name": "Note 13",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "content": "## Text To Image ZImage Realistic",
+    "height": 224,
+    "width": 1536,
+    "color": 5
+   }
+  },
+  {
+   "id": "s14",
+   "name": "Note 14",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -272,
+    432
+   ],
+   "parameters": {
+    "content": "## Image To Image Flux.2 Dev",
+    "height": 240,
+    "width": 2160,
+    "color": 4
+   }
+  },
+  {
+   "id": "s15",
+   "name": "Note 15",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    224
+   ],
+   "parameters": {
+    "content": "## Text To Image Flux.2 Dev Illustrative",
+    "height": 208,
+    "width": 1536,
+    "color": 3
+   }
+  },
+  {
+   "id": "n16",
+   "name": "Build Workflow - T2I R",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    48,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Queue to ComfyUI - T2I R",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    272,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Extract Prompt ID - T2I R",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    496,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Wait - T2I R",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Check History - T2I R",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    944,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Extract Filename - T2I R",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1168,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Download Image - T2I R",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1392,
+    48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Build Workflow - T2I I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    48,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "Queue to ComfyUI - T2I I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    272,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Extract Prompt ID - T2I I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    496,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Wait - T2I I",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "Check History - T2I I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    944,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Extract Filename - T2I I",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1168,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "Download Image - T2I I",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1392,
+    272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s30",
+   "name": "Note 30",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    672
+   ],
+   "parameters": {
+    "content": "## Text To Video Wan2.2 VFI & ElevenLabs",
+    "height": 224,
+    "width": 1536,
+    "color": 6
+   }
+  },
+  {
+   "id": "n31",
+   "name": "Build Workflow - T2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    48,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Queue to ComfyUI - T2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    272,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n33",
+   "name": "Extract Prompt ID - T2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    496,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n34",
+   "name": "Wait - T2V",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n35",
+   "name": "Check History - T2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    944,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "Extract Filename - T2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1168,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n37",
+   "name": "Download Video - T2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1392,
+    736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n38",
+   "name": "Strip Base64 Prefix - I2V",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    -224,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n39",
+   "name": "Convert Base64 to Binary - I2V",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    -32,
+    960
+   ],
+   "parameters": {
+    "operation": "toBinary"
+   }
+  },
+  {
+   "id": "n40",
+   "name": "Upload to ComfyUI - I2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    192,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n41",
+   "name": "Build Workflow - I2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    416,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n42",
+   "name": "Queue to ComfyUI - I2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    640,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n43",
+   "name": "Extract Prompt ID - I2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    864,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n44",
+   "name": "Wait - I2V",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1088,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n45",
+   "name": "Check History - I2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1312,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n46",
+   "name": "Extract Filename - I2V",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1536,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n47",
+   "name": "Download Video - I2V",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1744,
+    960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s48",
+   "name": "Note 48",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -272,
+    896
+   ],
+   "parameters": {
+    "content": "## Image To Video Wan2.2 VFI & ElevenLabs",
+    "height": 240,
+    "width": 2160,
+    "color": 7
+   }
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Route by Type",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Route by Type": {
+   "main": [
+    [
+     {
+      "node": "Build Workflow - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Build Workflow - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Strip Base64 Prefix - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Build Workflow - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Strip Base64 Prefix - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Strip Base64 Prefix - I2I": {
+   "main": [
+    [
+     {
+      "node": "Convert Base64 to Binary - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Convert Base64 to Binary - I2I": {
+   "main": [
+    [
+     {
+      "node": "Upload to ComfyUI - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to ComfyUI - I2I": {
+   "main": [
+    [
+     {
+      "node": "Build Workflow - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Workflow - I2I": {
+   "main": [
+    [
+     {
+      "node": "Queue to ComfyUI - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue to ComfyUI - I2I": {
+   "main": [
+    [
+     {
+      "node": "Extract Prompt ID - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Prompt ID - I2I": {
+   "main": [
+    [
+     {
+      "node": "Wait - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - I2I": {
+   "main": [
+    [
+     {
+      "node": "Get History - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get History - I2I": {
+   "main": [
+    [
+     {
+      "node": "Extract Filename - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Filename - I2I": {
+   "main": [
+    [
+     {
+      "node": "Download Image - I2I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Image - I2I": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Workflow - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Queue to ComfyUI - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue to ComfyUI - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Extract Prompt ID - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Prompt ID - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Wait - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Check History - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check History - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Extract Filename - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Filename - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Download Image - T2I R",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Image - T2I R": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Workflow - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Queue to ComfyUI - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue to ComfyUI - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Extract Prompt ID - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Prompt ID - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Wait - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Check History - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check History - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Extract Filename - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Filename - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Download Image - T2I I",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Image - T2I I": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Workflow - T2V": {
+   "main": [
+    [
+     {
+      "node": "Queue to ComfyUI - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue to ComfyUI - T2V": {
+   "main": [
+    [
+     {
+      "node": "Extract Prompt ID - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Prompt ID - T2V": {
+   "main": [
+    [
+     {
+      "node": "Wait - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - T2V": {
+   "main": [
+    [
+     {
+      "node": "Check History - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check History - T2V": {
+   "main": [
+    [
+     {
+      "node": "Extract Filename - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Filename - T2V": {
+   "main": [
+    [
+     {
+      "node": "Download Video - T2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Video - T2V": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Strip Base64 Prefix - I2V": {
+   "main": [
+    [
+     {
+      "node": "Convert Base64 to Binary - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Convert Base64 to Binary - I2V": {
+   "main": [
+    [
+     {
+      "node": "Upload to ComfyUI - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to ComfyUI - I2V": {
+   "main": [
+    [
+     {
+      "node": "Build Workflow - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Workflow - I2V": {
+   "main": [
+    [
+     {
+      "node": "Queue to ComfyUI - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue to ComfyUI - I2V": {
+   "main": [
+    [
+     {
+      "node": "Extract Prompt ID - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Prompt ID - I2V": {
+   "main": [
+    [
+     {
+      "node": "Wait - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - I2V": {
+   "main": [
+    [
+     {
+      "node": "Check History - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check History - I2V": {
+   "main": [
+    [
+     {
+      "node": "Extract Filename - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Filename - I2V": {
+   "main": [
+    [
+     {
+      "node": "Download Video - I2V",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Video - I2V": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

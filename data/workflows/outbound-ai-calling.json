@@ -4,6 +4,8 @@
  "title": "High-volume outbound AI calling",
  "how": "Spreads calls across several voice AI accounts, waits for each call to end, has AI read the summary, and logs every outcome.",
  "case": "compliant-high-volume-outbound-ai-calling-architecture",
+ "featured": true,
+ "rev": "a1a507bad55b",
  "stats": {
   "nodes": 315,
   "ai": 11,

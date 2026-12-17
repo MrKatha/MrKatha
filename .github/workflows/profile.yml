@@ -1,6 +1,6 @@
 # Redraws every SVG on the profile with fresh data: GitHub stats, my UMS project gallery (Selected work),
 # approved reviews from cuneihive.com, open slots on my Cal ID booking page,
-# the ask: questions I label "featured" and the voice AI's call numbers from Vapi.
+# the ask: questions I label "featured", the voice AI's call numbers from Vapi, and my n8n workflows.
 # Runs every 4 hours (so the slots stay current), when the build script changes, when I add or remove the
 # "featured" label on a question, and by hand.
 name: Refresh profile
@@ -27,7 +27,7 @@ jobs:
     # only my "featured" label matters here (only people with write access can label issues)
     if: github.event_name != 'issues' || github.event.label.name == 'featured'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -41,6 +41,18 @@ jobs:
         env:
           VAPI_STATS_KEY: ${{ secrets.VAPI_STATS_KEY }}
           UMS_LEADS_KEY: ${{ secrets.UMS_LEADS_KEY }}
+
+      # my n8n workflows (the "Inside the workflows" panel and mrkatha.github.io/workflows): skeletons synced every
+      # run, pictures redrawn only for the workflows that changed, in n8n's own canvas in headless Chrome. The n8n
+      # address, its key and the client names to hide are secrets given to this step alone; without them it keeps
+      # what the repo has. A failure here never stops the rest of the refresh.
+      - name: Sync my n8n workflows
+        run: node scripts/n8n-sync.mjs && node scripts/n8n-capture.mjs
+        continue-on-error: true
+        env:
+          N8N_URL: ${{ secrets.N8N_URL }}
+          N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
+          N8N_SYNC_DENY: ${{ secrets.N8N_SYNC_DENY }}
 
       - name: Draw the SVGs
         run: node scripts/build.mjs

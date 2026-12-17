@@ -1,0 +1,549 @@
+{
+ "slug": "property-listing-finder",
+ "kind": "DATA + AI",
+ "title": "Property listing finder",
+ "how": "On a schedule scrapes two property portals page by page, filters the listings by keyword, has AI judge each one, and adds only the new ones to a sheet.",
+ "case": null,
+ "featured": false,
+ "rev": "c5815d60f38b",
+ "stats": {
+  "nodes": 24,
+  "ai": 2,
+  "apps": [
+   "Apify",
+   "Google Sheets",
+   "OpenAI"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "pro24",
+   "type": "@apify/n8n-nodes-preview-apify.apify",
+   "typeVersion": 1,
+   "position": [
+    -960,
+    496
+   ],
+   "parameters": {
+    "resource": "Actors",
+    "operation": "Run actor and get dataset"
+   }
+  },
+  {
+   "id": "n1",
+   "name": "Normalize Data",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -704,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Keyword Pre-Filter",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2,
+   "position": [
+    -496,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Generate Property ID",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -304,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Google Sheets - Lookup",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.2,
+   "position": [
+    752,
+    496
+   ],
+   "parameters": {
+    "operation": "append"
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Message a model",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    -96,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "HTML Extract",
+   "type": "n8n-nodes-base.html",
+   "typeVersion": 1.2,
+   "position": [
+    -416,
+    128
+   ],
+   "parameters": {
+    "operation": "extractHtmlContent"
+   }
+  },
+  {
+   "id": "n7",
+   "name": "Generate Page URLs1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -848,
+    128
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "HTTP Request1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    -624,
+    128
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "HTTP Request2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    640,
+    16
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Code2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -240,
+    128
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Code1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    832,
+    16
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    96,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Keyword Pre-Filter1",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2,
+   "position": [
+    1024,
+    16
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Generate Property ID1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1024,
+    176
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Google Sheets - Lookup1",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.2,
+   "position": [
+    -112,
+    240
+   ],
+   "parameters": {
+    "operation": "append"
+   }
+  },
+  {
+   "id": "n17",
+   "name": "Message a model1",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.8,
+   "position": [
+    688,
+    160
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Code3",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    272,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "If",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    432,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Code5",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    176,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Code6",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    352,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "If1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    512,
+    512
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Schedule Trigger",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1456,
+    320
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "pro24": {
+   "main": [
+    [
+     {
+      "node": "Normalize Data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize Data": {
+   "main": [
+    [
+     {
+      "node": "Keyword Pre-Filter",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keyword Pre-Filter": {
+   "main": [
+    [
+     {
+      "node": "Generate Property ID",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate Property ID": {
+   "main": [
+    [
+     {
+      "node": "Message a model",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model": {
+   "main": [
+    [
+     {
+      "node": "Code5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTML Extract": {
+   "main": [
+    [
+     {
+      "node": "Code2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate Page URLs1": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request1": {
+   "main": [
+    [
+     {
+      "node": "HTML Extract",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request2": {
+   "main": [
+    [
+     {
+      "node": "Code1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code1": {
+   "main": [
+    [
+     {
+      "node": "Keyword Pre-Filter1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [],
+    [
+     {
+      "node": "HTTP Request2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "Code3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keyword Pre-Filter1": {
+   "main": [
+    [
+     {
+      "node": "Generate Property ID1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate Property ID1": {
+   "main": [
+    [
+     {
+      "node": "Message a model1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Sheets - Lookup1": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Message a model1": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code3": {
+   "main": [
+    [
+     {
+      "node": "If",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If": {
+   "main": [
+    [
+     {
+      "node": "Google Sheets - Lookup1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code5": {
+   "main": [
+    [
+     {
+      "node": "Code6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code6": {
+   "main": [
+    [
+     {
+      "node": "If1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If1": {
+   "main": [
+    [
+     {
+      "node": "Google Sheets - Lookup",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger": {
+   "main": [
+    [
+     {
+      "node": "Generate Page URLs1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

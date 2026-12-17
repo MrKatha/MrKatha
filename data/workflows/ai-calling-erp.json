@@ -1,0 +1,551 @@
+{
+ "slug": "ai-calling-erp",
+ "kind": "VOICE AI",
+ "title": "AI calls that book meetings into an ERP",
+ "how": "Takes pending customers from the ERP, fits calls into the free slots, has a voice AI call each one, reads the summary with AI when the call ends, and sends the booked meeting back.",
+ "case": null,
+ "featured": false,
+ "rev": "84703e54dc77",
+ "stats": {
+  "nodes": 27,
+  "ai": 0,
+  "apps": [
+   "Google Sheets"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -1120,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "HTTP Request5",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1552,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "HTTP Request6",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    48,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Wait 60 Seconds2",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1,
+   "position": [
+    544,
+    784
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s4",
+   "name": "Note 4",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    800
+   ],
+   "parameters": {
+    "content": "## initiate the vapi by hitting the api",
+    "height": 224
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Update row in sheet4",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1392,
+    208
+   ],
+   "parameters": {
+    "operation": "update"
+   },
+   "disabled": true
+  },
+  {
+   "id": "n6",
+   "name": "If2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1728,
+    768
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Success - Data Sent to ERP2",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    2288,
+    752
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "HTTP Request7",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2032,
+    752
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "Meeting Declined - Process End2",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1776,
+    1104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Analyze Call Summary2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1456,
+    1088
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Wait & Retry2",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1,
+   "position": [
+    1120,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Call Completed?2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    784
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Check Call Status2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    848,
+    784
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Store Call Details2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    704,
+    1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Initiate VAPI Call2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    32,
+    880
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Process Customer Data2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    16,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Fetch Calling Customers1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -896,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Calculate Available Slots1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -672,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Fetch Pending Customers1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -496,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Limit to Available Slots1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -304,
+    480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "HTTP Request11",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "HTTP Request12",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1456,
+    752
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Code1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1616,
+    1328
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "Initiate VAPI Call",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    1360,
+    1728
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Initiate VAPI Call1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.1,
+   "position": [
+    1168,
+    1728
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "HTTP Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    272,
+    896
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "When clicking ‘Execute workflow’",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    -432,
+    912
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "HTTP Request5": {
+   "main": [
+    [
+     {
+      "node": "Update row in sheet4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request6": {
+   "main": [
+    [
+     {
+      "node": "Wait 60 Seconds2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait 60 Seconds2": {
+   "main": [
+    [
+     {
+      "node": "Check Call Status2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If2": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request7",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Meeting Declined - Process End2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request7": {
+   "main": [
+    [
+     {
+      "node": "Success - Data Sent to ERP2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Analyze Call Summary2": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request12",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Code1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait & Retry2": {
+   "main": [
+    [
+     {
+      "node": "Check Call Status2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Call Completed?2": {
+   "main": [
+    [
+     {
+      "node": "Analyze Call Summary2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Wait & Retry2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Call Status2": {
+   "main": [
+    [
+     {
+      "node": "Call Completed?2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Initiate VAPI Call2": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Process Customer Data2": {
+   "main": [
+    [
+     {
+      "node": "Initiate VAPI Call2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch Calling Customers1": {
+   "main": [
+    [
+     {
+      "node": "Calculate Available Slots1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Calculate Available Slots1": {
+   "main": [
+    [
+     {
+      "node": "Fetch Pending Customers1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch Pending Customers1": {
+   "main": [
+    [
+     {
+      "node": "Limit to Available Slots1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Limit to Available Slots1": {
+   "main": [
+    [
+     {
+      "node": "Process Customer Data2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code1": {
+   "main": [
+    [
+     {
+      "node": "If2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Fetch Calling Customers1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Initiate VAPI Call1": {
+   "main": [
+    [
+     {
+      "node": "Initiate VAPI Call",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

@@ -1107,7 +1107,8 @@ function cardBody(p, t) {
 // and where every node and line landed, data/workflows/*.geo.json). Each workflow gets two views: the whole of it as
 // laid out in my editor, then six nodes of its main path up close. Light runs along the real lines in the order the
 // workflow runs; then the next workflow fades in over it.
-const FLOWS = []; // filled by main() from data/workflows
+const FLOWS = []; // the featured ones, filled by main() from data/workflows
+let FLOWS_ALL = 0; // how many the page at mrkatha.github.io/workflows shows
 const SUBNODE = /lmChat|embeddings|memory|outputParser|vectorStore|tool|Model/i;
 // when each node is reached, in steps: breadth-first from the nodes nothing runs into, along the main lines;
 // models, memory and tools light up with the node they plug into
@@ -1155,7 +1156,7 @@ function flowView(t, img, geo, T, a, b, top, fw, fh) {
 }
 function flows(t, theme) {
   const N = FLOWS.length, P = 11, S = 0.6, T = N * P, top = 196, fw = W - 96, fh = 400;
-  const out = [panelHead(t, "INSIDE THE WORKFLOWS", "Real workflows from my n8n, running", ["Synced from my n8n and drawn by n8n's own canvas: the whole workflow, then its", "main path up close. The light follows the order it runs in. Click to explore."], `${N} WORKFLOWS`)];
+  const out = [panelHead(t, "INSIDE THE WORKFLOWS", "Real workflows from my n8n, running", ["Synced from my n8n and drawn by n8n's own canvas: the whole workflow, then its", "main path up close. The light follows the order it runs in. Click for all of them."], `${FLOWS_ALL} WORKFLOWS`)];
   out.push(`<defs><clipPath id="flowclip"><rect x="48" y="${top}" width="${fw}" height="${fh}" rx="12"/></clipPath></defs>`);
   // a small label over the picture saying which view it is
   const pill = (label, k) => `<g opacity="${k}"><rect x="60" y="${top + 12}" width="${r1(label.length * 7.6 + 22)}" height="22" rx="11" fill="${t.bg}" opacity=".85"/>${text(72, top + 27, label, "m", `font-size="11" font-weight="700" letter-spacing="1" fill="${t.fg2}"`)}</g>`;
@@ -1185,7 +1186,7 @@ function flows(t, theme) {
   out.push(FLOWS.map((_, k) => {
     const pts = k === 0 ? [[0, t.accent], [P - S / 2, t.fg3], [T - S / 2, t.accent]] : [[0, t.fg3], [k * P - S / 2, t.accent], [(k + 1) * P - S / 2, t.fg3]];
     return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
-  }).join("") + text(48 + N * 16 + 8, dy, "structure only: prompts, code and keys stay in my n8n  ·  click to explore", "m", `font-size="11" fill="${t.fg3}"`));
+  }).join("") + text(48 + N * 16 + 8, dy, `structure only: prompts, code and keys stay in my n8n  ·  ${FLOWS_ALL} on the page, click to open`, "m", `font-size="11" fill="${t.fg3}"`));
   return svg(W, dy + 40, t, out.join("\n"), { title: "Inside the workflows: real n8n workflows drawn by n8n's own canvas, with light showing the order they run in", frame: true });
 }
 
@@ -1580,8 +1581,11 @@ async function main() {
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
   for (const k of Object.keys(LOGO)) LOGO[k] = await b64(`scripts/logos/${k}.png`);
   // the workflow showcase: written by scripts/n8n-sync.mjs and n8n-capture.mjs, read here as they are
-  for (const fl of JSON.parse(await readFile(at("data/workflows/index.json"), "utf8")))
-    FLOWS.push({ ...fl, geo: JSON.parse(await readFile(at(`data/workflows/${fl.slug}.geo.json`), "utf8")), img: Object.fromEntries(await Promise.all(["all", "close"].map(async (v) => [v, { dark: await b64(`assets/flows/${fl.slug}-${v}-dark.jpg`), light: await b64(`assets/flows/${fl.slug}-${v}-light.jpg`) }]))) });
+  // (the panel shows the featured ones; a workflow whose pictures are missing is left out rather than breaking the build)
+  const flowIndex = JSON.parse(await readFile(at("data/workflows/index.json"), "utf8"));
+  FLOWS_ALL = flowIndex.length;
+  for (const fl of flowIndex.some((f) => f.featured) ? flowIndex.filter((f) => f.featured) : flowIndex.slice(0, 6))
+    try { FLOWS.push({ ...fl, geo: JSON.parse(await readFile(at(`data/workflows/${fl.slug}.geo.json`), "utf8")), img: Object.fromEntries(await Promise.all(["all", "close"].map(async (v) => [v, { dark: await b64(`assets/flows/${fl.slug}-${v}-dark.jpg`), light: await b64(`assets/flows/${fl.slug}-${v}-light.jpg`) }]))) }); } catch (e) { console.log(`flows: ${fl.slug} left out (${e.code || e.message})`); }
   FONT.M = `@font-face{font-family:M;src:url(data:font/woff2;base64,${await b64("scripts/fonts/jetbrains-mono.woff2")}) format("woff2");font-weight:400 800}`;
   const signed = await loadGuestbook();
   await writeFile(at("data/guestbook.json"), JSON.stringify(signed, null, 1) + "\n");

@@ -1,0 +1,571 @@
+{
+ "slug": "ai-data-pipeline",
+ "kind": "DATA + AI",
+ "title": "High-volume AI data pipeline",
+ "how": "Picks up pending report rows in batches of 50, cleans dates and amounts in code, has an AI agent with structured output fix the messy rows, and uploads the result to AWS S3.",
+ "case": null,
+ "featured": false,
+ "rev": "7bbfc3aea476",
+ "stats": {
+  "nodes": 21,
+  "ai": 2,
+  "apps": [
+   "Google Sheets",
+   "Gemini",
+   "AWS S3"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Schedule Trigger",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Read Input_Reports",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.4,
+   "position": [
+    400,
+    112
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n2",
+   "name": "Filter: Status = Pending",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2,
+   "position": [
+    624,
+    112
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Split in Batches (50)",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    1072,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "IF Dirty?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1280,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Normalize Date & Amount (JS)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2752,
+    208
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n6",
+   "name": "IF High-Value & No Error?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    3200,
+    192
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n7",
+   "name": "Google Sheets Trigger",
+   "type": "n8n-nodes-base.googleSheetsTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    128
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Code in JavaScript",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    848,
+    192
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n9",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    224,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    1504,
+    128
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   }
+  },
+  {
+   "id": "n11",
+   "name": "Google Gemini Chat Model1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    1504,
+    352
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Structured Output Parser1",
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    1648,
+    352
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Merge",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1856,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Aggregate",
+   "type": "n8n-nodes-base.aggregate",
+   "typeVersion": 1,
+   "position": [
+    2304,
+    352
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Merge1",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    2528,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Location Master Dynamic",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    2080,
+    352
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Update data to input_report",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.4,
+   "position": [
+    2976,
+    208
+   ],
+   "parameters": {
+    "operation": "update"
+   },
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n18",
+   "name": "Uploadable to aws s3",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    3648,
+    208
+   ],
+   "parameters": {
+    "operation": "toText"
+   },
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n19",
+   "name": "Payload set",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3424,
+    208
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n20",
+   "name": "upload to s3",
+   "type": "n8n-nodes-base.awsS3",
+   "typeVersion": 2,
+   "position": [
+    3872,
+    288
+   ],
+   "parameters": {
+    "operation": "upload"
+   },
+   "onError": "continueErrorOutput"
+  }
+ ],
+ "connections": {
+  "Schedule Trigger": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Input_Reports": {
+   "main": [
+    [
+     {
+      "node": "Filter: Status = Pending",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filter: Status = Pending": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Split in Batches (50)": {
+   "main": [
+    [],
+    [
+     {
+      "node": "IF Dirty?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF Dirty?": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Normalize Date & Amount (JS)": {
+   "main": [
+    [
+     {
+      "node": "Update data to input_report",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF High-Value & No Error?": {
+   "main": [
+    [
+     {
+      "node": "Payload set",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript": {
+   "main": [
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Read Input_Reports",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Structured Output Parser1": {
+   "ai_outputParser": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_outputParser",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge": {
+   "main": [
+    [
+     {
+      "node": "Location Master Dynamic",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Aggregate": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge1": {
+   "main": [
+    [
+     {
+      "node": "Normalize Date & Amount (JS)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Location Master Dynamic": {
+   "main": [
+    [
+     {
+      "node": "Aggregate",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update data to input_report": {
+   "main": [
+    [
+     {
+      "node": "IF High-Value & No Error?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Uploadable to aws s3": {
+   "main": [
+    [
+     {
+      "node": "upload to s3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Payload set": {
+   "main": [
+    [
+     {
+      "node": "Uploadable to aws s3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "upload to s3": {
+   "main": [
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Split in Batches (50)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Sheets Trigger": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

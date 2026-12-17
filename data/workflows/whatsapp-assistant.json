@@ -4,6 +4,8 @@
  "title": "WhatsApp AI assistant",
  "how": "Answers WhatsApp messages with an AI agent that has memory, contact search and a document knowledge base, books meetings and sends the reminders.",
  "case": null,
+ "featured": true,
+ "rev": "3e620a7b9d4d",
  "stats": {
   "nodes": 84,
   "ai": 7,

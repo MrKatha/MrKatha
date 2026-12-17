@@ -4,6 +4,8 @@
  "title": "Crypto market intelligence",
  "how": "Ten specialist AI agents each read one market or news source, then one agent weighs what matters and posts the briefing to Discord.",
  "case": "immutable-crypto-knowledge-topic-generator",
+ "featured": true,
+ "rev": "e14009149810",
  "stats": {
   "nodes": 42,
   "ai": 22,

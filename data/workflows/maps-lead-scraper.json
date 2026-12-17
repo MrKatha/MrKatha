@@ -1,0 +1,821 @@
+{
+ "slug": "maps-lead-scraper",
+ "kind": "LEAD GENERATION",
+ "title": "Google Maps lead scraper",
+ "how": "Runs a Google Maps search through Apify on request, drops the businesses already in the sheet and appends the new leads, spread over three scraper accounts.",
+ "case": null,
+ "featured": false,
+ "rev": "9a8ca6d07aaa",
+ "stats": {
+  "nodes": 33,
+  "ai": 0,
+  "apps": [
+   "Google Sheets"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Extract data3",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    256,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Avoid duplicates3",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    960,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Loop Over Items3",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    0,
+    1408
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "If5",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1168,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Get row(s) in sheet3",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    544,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Append Lead to Sheet3",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1536,
+    1696
+   ],
+   "parameters": {
+    "operation": "append"
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Wait3",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    768,
+    1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -1872,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Webhook1",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -1680,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "Webhook2",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    -1520,
+    1408
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -1104,
+    1408
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Http Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -768,
+    704
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n12",
+   "name": "MSA Apify Google Maps Scraper",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -784,
+    16
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n13",
+   "name": "Http Request 2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -608,
+    1424
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n14",
+   "name": "Code in JavaScript",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1296,
+    1408
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Extract data",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    368,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Avoid duplicates",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1072,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Loop Over Items4",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    112,
+    672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "If",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1280,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Get row(s) in sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    656,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Append Lead to Sheet4",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1648,
+    960
+   ],
+   "parameters": {
+    "operation": "append"
+   }
+  },
+  {
+   "id": "n21",
+   "name": "Wait4",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Extract data4",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    272,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Avoid duplicates4",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    976,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "If6",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1184,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Get row(s) in sheet4",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    560,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Append Lead to Sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1552,
+    272
+   ],
+   "parameters": {
+    "operation": "append"
+   }
+  },
+  {
+   "id": "n27",
+   "name": "Wait",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    784,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Loop Over Items5",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    16,
+    -16
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "Code in JavaScript1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1392,
+    688
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n30",
+   "name": "Code in JavaScript2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1552,
+    16
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Loop Over Items1",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -1072,
+    656
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Loop Over Items2",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -1184,
+    16
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Extract data3": {
+   "main": [
+    [
+     {
+      "node": "Get row(s) in sheet3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avoid duplicates3": {
+   "main": [
+    [
+     {
+      "node": "If5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items3": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Extract data3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If5": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Append Lead to Sheet3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get row(s) in sheet3": {
+   "main": [
+    [
+     {
+      "node": "Wait3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append Lead to Sheet3": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait3": {
+   "main": [
+    [
+     {
+      "node": "Avoid duplicates3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook1": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook2": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Http Request 2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Http Request": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items4",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "MSA Apify Google Maps Scraper": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Http Request 2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract data": {
+   "main": [
+    [
+     {
+      "node": "Get row(s) in sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avoid duplicates": {
+   "main": [
+    [
+     {
+      "node": "If",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items4": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Extract data",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items4",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Append Lead to Sheet4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get row(s) in sheet": {
+   "main": [
+    [
+     {
+      "node": "Wait4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append Lead to Sheet4": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait4": {
+   "main": [
+    [
+     {
+      "node": "Avoid duplicates",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract data4": {
+   "main": [
+    [
+     {
+      "node": "Get row(s) in sheet4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avoid duplicates4": {
+   "main": [
+    [
+     {
+      "node": "If6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If6": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Append Lead to Sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get row(s) in sheet4": {
+   "main": [
+    [
+     {
+      "node": "Wait",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Append Lead to Sheet": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait": {
+   "main": [
+    [
+     {
+      "node": "Avoid duplicates4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items5": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Extract data4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript1": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items1": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Http Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items2": {
+   "main": [
+    [],
+    [
+     {
+      "node": "MSA Apify Google Maps Scraper",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}
