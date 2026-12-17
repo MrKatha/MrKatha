@@ -1,0 +1,961 @@
+{
+ "slug": "crypto-intelligence",
+ "kind": "MULTI-AGENT AI",
+ "title": "Crypto market intelligence",
+ "how": "Ten specialist AI agents each read one market or news source, then one agent weighs what matters and posts the briefing to Discord.",
+ "case": "immutable-crypto-knowledge-topic-generator",
+ "stats": {
+  "nodes": 42,
+  "ai": 22,
+  "apps": [
+   "Gemini",
+   "Discord"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Coin Desk News Search",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    1168
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Coin desk Latest News",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    1536
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Coin Market Cap API",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    2864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Coin Market Cal API",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "CryptoPanic API",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    1728
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "NewsData API",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    2112
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Coin Desk News Search1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    1344
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Nansen API1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    2480
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "NewsData API1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    1920
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "NewsData API2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -656,
+    2304
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "When clicking ‘Execute workflow’",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    -1184,
+    2016
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Google Gemini Chat Model",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    0,
+    208
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "AI Agent1",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    432
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Google Gemini Chat Model1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    0,
+    640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "AI Agent2",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Google Gemini Chat Model2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    0,
+    1056
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "AI Agent3",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -48,
+    1248
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Google Gemini Chat Model3",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -48,
+    1456
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "AI Agent4",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -16,
+    1648
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Google Gemini Chat Model4",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -16,
+    1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "AI Agent5",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    2064
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Google Gemini Chat Model5",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -16,
+    2256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "AI Agent6",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    2832
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "Google Gemini Chat Model6",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    0,
+    3008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "AI Agent7",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Google Gemini Chat Model7",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -16,
+    2640
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "AI Agent8",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -16,
+    3184
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Google Gemini Chat Model8",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    3376
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "AI Agent9",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    80,
+    3472
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n30",
+   "name": "Google Gemini Chat Model9",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -16,
+    3744
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Google Gemini Chat Model10",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    1632,
+    2528
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "AI Agent10",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    1632,
+    2320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n33",
+   "name": "Merge",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1248,
+    2192
+   ],
+   "parameters": {
+    "numberInputs": 10
+   }
+  },
+  {
+   "id": "n34",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1456,
+    2320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n35",
+   "name": "Code1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1904,
+    2320
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "Send a message",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    1872
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n37",
+   "name": "Send a message1",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    2064
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n38",
+   "name": "Send a message2",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    2256
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n39",
+   "name": "Send a message3",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    2448
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n40",
+   "name": "Send a message4",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    2624
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n41",
+   "name": "Send a message5",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2192,
+    2864
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  }
+ ],
+ "connections": {
+  "Coin desk Latest News": {
+   "main": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CryptoPanic API": {
+   "main": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "NewsData API": {
+   "main": [
+    [
+     {
+      "node": "AI Agent5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "When clicking ‘Execute workflow’": {
+   "main": [
+    [
+     {
+      "node": "Coin Desk News Search",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Coin Desk News Search1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Coin desk Latest News",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "CryptoPanic API",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "NewsData API1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "NewsData API",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "NewsData API2",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Nansen API1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Coin Market Cal API",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Coin Market Cap API",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Coin Desk News Search": {
+   "main": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent1": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent1",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent2": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 2
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model2": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent3": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 3
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model3": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent4": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 4
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model4": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent4",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent5": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 5
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model5": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent5",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Coin Desk News Search1": {
+   "main": [
+    [
+     {
+      "node": "AI Agent1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "NewsData API1": {
+   "main": [
+    [
+     {
+      "node": "AI Agent4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent6": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 7
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model6": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent6",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent7": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 6
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model7": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent7",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent8": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 8
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model8": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent8",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "NewsData API2": {
+   "main": [
+    [
+     {
+      "node": "AI Agent7",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Nansen API1": {
+   "main": [
+    [
+     {
+      "node": "AI Agent6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Coin Market Cal API": {
+   "main": [
+    [
+     {
+      "node": "AI Agent8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent9": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 9
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model9": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent9",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Coin Market Cap API": {
+   "main": [
+    [
+     {
+      "node": "AI Agent9",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model10": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent10",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent10": {
+   "main": [
+    [
+     {
+      "node": "Code1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "AI Agent10",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code1": {
+   "main": [
+    [
+     {
+      "node": "Send a message",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send a message1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send a message2",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send a message3",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send a message4",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send a message5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

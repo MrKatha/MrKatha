@@ -1101,43 +1101,92 @@ function cardBody(p, t) {
   out.push(`<g class="e" ${delay(240)}>${text(24, h - 18, "Read the case ↗", "m", `font-size="12" font-weight="700" fill="${t.accentText}"`)}<circle class="pulse" cx="${w - 64}" cy="${h - 22}" r="3.5" fill="${t.accent}"/>${text(w - 24, h - 18, "LIVE", "m", `${label11(t, t.fg2)} text-anchor="end"`)}</g>`);
   return out.join("\n");
 }
-// ---------------------------------------------------------------- inside the work: screenshots, one at a time
-// Real screens from the case studies on msa.cuneihive.com: n8n workflows as they look in the editor, then products.
-// The JPEGs in assets/shots are already cropped and fitted to the frame (1116 x 600, shown at 744 x 400).
-const SHOTS = [
-  { file: "01-linkedin-growth-engine.jpg", kind: "N8N WORKFLOW", name: "Autonomous LinkedIn Growth Engine" },
-  { file: "02-outbound-ai-calling.jpg", kind: "N8N WORKFLOW", name: "Compliant high-volume outbound AI calling" },
-  { file: "03-whatsapp-assistant.jpg", kind: "N8N WORKFLOW", name: "WhatsApp AI assistant: support, triage, calendar" },
-  { file: "04-linkedin-engagement-loop.jpg", kind: "N8N WORKFLOW", name: "LinkedIn engagement loop, up close" },
-  { file: "05-calling-pipeline-full.jpg", kind: "N8N WORKFLOW", name: "The whole outbound calling pipeline, zoomed out" },
-  { file: "06-genie.jpg", kind: "PRODUCT", name: "Genie: AI inbound calling and lead generation SaaS" },
-  { file: "07-beeba.jpg", kind: "PRODUCT", name: "Beeba: market intelligence and content strategy SaaS" },
-  { file: "08-help-center.jpg", kind: "PRODUCT", name: "AI customer success: the help center behind Intercom" },
-];
-function shots(t) {
-  const N = SHOTS.length, P = 4, S = 0.6, T = N * P, top = 196, fw = W - 96, fh = 400;
-  const out = [panelHead(t, "INSIDE THE WORK", "n8n workflows and products, as they look", ["Screens from my case studies: the workflows in the n8n editor,", "then products I built. A new one every 4 seconds."], `${N} SCREENS`)];
-  // later slides sit on top: each fades in over the one before, which stays solid until it is covered;
-  // the last fades out to uncover the first, so the loop has no gap
-  const imgs = SHOTS.map((sh, k) => {
-    const pts = k === 0 ? [[0, 1]] : k === N - 1 ? [[0, 0], [k * P - S, 0], [k * P, 1], [T - S, 1], [T, 0]] : [[0, 0], [k * P - S, 0], [k * P, 1], [(k + 1) * P, 1], [(k + 1) * P + 0.02, 0]];
-    return `<image href="data:image/jpeg;base64,${sh.b64}" x="48" y="${top}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"${k ? ' opacity="0"' : ""}>${k ? anim("opacity", T, pts) : ""}</image>`;
+// ---------------------------------------------------------------- inside the workflows: my n8n, as n8n draws it
+// The showcase workflows leave my n8n as bare skeletons (scripts/n8n-sync.mjs: nodes, positions and lines; no prompts,
+// code, URLs or keys) and n8n's own preview canvas draws them (scripts/n8n-capture.mjs: the pictures in assets/flows
+// and where every node and line landed, data/workflows/*.geo.json). Each workflow gets two views: the whole of it as
+// laid out in my editor, then six nodes of its main path up close. Light runs along the real lines in the order the
+// workflow runs; then the next workflow fades in over it.
+const FLOWS = []; // filled by main() from data/workflows
+const SUBNODE = /lmChat|embeddings|memory|outputParser|vectorStore|tool|Model/i;
+// when each node is reached, in steps: breadth-first from the nodes nothing runs into, along the main lines;
+// models, memory and tools light up with the node they plug into
+function flowSteps(geo) {
+  const out = {}, into = {}, step = {};
+  for (const e of geo.edges) if (e.kind === "main") { (out[e.s] ??= []).push(e.t); into[e.t] = true; }
+  let q = geo.nodes.filter((n) => !into[n.id] && out[n.id]).map((n) => n.id);
+  for (const id of q) step[id] = 0;
+  while (q.length) {
+    const next = [];
+    for (const id of q) for (const to of out[id] || []) if (step[to] === undefined) { step[to] = step[id] + 1; next.push(to); }
+    q = next;
+  }
+  for (const e of geo.edges) if (e.kind !== "main" && step[e.t] !== undefined && step[e.s] === undefined) step[e.s] = step[e.t];
+  return step;
+}
+// a dot of light with a soft halo, travelling a path between second a and second b of the loop
+function spark(T, path, a, b, fill, r) {
+  const ka = (a / T).toFixed(4), kb = (b / T).toFixed(4);
+  return `<g opacity="0"><animateMotion dur="${T}s" repeatCount="indefinite" path="${path}" calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;${ka};${kb};1" keySplines="0 0 1 1;${EASE};0 0 1 1"/>${anim("opacity", T, [[0, 0], [a, 0], [a + 0.06, 1], [b - 0.06, 1], [b, 0]])}<circle r="${r1(r * 2.4)}" fill="${fill}" opacity=".3"/><circle r="${r}" fill="${fill}"/></g>`;
+}
+// one view of a workflow: n8n's picture, zoomed to the nodes (at most 1.3x, the picture has 1.5x the pixels), with the
+// light running through it from second a to second b
+function flowView(t, img, geo, T, a, b, top, fw, fh) {
+  const step = flowSteps(geo), steps = Math.max(1, ...Object.values(step)), hop = Math.min(0.7, (b - a) / (steps + 1));
+  const at = (id) => a + step[id] * hop;
+  const xs = geo.nodes.flatMap((n) => [n.x, n.x + n.w]), ys = geo.nodes.flatMap((n) => [n.y, n.y + n.h]);
+  const bx = [Math.min(...xs) - 40, Math.max(...xs) + 40], by = [Math.min(...ys) - 44, Math.max(...ys) + 16]; // room for node names at the sides, the label at the top
+  const z = Math.max(1, Math.min(1.3, fw / (bx[1] - bx[0]), fh / (by[1] - by[0])));
+  // the zoom centres on the nodes, but never so far that the picture's edge shows
+  const cx = Math.min(Math.max((bx[0] + bx[1]) / 2, fw / (2 * z)), fw - fw / (2 * z)), cy = Math.min(Math.max((by[0] + by[1]) / 2, fh / (2 * z)), fh - fh / (2 * z));
+  const sizes = geo.nodes.filter((n) => !/stickyNote/.test(n.type)).map((n) => Math.min(n.w, n.h)).sort((p, q) => p - q);
+  const unit = (sizes[Math.floor(sizes.length / 2)] || 8) * z, r = Math.max(1.8, Math.min(3.6, unit * 0.12)) / z;
+  const dots = geo.edges.filter((e) => step[e.s] !== undefined).map((e) => {
+    const d = "M" + e.pts.map(([px, py]) => `${r1(px)},${r1(py)}`).join(" L");
+    const t0 = e.kind === "main" ? at(e.s) : at(e.t) - hop * 0.8;
+    return spark(T, d, r1(t0), r1(t0 + hop), t.accent, r);
   });
-  out.push(`<defs><clipPath id="shotclip"><rect x="48" y="${top}" width="${fw}" height="${fh}" rx="12"/></clipPath></defs>`);
-  out.push(`<g clip-path="url(#shotclip)">${imgs.join("\n")}</g><rect x="48.5" y="${top + 0.5}" width="${fw - 1}" height="${fh - 1}" rx="11.5" fill="none" stroke="${t.line}"/>`);
-  // the caption under the frame: dips out and back in at each change, so two captions never overlap
+  // each node outlined in orange as the light reaches it (too small to see on the biggest workflows, so left out)
+  const glows = unit < 6 ? [] : geo.nodes.filter((n) => step[n.id] !== undefined && !/stickyNote/.test(n.type)).map((n) => {
+    const g = 1.5 / z, round = SUBNODE.test(n.type) && Math.abs(n.w - n.h) < 2 ? n.w / 2 + g : Math.min(n.w, n.h) * 0.16 + g, t1 = r1(at(n.id));
+    return `<rect x="${r1(n.x - g)}" y="${r1(n.y - g)}" width="${r1(n.w + 2 * g)}" height="${r1(n.h + 2 * g)}" rx="${r1(round)}" fill="none" stroke="${t.accent}" stroke-width="${r1(1.6 / z)}" opacity="0">${anim("opacity", T, [[0, 0], [t1, 0], [t1 + 0.12, 1], [t1 + 1.1, 0]])}</rect>`;
+  });
+  return `<g transform="translate(${r1(48 + fw / 2)} ${r1(top + fh / 2)}) scale(${r1(z * 100) / 100}) translate(${r1(-cx)} ${r1(-cy)})"><image href="data:image/jpeg;base64,${img}" x="0" y="0" width="${fw}" height="${fh}"/>${glows.join("")}${dots.join("")}</g>`;
+}
+function flows(t, theme) {
+  const N = FLOWS.length, P = 11, S = 0.6, T = N * P, top = 196, fw = W - 96, fh = 400;
+  const out = [panelHead(t, "INSIDE THE WORKFLOWS", "Real workflows from my n8n, running", ["Synced from my n8n and drawn by n8n's own canvas: the whole workflow, then its", "main path up close. The light follows the order it runs in. Click to explore."], `${N} WORKFLOWS`)];
+  out.push(`<defs><clipPath id="flowclip"><rect x="48" y="${top}" width="${fw}" height="${fh}" rx="12"/></clipPath></defs>`);
+  // a small label over the picture saying which view it is
+  const pill = (label, k) => `<g opacity="${k}"><rect x="60" y="${top + 12}" width="${r1(label.length * 7.6 + 22)}" height="22" rx="11" fill="${t.bg}" opacity=".85"/>${text(72, top + 27, label, "m", `font-size="11" font-weight="700" letter-spacing="1" fill="${t.fg2}"`)}</g>`;
+  // later slides sit on top: each fades in over the one before, which stays solid until it is covered;
+  // the last fades out to uncover the first, so the loop has no gap. Inside a slide the close-up fades in over the
+  // whole view halfway through, and goes again once the next slide covers it
+  const slides = FLOWS.map((fl, k) => {
+    const s0 = k * P, mid = s0 + 5.4, end = (k + 1) * P;
+    const pts = k === 0 ? null : k === N - 1 ? [[0, 0], [s0 - S, 0], [s0, 1], [T - S, 1], [T, 0]] : [[0, 0], [s0 - S, 0], [s0, 1], [end, 1], [end + 0.02, 0]];
+    const closePts = k === N - 1 ? [[0, 0], [mid, 0], [mid + 0.5, 1], [T, 1]] : [[0, 0], [mid, 0], [mid + 0.5, 1], [end, 1], [end + 0.02, 0]];
+    const whole = flowView(t, fl.img.all[theme], fl.geo.views.all, T, s0 + 0.8, mid - 0.4, top, fw, fh);
+    const close = flowView(t, fl.img.close[theme], fl.geo.views.close, T, mid + 0.7, end - 0.9, top, fw, fh);
+    return `<g${k ? ' opacity="0"' : ""}>${pts ? anim("opacity", T, pts) : ""}${whole}${pill(`WHOLE WORKFLOW  ·  ${fmt(fl.stats.nodes)} NODES`, 1)}<g opacity="0">${anim("opacity", T, closePts)}${close}${pill("UP CLOSE  ·  THE MAIN PATH", 1)}</g></g>`;
+  });
+  out.push(`<g clip-path="url(#flowclip)">${slides.join("\n")}</g><rect x="48.5" y="${top + 0.5}" width="${fw - 1}" height="${fh - 1}" rx="11.5" fill="none" stroke="${t.line}"/>`);
+  // the caption under the frame: what it is, what it does, what it is built from. Dips out and back in at each
+  // change, so two captions never overlap
   const cy = top + fh + 34;
-  out.push(SHOTS.map((sh, k) => {
+  out.push(FLOWS.map((fl, k) => {
     const a = k * P, b = k === N - 1 ? T - S : (k + 1) * P - S;
     const pts = k === 0 ? [[0, 1], [b, 1], [b + 0.3, 0], [T - 0.3, 0], [T, 1]] : [[0, 0], [a - 0.3, 0], [a, 1], [b, 1], [b + 0.3, 0]];
-    return `<g opacity="${k ? 0 : 1}">${anim("opacity", T, pts)}${text(48, cy, sh.kind, "m", `font-size="12" font-weight="700" letter-spacing="1.5" fill="${t.accentText}"`)}${text(48 + sh.kind.length * 8.6 + 16, cy, sh.name, "s", `font-size="15" fill="${t.fg}"`)}</g>`;
+    const how = wrap(fl.how, 104, 2);
+    const facts = [`${fmt(fl.stats.nodes)} nodes`, ...fl.stats.apps.slice(0, 6)].join("  ·  ");
+    return `<g opacity="${k ? 0 : 1}">${anim("opacity", T, pts)}${text(48, cy, fl.kind, "m", `font-size="12" font-weight="700" letter-spacing="1.5" fill="${t.accentText}"`)}${text(48 + fl.kind.length * 8.6 + 16, cy, fl.title, "s", `font-size="15" font-weight="600" fill="${t.fg}"`)}${how.map((l, i) => text(48, cy + 26 + i * 20, l, "s", `font-size="13" fill="${t.fg2}"`)).join("")}${text(48, cy + 26 + how.length * 20 + 6, facts, "m", `font-size="11" fill="${t.fg3}"`)}</g>`;
   }).join(""));
-  const dy = cy + 30;
-  out.push(SHOTS.map((_, k) => {
+  const dy = cy + 26 + 2 * 20 + 6 + 34;
+  out.push(FLOWS.map((_, k) => {
     const pts = k === 0 ? [[0, t.accent], [P - S / 2, t.fg3], [T - S / 2, t.accent]] : [[0, t.fg3], [k * P - S / 2, t.accent], [(k + 1) * P - S / 2, t.fg3]];
     return `<rect x="${48 + k * 16}" y="${dy - 8}" width="8" height="8" rx="4" fill="${k === 0 ? t.accent : t.fg3}">${anim("fill", T, pts, true)}</rect>`;
-  }).join("") + text(48 + N * 16 + 8, dy, "from the case studies on msa.cuneihive.com · click to open them", "m", `font-size="11" fill="${t.fg3}"`));
-  return svg(W, dy + 40, t, out.join("\n"), { title: "Inside the work: real n8n workflows in the editor and products I built", frame: true });
+  }).join("") + text(48 + N * 16 + 8, dy, "structure only: prompts, code and keys stay in my n8n  ·  click to explore", "m", `font-size="11" fill="${t.fg3}"`));
+  return svg(W, dy + 40, t, out.join("\n"), { title: "Inside the workflows: real n8n workflows drawn by n8n's own canvas, with light showing the order they run in", frame: true });
 }
 
 // ---------------------------------------------------------------- tiles: one small card per project or case study
@@ -1530,7 +1579,9 @@ async function main() {
   const b64 = async (p) => (await readFile(at(p))).toString("base64");
   FONT.I = `@font-face{font-family:I;src:url(data:font/woff2;base64,${await b64("scripts/fonts/inter.woff2")}) format("woff2");font-weight:100 900}`;
   for (const k of Object.keys(LOGO)) LOGO[k] = await b64(`scripts/logos/${k}.png`);
-  for (const sh of SHOTS) sh.b64 = await b64(`assets/shots/${sh.file}`);
+  // the workflow showcase: written by scripts/n8n-sync.mjs and n8n-capture.mjs, read here as they are
+  for (const fl of JSON.parse(await readFile(at("data/workflows/index.json"), "utf8")))
+    FLOWS.push({ ...fl, geo: JSON.parse(await readFile(at(`data/workflows/${fl.slug}.geo.json`), "utf8")), img: Object.fromEntries(await Promise.all(["all", "close"].map(async (v) => [v, { dark: await b64(`assets/flows/${fl.slug}-${v}-dark.jpg`), light: await b64(`assets/flows/${fl.slug}-${v}-light.jpg`) }]))) });
   FONT.M = `@font-face{font-family:M;src:url(data:font/woff2;base64,${await b64("scripts/fonts/jetbrains-mono.woff2")}) format("woff2");font-weight:400 800}`;
   const signed = await loadGuestbook();
   await writeFile(at("data/guestbook.json"), JSON.stringify(signed, null, 1) + "\n");
@@ -1578,7 +1629,7 @@ async function main() {
     if (asked?.length) files[`questions-${name}.svg`] = questions(t, asked);
     (work?.live || []).forEach((p, i) => { files[`work-${i + 1}-${name}.svg`] = caseTile(t, p); });
     files[`proj-head-${name}.svg`] = projectsHead(t);
-    files[`shots-${name}.svg`] = shots(t);
+    files[`flows-${name}.svg`] = flows(t, name);
     PROJECTS.forEach((p, i) => { files[`proj-${i + 1}-${name}.svg`] = projectTile(t, p); });
     if (work?.live?.length) card("work", carousel(t, work.live));
     files[`skyline-${name}.svg`] = skyline(t, stats);

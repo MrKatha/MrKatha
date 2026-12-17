@@ -1,0 +1,3024 @@
+{
+ "slug": "linkedin-growth-engine",
+ "kind": "SOCIAL AUTOMATION",
+ "title": "Autonomous LinkedIn growth engine",
+ "how": "Turns the news into posts with AI, asks me to approve them on Discord, publishes on a schedule, and likes and comments every 30 minutes, paced like a person.",
+ "case": "linkedin-automation-",
+ "stats": {
+  "nodes": 128,
+  "ai": 6,
+  "apps": [
+   "Telegram",
+   "Gemini",
+   "Discord",
+   "Google Sheets",
+   "Supabase",
+   "OpenAI",
+   "RSS"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Schedule (30m)",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    -1376,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Get LinkedIn Feed",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -944,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Extract Activity URNs",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -720,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n3",
+   "name": "Loop Over Posts",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -496,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Done",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    848,
+    800
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Compute Pacing",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -32,
+    1024
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Wait - Pre-Like",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    448,
+    896
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Like Post",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1104,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Classify Like",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1424,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n9",
+   "name": "Fresh Like?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1648,
+    1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n10",
+   "name": "Needs Retry?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1872,
+    1088
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Set Corrected URN",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2096,
+    1088
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Like Post (Retry)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2320,
+    1088
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Classify Retry",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2544,
+    1088
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Fresh Like (Retry)?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2864,
+    1072
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Build Context",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3088,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "Wait - Post-Like",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    3312,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n17",
+   "name": "Fetch Post Page",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3536,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Extract Description",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3760,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Generate Comment (Groq)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3984,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "Sanitize Comment",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4208,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "Wait - Pre-Comment",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    4432,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Post Comment",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    4656,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Cooldown Calc",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4880,
+    992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n24",
+   "name": "Wait - Between Posts",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    5104,
+    1072
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n25",
+   "name": "Manual Trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    1296,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "LinkedIn Me",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1600,
+    464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n27",
+   "name": "Code in JavaScript",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1168,
+    976
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n28",
+   "name": "Telegram Trigger",
+   "type": "n8n-nodes-base.telegramTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    160,
+    -48
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "Generate an image",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    1600,
+    -1664
+   ],
+   "parameters": {
+    "resource": "image"
+   }
+  },
+  {
+   "id": "n30",
+   "name": "If1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    480,
+    -1760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Create a post1",
+   "type": "n8n-nodes-base.linkedIn",
+   "typeVersion": 1,
+   "position": [
+    256,
+    -912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Discord",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -208,
+    -1664
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n33",
+   "name": "Respond to Webhook",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    272,
+    -2992
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n34",
+   "name": "If4",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -880,
+    -1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n35",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    48,
+    -2896
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n36",
+   "name": "Wait",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    944,
+    -2720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n37",
+   "name": "Code3",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    272,
+    -2800
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n38",
+   "name": "Send Posts For Approval",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    496,
+    -2800
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n39",
+   "name": "Loop Over Items2",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -656,
+    -1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n40",
+   "name": "Switch",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    256,
+    -1664
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {}
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n41",
+   "name": "Send a message2",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    2048,
+    -1760
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n42",
+   "name": "Get row(s) in sheet3",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    -1328,
+    528
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n43",
+   "name": "Discord2",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    -208,
+    32
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "get"
+   }
+  },
+  {
+   "id": "n44",
+   "name": "Loop Over Items3",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -656,
+    256
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n45",
+   "name": "Switch2",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    32,
+    16
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n46",
+   "name": "Update row in sheet3",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    -880,
+    288
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n47",
+   "name": "If",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -656,
+    -912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "s48",
+   "name": "Note 48",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -1552,
+    -3568
+   ],
+   "parameters": {
+    "content": "## Post Content Genertion",
+    "height": 1200,
+    "width": 2784
+   }
+  },
+  {
+   "id": "s49",
+   "name": "Note 49",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -1568,
+    -2464
+   ],
+   "parameters": {
+    "content": "## Approval Check",
+    "height": 1200,
+    "width": 3920,
+    "color": 3
+   }
+  },
+  {
+   "id": "s50",
+   "name": "Note 50",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -1488,
+    -128
+   ],
+   "parameters": {
+    "content": "## Video Approval Check",
+    "height": 800,
+    "width": 1984,
+    "color": 5
+   }
+  },
+  {
+   "id": "s51",
+   "name": "Note 51",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -1856,
+    -1312
+   ],
+   "parameters": {
+    "content": "## Posting on time",
+    "height": 1200,
+    "width": 3168,
+    "color": 6
+   }
+  },
+  {
+   "id": "n52",
+   "name": "Approval Check",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -1424
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n53",
+   "name": "Approval Video Check",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n54",
+   "name": "Setting",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    704,
+    -1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n55",
+   "name": "Convert to File",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    1600,
+    -1856
+   ],
+   "parameters": {
+    "operation": "toBinary"
+   }
+  },
+  {
+   "id": "n56",
+   "name": "Vertex AI-VEO3",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    928,
+    -1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n57",
+   "name": "Vertex AI-fetch",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1376,
+    -1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n58",
+   "name": "Wait1",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1152,
+    -1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n59",
+   "name": "If3",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    32,
+    -1664
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n60",
+   "name": "Wait3",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    -432,
+    32
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n61",
+   "name": "HTTP Request",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    928,
+    -912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n62",
+   "name": "Media id check",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -880,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n63",
+   "name": "Send a message",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    704,
+    -912
+   ],
+   "parameters": {
+    "resource": "message"
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n64",
+   "name": "HTTP Request1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    928,
+    -1104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n65",
+   "name": "HTTP Request2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    928,
+    -720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n66",
+   "name": "Parse comment",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -880,
+    -912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n67",
+   "name": "Merge1",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    1152,
+    -928
+   ],
+   "parameters": {
+    "numberInputs": 3
+   }
+  },
+  {
+   "id": "n68",
+   "name": "Edit Image",
+   "type": "n8n-nodes-base.editImage",
+   "typeVersion": 1,
+   "position": [
+    32,
+    -912
+   ],
+   "parameters": {
+    "operation": "composite"
+   }
+  },
+  {
+   "id": "n69",
+   "name": "Monday1",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -1200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n70",
+   "name": "Wednesday1",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -1008
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n71",
+   "name": "Friday1",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    752
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n72",
+   "name": "Create a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    720,
+    -2800
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n73",
+   "name": "Get many rows",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    -1104,
+    -1424
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n74",
+   "name": "Update a row",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    480,
+    -1568
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n75",
+   "name": "Save image supabucket",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1824,
+    -1760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n76",
+   "name": "Update a row1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    2272,
+    -1584
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n77",
+   "name": "Edit Fields",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    -432,
+    -1856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n78",
+   "name": "Get many rows1",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    -1104,
+    96
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n79",
+   "name": "Edit Fields1",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    -432,
+    -176
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n80",
+   "name": "Update a row2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    256,
+    112
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n81",
+   "name": "Update a row3",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    256,
+    304
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n82",
+   "name": "HTTP Request9",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -432,
+    -1008
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n83",
+   "name": "HTTP Request10",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -432,
+    -816
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n84",
+   "name": "Merge3",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    -208,
+    -912
+   ],
+   "parameters": {
+    "mode": "combine"
+   }
+  },
+  {
+   "id": "n85",
+   "name": "Get many rows2",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    -1104,
+    -912
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  },
+  {
+   "id": "n86",
+   "name": "Update a row4",
+   "type": "n8n-nodes-base.supabase",
+   "typeVersion": 1,
+   "position": [
+    480,
+    -912
+   ],
+   "parameters": {
+    "operation": "update"
+   }
+  },
+  {
+   "id": "n87",
+   "name": "AI Agent3",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 2.2,
+   "position": [
+    -400,
+    -2896
+   ],
+   "parameters": {
+    "hasOutputParser": true,
+    "needsFallback": true
+   },
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n88",
+   "name": "Structured Output Parser1",
+   "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+   "typeVersion": 1.3,
+   "position": [
+    -176,
+    -2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n89",
+   "name": "Google Gemini Chat Model1",
+   "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    -432,
+    -2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n90",
+   "name": "OpenAI Chat Model2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -304,
+    -2672
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n91",
+   "name": "Merge7",
+   "type": "n8n-nodes-base.merge",
+   "typeVersion": 3.2,
+   "position": [
+    -880,
+    -3088
+   ],
+   "parameters": {
+    "numberInputs": 6
+   }
+  },
+  {
+   "id": "n92",
+   "name": "RSS Read1",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -3296
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n93",
+   "name": "RSS Read19",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -2720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n94",
+   "name": "RSS Read20",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -3104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n95",
+   "name": "RSS Read21",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -2528
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n96",
+   "name": "RSS Read22",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -3488
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n97",
+   "name": "RSS Read23",
+   "type": "n8n-nodes-base.rssFeedRead",
+   "typeVersion": 1.2,
+   "position": [
+    -1104,
+    -2912
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n98",
+   "name": "Filter2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -656,
+    -3024
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n99",
+   "name": "Schedule Trigger2",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -3120
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n100",
+   "name": "Monday",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -3168,
+    1888
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n101",
+   "name": "Tuesday",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -3168,
+    2080
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n102",
+   "name": "Wednesday",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -3168,
+    2464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n103",
+   "name": "Thursday",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -3168,
+    2656
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n104",
+   "name": "Friday",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -3168,
+    2848
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n105",
+   "name": "Code in JavaScript2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1792,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n106",
+   "name": "Send Comment",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -432,
+    2240
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n107",
+   "name": "Send Like",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -1264,
+    2432
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n108",
+   "name": "Get Feed Updates",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -2464,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n109",
+   "name": "Parse the Feed",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -2240,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n110",
+   "name": "generate coment",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    -1040,
+    2304
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n111",
+   "name": "Send Like1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -320,
+    2496
+   ],
+   "parameters": {},
+   "onError": "continueErrorOutput"
+  },
+  {
+   "id": "n112",
+   "name": "Wait4",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    -656,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n113",
+   "name": "Wait5",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    -160,
+    2288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n114",
+   "name": "comments update",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    80,
+    2272
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n115",
+   "name": "generate coment1",
+   "type": "@n8n/n8n-nodes-langchain.googleGemini",
+   "typeVersion": 1,
+   "position": [
+    -96,
+    2624
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n116",
+   "name": "Send Comment1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    480,
+    2624
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n117",
+   "name": "Wait6",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    256,
+    2624
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n118",
+   "name": "Send a message1",
+   "type": "n8n-nodes-base.discord",
+   "typeVersion": 2,
+   "position": [
+    704,
+    2624
+   ],
+   "parameters": {
+    "resource": "message"
+   }
+  },
+  {
+   "id": "n119",
+   "name": "If2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -768,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n120",
+   "name": "Wait7",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    928,
+    2736
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n121",
+   "name": "HTTP Request20",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -2016,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n122",
+   "name": "Edit Fields2",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    -1040,
+    2416
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n123",
+   "name": "Code in JavaScript4",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -592,
+    2464
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n124",
+   "name": "RSS Feed Trigger2",
+   "type": "n8n-nodes-base.rssFeedReadTrigger",
+   "typeVersion": 1,
+   "position": [
+    -880,
+    -2768
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n125",
+   "name": "If9",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    -656,
+    -2768
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n126",
+   "name": "Schedule Trigger",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    -3168,
+    2272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n127",
+   "name": "Sat",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -624
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n128",
+   "name": "Thurs",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1328,
+    -816
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n129",
+   "name": "Wait8",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    -432,
+    -1664
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n130",
+   "name": "Loop Over Posts1",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    -1568,
+    2384
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n131",
+   "name": "Set",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.5,
+   "position": [
+    -2384,
+    2144
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Schedule (30m)": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get LinkedIn Feed": {
+   "main": [
+    [
+     {
+      "node": "Extract Activity URNs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Activity URNs": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Posts": {
+   "main": [
+    [
+     {
+      "node": "Done",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Compute Pacing",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compute Pacing": {
+   "main": [
+    [
+     {
+      "node": "Wait - Pre-Like",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - Pre-Like": {
+   "main": [
+    [
+     {
+      "node": "Like Post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Like Post": {
+   "main": [
+    [
+     {
+      "node": "Classify Like",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify Like": {
+   "main": [
+    [
+     {
+      "node": "Fresh Like?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fresh Like?": {
+   "main": [
+    [
+     {
+      "node": "Build Context",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Needs Retry?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Needs Retry?": {
+   "main": [
+    [
+     {
+      "node": "Set Corrected URN",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Set Corrected URN": {
+   "main": [
+    [
+     {
+      "node": "Like Post (Retry)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Like Post (Retry)": {
+   "main": [
+    [
+     {
+      "node": "Classify Retry",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify Retry": {
+   "main": [
+    [
+     {
+      "node": "Fresh Like (Retry)?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fresh Like (Retry)?": {
+   "main": [
+    [
+     {
+      "node": "Build Context",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Context": {
+   "main": [
+    [
+     {
+      "node": "Wait - Post-Like",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - Post-Like": {
+   "main": [
+    [
+     {
+      "node": "Fetch Post Page",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch Post Page": {
+   "main": [
+    [
+     {
+      "node": "Extract Description",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extract Description": {
+   "main": [
+    [
+     {
+      "node": "Generate Comment (Groq)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate Comment (Groq)": {
+   "main": [
+    [
+     {
+      "node": "Sanitize Comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sanitize Comment": {
+   "main": [
+    [
+     {
+      "node": "Wait - Pre-Comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - Pre-Comment": {
+   "main": [
+    [
+     {
+      "node": "Post Comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Comment": {
+   "main": [
+    [
+     {
+      "node": "Cooldown Calc",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cooldown Calc": {
+   "main": [
+    [
+     {
+      "node": "Wait - Between Posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait - Between Posts": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Manual Trigger": {
+   "main": [
+    [
+     {
+      "node": "LinkedIn Me",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript": {
+   "main": [
+    [
+     {
+      "node": "Get LinkedIn Feed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Generate an image": {
+   "main": [
+    [
+     {
+      "node": "Save image supabucket",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If1": {
+   "main": [
+    [
+     {
+      "node": "Setting",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Generate an image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create a post1": {
+   "main": [
+    [
+     {
+      "node": "Update a row4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Discord": {
+   "main": [
+    [
+     {
+      "node": "If3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If4": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [
+     {
+      "node": "Respond to Webhook",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Code3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code3": {
+   "main": [
+    [
+     {
+      "node": "Send Posts For Approval",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Posts For Approval": {
+   "main": [
+    [
+     {
+      "node": "Create a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items2": {
+   "main": [
+    [
+     {
+      "node": "Edit Fields",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Wait8",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch": {
+   "main": [
+    [
+     {
+      "node": "If1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Update a row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send a message2": {
+   "main": [
+    [
+     {
+      "node": "Update a row1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items3": {
+   "main": [
+    [
+     {
+      "node": "Edit Fields1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Wait3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Discord2": {
+   "main": [
+    [
+     {
+      "node": "Switch2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch2": {
+   "main": [
+    [
+     {
+      "node": "Update a row2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Update a row3",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update row in sheet3": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If": {
+   "main": [
+    [],
+    [
+     {
+      "node": "HTTP Request9",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "HTTP Request10",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approval Check": {
+   "main": [
+    [
+     {
+      "node": "Get many rows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approval Video Check": {
+   "main": [
+    [
+     {
+      "node": "Get many rows1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Setting": {
+   "main": [
+    [
+     {
+      "node": "Vertex AI-VEO3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Convert to File": {
+   "main": [
+    [
+     {
+      "node": "Save image supabucket",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Vertex AI-VEO3": {
+   "main": [
+    [
+     {
+      "node": "Wait1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Vertex AI-fetch": {
+   "main": [
+    [
+     {
+      "node": "Convert to File",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait1": {
+   "main": [
+    [
+     {
+      "node": "Vertex AI-fetch",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If3": {
+   "main": [
+    [
+     {
+      "node": "Switch",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait3": {
+   "main": [
+    [
+     {
+      "node": "Discord2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Media id check": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send a message": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "HTTP Request1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "HTTP Request2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse comment": {
+   "main": [
+    [
+     {
+      "node": "If",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request1": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "HTTP Request2": {
+   "main": [
+    [
+     {
+      "node": "Merge1",
+      "type": "main",
+      "index": 2
+     }
+    ]
+   ]
+  },
+  "Edit Image": {
+   "main": [
+    [
+     {
+      "node": "Create a post1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Monday1": {
+   "main": [
+    [
+     {
+      "node": "Get many rows2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wednesday1": {
+   "main": [
+    [
+     {
+      "node": "Get many rows2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create a row": {
+   "main": [
+    [
+     {
+      "node": "Wait",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows": {
+   "main": [
+    [
+     {
+      "node": "If4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save image supabucket": {
+   "main": [
+    [
+     {
+      "node": "Send a message2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row1": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows1": {
+   "main": [
+    [
+     {
+      "node": "Media id check",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row3": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request10": {
+   "main": [
+    [
+     {
+      "node": "Merge3",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "HTTP Request9": {
+   "main": [
+    [
+     {
+      "node": "Merge3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge3": {
+   "main": [
+    [
+     {
+      "node": "Edit Image",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows2": {
+   "main": [
+    [
+     {
+      "node": "Parse comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update a row4": {
+   "main": [
+    [
+     {
+      "node": "Send a message",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Structured Output Parser1": {
+   "ai_outputParser": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_outputParser",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Gemini Chat Model1": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Chat Model2": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_languageModel",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "Merge7": {
+   "main": [
+    [
+     {
+      "node": "Filter2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "RSS Read1": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 1
+     }
+    ]
+   ]
+  },
+  "RSS Read19": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 4
+     }
+    ]
+   ]
+  },
+  "RSS Read20": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 2
+     }
+    ]
+   ]
+  },
+  "RSS Read21": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 5
+     }
+    ]
+   ]
+  },
+  "RSS Read22": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "RSS Read23": {
+   "main": [
+    [
+     {
+      "node": "Merge7",
+      "type": "main",
+      "index": 3
+     }
+    ]
+   ]
+  },
+  "Filter2": {
+   "main": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger2": {
+   "main": [
+    [
+     {
+      "node": "RSS Read22",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "RSS Read1",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "RSS Read20",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "RSS Read23",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "RSS Read19",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "RSS Read21",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent3": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Monday": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tuesday": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wednesday": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Thursday": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Friday": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Comment": {
+   "main": [
+    [
+     {
+      "node": "Wait5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Like": {
+   "main": [
+    [
+     {
+      "node": "generate coment",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Edit Fields2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Feed Updates": {
+   "main": [
+    [
+     {
+      "node": "Parse the Feed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse the Feed": {
+   "main": [
+    [
+     {
+      "node": "HTTP Request20",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "generate coment": {
+   "main": [
+    [
+     {
+      "node": "Wait4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Like1": {
+   "main": [
+    [
+     {
+      "node": "generate coment1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Posts1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait4": {
+   "main": [
+    [
+     {
+      "node": "Send Comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait5": {
+   "main": [
+    [
+     {
+      "node": "comments update",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "comments update": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "generate coment1": {
+   "main": [
+    [
+     {
+      "node": "Wait6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Comment1": {
+   "main": [
+    [
+     {
+      "node": "Send a message1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait6": {
+   "main": [
+    [
+     {
+      "node": "Send Comment1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send a message1": {
+   "main": [
+    [
+     {
+      "node": "Wait7",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If2": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Code in JavaScript4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait7": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Posts1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP Request20": {
+   "main": [
+    [
+     {
+      "node": "Code in JavaScript2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Fields2": {
+   "main": [
+    [
+     {
+      "node": "If2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code in JavaScript4": {
+   "main": [
+    [
+     {
+      "node": "Send Like1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "RSS Feed Trigger2": {
+   "main": [
+    [
+     {
+      "node": "If9",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "If9": {
+   "main": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Schedule Trigger": {
+   "main": [
+    [
+     {
+      "node": "Set",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sat": {
+   "main": [
+    [
+     {
+      "node": "Get many rows2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Thurs": {
+   "main": [
+    [
+     {
+      "node": "Get many rows2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait8": {
+   "main": [
+    [
+     {
+      "node": "Discord",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Posts1": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Send Like",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Set": {
+   "main": [
+    [
+     {
+      "node": "Get Feed Updates",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

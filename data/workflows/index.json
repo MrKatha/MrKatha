@@ -1,0 +1,68 @@
+[
+ {
+  "slug": "linkedin-growth-engine",
+  "kind": "SOCIAL AUTOMATION",
+  "title": "Autonomous LinkedIn growth engine",
+  "how": "Turns the news into posts with AI, asks me to approve them on Discord, publishes on a schedule, and likes and comments every 30 minutes, paced like a person.",
+  "case": "linkedin-automation-",
+  "stats": {
+   "nodes": 128,
+   "ai": 6,
+   "apps": [
+    "Telegram",
+    "Gemini",
+    "Discord",
+    "Google Sheets",
+    "Supabase",
+    "OpenAI",
+    "RSS"
+   ]
+  }
+ },
+ {
+  "slug": "outbound-ai-calling",
+  "kind": "VOICE AI",
+  "title": "High-volume outbound AI calling",
+  "how": "Spreads calls across several voice AI accounts, waits for each call to end, has AI read the summary, and logs every outcome.",
+  "case": "compliant-high-volume-outbound-ai-calling-architecture",
+  "stats": {
+   "nodes": 315,
+   "ai": 11,
+   "apps": [
+    "Supabase",
+    "OpenAI"
+   ]
+  }
+ },
+ {
+  "slug": "whatsapp-assistant",
+  "kind": "AI ASSISTANT",
+  "title": "WhatsApp AI assistant",
+  "how": "Answers WhatsApp messages with an AI agent that has memory, contact search and a document knowledge base, books meetings and sends the reminders.",
+  "case": null,
+  "stats": {
+   "nodes": 84,
+   "ai": 7,
+   "apps": [
+    "Postgres",
+    "OpenAI",
+    "Pinecone"
+   ]
+  }
+ },
+ {
+  "slug": "crypto-intelligence",
+  "kind": "MULTI-AGENT AI",
+  "title": "Crypto market intelligence",
+  "how": "Ten specialist AI agents each read one market or news source, then one agent weighs what matters and posts the briefing to Discord.",
+  "case": "immutable-crypto-knowledge-topic-generator",
+  "stats": {
+   "nodes": 42,
+   "ai": 22,
+   "apps": [
+    "Gemini",
+    "Discord"
+   ]
+  }
+ }
+]

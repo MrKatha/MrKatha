@@ -1,0 +1,1815 @@
+{
+ "slug": "whatsapp-assistant",
+ "kind": "AI ASSISTANT",
+ "title": "WhatsApp AI assistant",
+ "how": "Answers WhatsApp messages with an AI agent that has memory, contact search and a document knowledge base, books meetings and sends the reminders.",
+ "case": null,
+ "stats": {
+  "nodes": 84,
+  "ai": 7,
+  "apps": [
+   "Postgres",
+   "OpenAI",
+   "Pinecone"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n0",
+   "name": "Execute Workflow Trigger",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1,
+   "position": [
+    -1120,
+    3760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n1",
+   "name": "Validate Input",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -1120,
+    4176
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n2",
+   "name": "Search Database",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    -672,
+    4272
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n3",
+   "name": "Format Success Response",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -448,
+    4272
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n4",
+   "name": "Format Error Response",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -672,
+    4080
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n5",
+   "name": "Is Valid?2",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    -896,
+    4176
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n6",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    -1120,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n7",
+   "name": "Respond Skipped",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    896,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n8",
+   "name": "Log Message to DB",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    896,
+    288
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n9",
+   "name": "Check for Pending Meeting",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    1120,
+    288
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n10",
+   "name": "Has Pending Meeting?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1568,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n11",
+   "name": "Handle Meeting Response",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    2608,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n12",
+   "name": "Respond Meeting Handled",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    3408,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n13",
+   "name": "Prepare AI Context",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1792,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n14",
+   "name": "Process Meeting Result",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1344,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n15",
+   "name": "Code",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1792,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n16",
+   "name": "AI Agent2",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 1.7,
+   "position": [
+    -816,
+    2224
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   },
+   "disabled": true
+  },
+  {
+   "id": "n17",
+   "name": "Tool: Send Message2",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -864,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n18",
+   "name": "Tool: Search Contacts2",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -736,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n19",
+   "name": "Tool: Store Context2",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -608,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n20",
+   "name": "OpenAI GPT-4o-mini2",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1,
+   "position": [
+    -1120,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n21",
+   "name": "schedule meeting",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -480,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n22",
+   "name": "Format AI Response1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3408,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n23",
+   "name": "Send Response via WhatsApp1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -1120,
+    1776
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n24",
+   "name": "Update Message Log1",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    3856,
+    496
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n25",
+   "name": "Respond Success1",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    4080,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n26",
+   "name": "Every 5 Minutes",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    -1120,
+    2960
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n27",
+   "name": "Find Upcoming Meetings",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    -896,
+    2960
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n28",
+   "name": "Any Meetings to Remind?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    -672,
+    2960
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n29",
+   "name": "No Meetings - Exit",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -448,
+    2864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n30",
+   "name": "Format Reminder Messages",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -448,
+    3056
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n31",
+   "name": "Has Scheduler Phone?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    -224,
+    3056
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n32",
+   "name": "Send Reminder to Scheduler",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    0,
+    3056
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n33",
+   "name": "Skip Scheduler Notification",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    0,
+    3344
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n34",
+   "name": "Send Reminder to Contact",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    224,
+    3296
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n35",
+   "name": "Mark Reminder as Sent",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    448,
+    3200
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n36",
+   "name": "Return Success",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    672,
+    3200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n37",
+   "name": "Pinecone Vector Store",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    -352,
+    2448
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n38",
+   "name": "Embeddings OpenAI2",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -272,
+    2656
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n39",
+   "name": "Simple Memory",
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    -992,
+    2448
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n40",
+   "name": "Respond Unauthorized1",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    448,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n41",
+   "name": "Parse & Validate Message2",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    448,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n42",
+   "name": "Is Valid Message?1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    672,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n43",
+   "name": "Is Authorized Agent?1",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    224,
+    96
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n44",
+   "name": "Format Text1",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n45",
+   "name": "Switch2",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -672,
+    96
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n46",
+   "name": "Download Audio2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -448,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n47",
+   "name": "OpenAI Whisper2",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1.3,
+   "position": [
+    -224,
+    192
+   ],
+   "parameters": {
+    "resource": "audio",
+    "operation": "transcribe"
+   }
+  },
+  {
+   "id": "n48",
+   "name": "Format Transcription2",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    0,
+    192
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n49",
+   "name": "Switch",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    -896,
+    192
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "n50",
+   "name": "No Operation, do nothing",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    -672,
+    288
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n51",
+   "name": "Send Response via WhatsApp2",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    -1120,
+    2000
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n52",
+   "name": "Send Response via WhatsApp",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3632,
+    496
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n53",
+   "name": "Send Response via WhatsApp4",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    0,
+    2864
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n54",
+   "name": "Send Response via WhatsApp6",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    224,
+    3104
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n55",
+   "name": "AI Agent",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 1.7,
+   "position": [
+    -816,
+    1136
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   }
+  },
+  {
+   "id": "n56",
+   "name": "Tool: Send Message",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -864,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n57",
+   "name": "Tool: Search Contacts",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -736,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n58",
+   "name": "Tool: Store Context",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -608,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n59",
+   "name": "OpenAI GPT-4o-mini",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1,
+   "position": [
+    -1120,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n60",
+   "name": "schedule meeting1",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -480,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n61",
+   "name": "Pinecone Vector Store1",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    -352,
+    1360
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n62",
+   "name": "Embeddings OpenAI",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    -272,
+    1568
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n63",
+   "name": "Simple Memory1",
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    -992,
+    1360
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n64",
+   "name": "Tool: Search Contacts1",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    -1120,
+    928
+   ],
+   "parameters": {},
+   "disabled": true
+  },
+  {
+   "id": "n65",
+   "name": "Tool: Manage Contact (Code)",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    2272,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n66",
+   "name": "AI Agent3",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 1.7,
+   "position": [
+    2464,
+    496
+   ],
+   "parameters": {
+    "hasOutputParser": true
+   }
+  },
+  {
+   "id": "n67",
+   "name": "Tool: Send Message3",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    2400,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n68",
+   "name": "Tool: Store Context3",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    2528,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n69",
+   "name": "OpenAI GPT-4o-mini3",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+   "typeVersion": 1,
+   "position": [
+    2016,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n70",
+   "name": "schedule meeting3",
+   "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+   "typeVersion": 1.1,
+   "position": [
+    2656,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n71",
+   "name": "Pinecone Vector Store3",
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+   "typeVersion": 1.3,
+   "position": [
+    2784,
+    720
+   ],
+   "parameters": {
+    "mode": "retrieve-as-tool"
+   }
+  },
+  {
+   "id": "n72",
+   "name": "Embeddings OpenAI3",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+   "typeVersion": 1.2,
+   "position": [
+    2864,
+    928
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n73",
+   "name": "Simple Memory3",
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    2144,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n74",
+   "name": "Code Tool: Contact Validator",
+   "type": "@n8n/n8n-nodes-langchain.toolCode",
+   "typeVersion": 1.3,
+   "position": [
+    3072,
+    720
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n75",
+   "name": "Is Valid?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    -672,
+    3760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n76",
+   "name": "Check Intent",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 1,
+   "position": [
+    -448,
+    3664
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n77",
+   "name": "Insert Contact",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    -224,
+    3760
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n78",
+   "name": "Format Search Response",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    0,
+    3568
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n79",
+   "name": "Format Insert Response",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    0,
+    3760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n80",
+   "name": "Validate Input1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -896,
+    3760
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n81",
+   "name": "Search Database1",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "position": [
+    -224,
+    3568
+   ],
+   "parameters": {
+    "operation": "executeQuery"
+   }
+  },
+  {
+   "id": "n82",
+   "name": "Format Error Response1",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -448,
+    3856
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n83",
+   "name": "Get many rows in Supabase",
+   "type": "n8n-nodes-base.supabaseTool",
+   "typeVersion": 1,
+   "position": [
+    3200,
+    720
+   ],
+   "parameters": {
+    "operation": "getAll"
+   }
+  }
+ ],
+ "connections": {
+  "Execute Workflow Trigger": {
+   "main": [
+    [
+     {
+      "node": "Validate Input1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validate Input": {
+   "main": [
+    [
+     {
+      "node": "Is Valid?2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Search Database": {
+   "main": [
+    [
+     {
+      "node": "Format Success Response",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Valid?2": {
+   "main": [
+    [
+     {
+      "node": "Search Database",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Format Error Response",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Switch",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Log Message to DB": {
+   "main": [
+    [
+     {
+      "node": "Check for Pending Meeting",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check for Pending Meeting": {
+   "main": [
+    [
+     {
+      "node": "Process Meeting Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Has Pending Meeting?": {
+   "main": [
+    [
+     {
+      "node": "Code",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Prepare AI Context",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Handle Meeting Response": {
+   "main": [
+    [
+     {
+      "node": "Respond Meeting Handled",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare AI Context": {
+   "main": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Process Meeting Result": {
+   "main": [
+    [
+     {
+      "node": "Has Pending Meeting?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code": {
+   "main": [
+    [
+     {
+      "node": "Handle Meeting Response",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Send Message2": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Search Contacts2": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Store Context2": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI GPT-4o-mini2": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "schedule meeting": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format AI Response1": {
+   "main": [
+    [
+     {
+      "node": "Send Response via WhatsApp",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update Message Log1": {
+   "main": [
+    [
+     {
+      "node": "Respond Success1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Every 5 Minutes": {
+   "main": [
+    [
+     {
+      "node": "Find Upcoming Meetings",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Find Upcoming Meetings": {
+   "main": [
+    [
+     {
+      "node": "Any Meetings to Remind?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Any Meetings to Remind?": {
+   "main": [
+    [
+     {
+      "node": "Format Reminder Messages",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "No Meetings - Exit",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format Reminder Messages": {
+   "main": [
+    [
+     {
+      "node": "Has Scheduler Phone?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Has Scheduler Phone?": {
+   "main": [
+    [
+     {
+      "node": "Send Reminder to Scheduler",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send Response via WhatsApp4",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Skip Scheduler Notification",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Reminder to Scheduler": {
+   "main": [
+    [
+     {
+      "node": "Send Reminder to Contact",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Skip Scheduler Notification": {
+   "main": [
+    [
+     {
+      "node": "Send Reminder to Contact",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Send Response via WhatsApp6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Reminder to Contact": {
+   "main": [
+    [
+     {
+      "node": "Mark Reminder as Sent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark Reminder as Sent": {
+   "main": [
+    [
+     {
+      "node": "Return Success",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embeddings OpenAI2": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent2",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse & Validate Message2": {
+   "main": [
+    [
+     {
+      "node": "Is Valid Message?1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Authorized Agent?1": {
+   "main": [
+    [
+     {
+      "node": "Parse & Validate Message2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Respond Unauthorized1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format Text1": {
+   "main": [
+    [
+     {
+      "node": "Is Authorized Agent?1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch2": {
+   "main": [
+    [
+     {
+      "node": "Format Text1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Download Audio2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download Audio2": {
+   "main": [
+    [
+     {
+      "node": "OpenAI Whisper2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI Whisper2": {
+   "main": [
+    [
+     {
+      "node": "Format Transcription2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format Transcription2": {
+   "main": [
+    [
+     {
+      "node": "Is Authorized Agent?1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Valid Message?1": {
+   "main": [
+    [
+     {
+      "node": "Log Message to DB",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Respond Skipped",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Switch": {
+   "main": [
+    [
+     {
+      "node": "Switch2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "No Operation, do nothing",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Response via WhatsApp": {
+   "main": [
+    [
+     {
+      "node": "Update Message Log1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Response via WhatsApp4": {
+   "main": [
+    [
+     {
+      "node": "Send Response via WhatsApp6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send Response via WhatsApp6": {
+   "main": [
+    [
+     {
+      "node": "Mark Reminder as Sent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Send Message": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Search Contacts": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Store Context": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI GPT-4o-mini": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "schedule meeting1": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store1": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embeddings OpenAI": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store1",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory1": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Manage Contact (Code)": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Send Message3": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tool: Store Context3": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI GPT-4o-mini3": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "schedule meeting3": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pinecone Vector Store3": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embeddings OpenAI3": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Pinecone Vector Store3",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Simple Memory3": {
+   "ai_memory": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code Tool: Contact Validator": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI Agent3": {
+   "main": [
+    [
+     {
+      "node": "Format AI Response1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Valid?": {
+   "main": [
+    [
+     {
+      "node": "Check Intent",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Format Error Response1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Intent": {
+   "main": [
+    [
+     {
+      "node": "Search Database1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Insert Contact",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Insert Contact": {
+   "main": [
+    [
+     {
+      "node": "Format Insert Response",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validate Input1": {
+   "main": [
+    [
+     {
+      "node": "Is Valid?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Search Database1": {
+   "main": [
+    [
+     {
+      "node": "Format Search Response",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get many rows in Supabase": {
+   "ai_tool": [
+    [
+     {
+      "node": "AI Agent3",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}
