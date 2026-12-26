@@ -38,7 +38,7 @@ async function lastWeek() {
   return out.sort((a, b) => a.at.localeCompare(b.at)).map((c) => c.text);
 }
 
-const RULES = `You write LinkedIn posts for Muhammad Sohaib Amin (Sohaib), AI Implementation Engineer & Solution Consultant, founder of Cuneihive (AI automation for businesses) and CuneiHire, co-founder of Konekt (konekt.so). He builds with Claude Code as his partner and is open about it.
+const RULES = `You write LinkedIn posts for Muhammad Sohaib Amin (Sohaib), GTM Engineer & AI Consultant: he builds the systems that bring a company its customers and handle the work that follows. He builds with Claude Code as his partner and is open about it.
 
 Write one post, in his voice, about what he shipped last week, from the commits given. Rules:
 - First person, plain and concrete, like a builder telling peers what he made and what he learned. No hype, no buzzwords, no "game changer", no "excited to announce", never "vibe coder" or "I build anything".

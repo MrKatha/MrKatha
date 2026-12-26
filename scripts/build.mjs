@@ -36,12 +36,13 @@ const EASE_IN = "0 0 0.2 1"; // entering curve
 const PROFILE = {
   name: ["Muhammad", "Sohaib Amin"],
   handle: "MR. KATHA",
-  role: ["AI Implementation Engineer", "& Solution Consultant"],
+  role: ["GTM Engineer", "& AI Consultant"],
   phrases: [
     "{N} AI systems running in production",
     "voice agents that answer, qualify, book",
+    "outbound that writes 500+ emails a week",
+    "every lead and call synced to the CRM",
     "open to remote roles, flexible hours",
-    "shipping every day with Claude Code",
   ],
   web: "msa.cuneihive.com",
 };
@@ -276,7 +277,7 @@ ${phrases.join("\n")}
     net.push(`<g class="e" ${delay(200 + i * 50)}><rect x="${n.x - 36}" y="${n.y - 16}" width="72" height="32" rx="8" fill="${t.surface}" stroke="${t.line}"/>${text(n.x, n.y + 5, n.label, "s", `font-size="13" font-weight="600" text-anchor="middle" fill="${t.fg}"`)}</g>`);
   });
   body.push(`<g class="f" ${delay(150)}>${net.join("\n")}</g>`);
-  return svg(W, H, t, body.join("\n"), { title: "Muhammad Sohaib Amin (Mr. Katha), AI Implementation Engineer and Solution Consultant" });
+  return svg(W, H, t, body.join("\n"), { title: "Muhammad Sohaib Amin (Mr. Katha), GTM Engineer and AI Consultant" });
 }
 
 // ---------------------------------------------------------------- 2. link buttons
@@ -306,20 +307,23 @@ function neofetch(t, s, shapes, now = "", live = 0) {
   const rule = (label) => lines.push({ rule: label });
   const langs = (s.languages || []).map((l) => `${l.name === "JavaScript" ? "JS" : l.name} ${l.pct}%`).join(" · ");
   lines.push({ title: true });
-  kv("Role", "AI Implementation Engineer");
-  kv("", "Solution Consultant");
+  kv("Role", "GTM Engineer & AI Consultant");
+  kv("At", "Call 24/7");
+  kv("Before", "Duha Nashrah AI · Devdabs Limited");
   kv("Status", "Open to remote roles");
   kv("Hours", "Flexible · US time zones fine");
   if (live) kv("Shipped", `${live} AI systems in production`);
-  kv("Also building", "Konekt · Cuneihive · CuneiHire");
-  if (now) kv("Now", now);
+  if (now) kv("Building", now);
+  kv("Co-founder", "Konekt");
   kv("Location", "Islamabad, Pakistan · remote");
   kv("Uptime", uptime(s.createdAt));
   kv("IDE", "Claude Code");
   if (langs) kv("Languages", langs);
-  kv("Stack", "Next.js · FastAPI · Supabase");
+  kv("AI", "Claude · GPT · Gemini");
+  kv("Stack", "Next.js · Python · Supabase");
   kv("Automation", "n8n · webhooks · REST APIs");
-  kv("Voice AI", "Vapi · Twilio · Deepgram");
+  kv("Voice AI", "Vapi · Retell · Twilio");
+  kv("Adding", "Clay (enrichment, outbound)");
   rule("Contact");
   kv("Web", PROFILE.web);
   kv("LinkedIn", "in/mrkatha");
@@ -341,7 +345,7 @@ function neofetch(t, s, shapes, now = "", live = 0) {
   // portrait
   const ah = rows.length * 12, ay = top - 12 + Math.max(0, (lines.length * lh - ah) / 2);
   out.push(`<defs><linearGradient id="pg" x1="0" y1="${ay}" x2="0" y2="${ay + ah}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.accent}"/><stop offset=".4" stop-color="${t.fg}"/><stop offset="1" stop-color="${t.fg2}"/></linearGradient></defs>`);
-  // the portrait, then my logo and my ventures' logos, each rendered the way a diffusion model makes an image: pure noise,
+  // the portrait, then my logo and Konekt's, each rendered the way a diffusion model makes an image: pure noise,
   // a little less each step, until only the shape is left (x_t = sqrt(a) * shape + sqrt(1 - a) * noise, a from 0 to 1).
   // A shape holds, dissolves back into the same noise, and the next one renders out of it. The noise is seeded, so
   // every build draws the same frames.
@@ -421,7 +425,7 @@ function neofetch(t, s, shapes, now = "", live = 0) {
   });
   const upd = new Date(s.updated || Date.now()).toISOString().slice(0, 10);
   out.push(text(W - 32, H - 24, `updated ${upd} · refreshed every 4 hours by GitHub Actions`, "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
-  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card where my ASCII portrait, then my logo and the Konekt, Cuneihive and CuneiHire logos, render out of noise like a diffusion model: role, ventures, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
+  return svg(W, H, t, out.join("\n"), { title: "Neofetch-style card where my ASCII portrait, then my logo and the Konekt logo, render out of noise like a diffusion model: role, experience, what I am building, stack and live GitHub stats", fonts: "M", frame: true });
 }
 
 // ---------------------------------------------------------------- 4. isometric skyline
@@ -699,7 +703,7 @@ ${[0, ...arrivals[i]].map((s, k, all) => `<g opacity="${k ? 0 : 1}">${k ? during
 function voice(t) {
   const H = 532, T = 14, hold = 13.2, sysAt = 10.1;
   const out = [panelHead(t, "VOICE AI AGENT", "An agent that picks up the phone",
-    ["It answers questions, qualifies the lead, books the visit", "and logs every call to the CRM, day or night."], "DEMO CALL", "cuneihive")];
+    ["It answers questions, qualifies the lead, books the visit", "and logs every call to the CRM, day or night."], "DEMO CALL")];
   const defs = [], g = [], tr = [];
   const L = [
     ["AI", "Hi, thanks for calling. How can I help?", 0.8],
@@ -754,7 +758,7 @@ function voice(t) {
     cta(t, H - 86, "Start a demo call ↗", "", true),
     `<g class="e" ${delay(220)}>${text(264, H - 59, "or call", "m", `font-size="12" fill="${t.fg2}"`)}${text(322, H - 58, PHONE, "m", `font-size="15" font-weight="700" fill="${t.fg}"`)}${text(490, H - 59, "· the same AI, any time", "m", `font-size="12" fill="${t.fg2}"`)}</g>`,
     caption(t, H, "an illustrative call · try the real one: in your browser or by phone")];
-  return svg(W, H, t, body.join("\n"), { title: "Cuneihive voice AI: a demo call where the agent answers, qualifies the lead, books a visit and logs the call", fonts: "IM" });
+  return svg(W, H, t, body.join("\n"), { title: "Voice AI: a demo call where the agent answers, qualifies the lead, books a visit and logs the call", fonts: "IM" });
 }
 
 // ---------------------------------------------------------------- 11. CuneiHire: applicants to hires
@@ -803,11 +807,11 @@ function session(t) {
   const out = [];
   out.push(`<line x1="0" y1="48" x2="${W}" y2="48" stroke="${t.line}"/>`);
   [24, 44, 64].forEach((x) => out.push(`<circle cx="${x}" cy="24" r="6" fill="none" stroke="${t.fg3}" stroke-width="1.5"/>`));
-  out.push(text(W / 2, 29, "claude · ~/cuneihive/voice-agent", "m", `font-size="13" text-anchor="middle" fill="${t.fg2}"`));
+  out.push(text(W / 2, 29, "claude · ~/voice-agent", "m", `font-size="13" text-anchor="middle" fill="${t.fg2}"`));
   out.push(text(W - 24, 29, "a typical session, replayed", "m", `font-size="11" text-anchor="end" fill="${t.fg3}"`));
   out.push(`<g class="e" ${delay(60)}><rect x="32" y="72" width="400" height="64" rx="8" fill="none" stroke="${t.accent}" stroke-width="1.5"/>
 ${text(48, 99, "✶", "m", `font-size="15" fill="${t.accent}"`)}${text(68, 98, "Welcome to Claude Code", "m", `font-size="13" font-weight="700" fill="${t.fg}"`)}
-${text(68, 120, "cwd: ~/cuneihive/voice-agent", "m", `font-size="12" fill="${t.fg3}"`)}</g>`);
+${text(68, 120, "cwd: ~/voice-agent", "m", `font-size="12" fill="${t.fg3}"`)}</g>`);
 
   const defs = [], run = [];
   const prompt = "add a voice agent that books visits into the CRM";
@@ -861,17 +865,17 @@ function hive(t) {
   const cells = [
     { c: 1, r: 6, name: "UMS", role: "the hub", center: true },
     { c: 1, r: 0, name: "Konekt", role: "outreach" },
-    { c: 2, r: 3, name: "CuneiHire", role: "hiring" },
+    { c: 2, r: 3, name: "Outbound", role: "emails" },
     { c: 2, r: 9, name: "Voice AI", role: "calls" },
     { c: 1, r: 12, name: "n8n", role: "workflows" },
     { c: 0, r: 9, name: "Claude Code", role: "building" },
-    { c: 0, r: 3, name: "Cuneihive", role: "consulting" },
+    { c: 0, r: 3, name: "CRM", role: "lead sync" },
   ];
   cells.forEach((h) => { h.x = r1(ox + h.c * 11 * cw); h.cx = r1(h.x + 7 * cw); h.cy = base(h.r + 3) - 2; });
   const C = cells[0], ring = cells.slice(1);
   const out = [panelHead(t, "THE HIVE", "One hive, every system",
-    ["Every venture and system I run, in one", "honeycomb. UMS sits in the middle: CRM,", "projects, agent memory and one inbox.", "The moving dots are agents at work."], null)];
-  [["3", "ventures live", 48], ["1", "command center", 176], ["24/7", "agents at work", 320]].forEach(([n, l, x], i) =>
+    ["The systems I build and run, in one", "honeycomb. UMS sits in the middle: CRM,", "projects, agent memory and one inbox.", "The moving dots are agents at work."], null)];
+  [["500+", "emails a week", 48], ["3x", "reply rate", 192], ["24/7", "agents at work", 320]].forEach(([n, l, x], i) =>
     out.push(`<g class="e" ${delay(180 + i * 60)}>${text(x, 296, n, "s", `font-size="28" font-weight="700" letter-spacing="-0.5" fill="${i === 2 ? t.accentText : t.fg}"`)}${text(x, 322, l, "s", `font-size="15" fill="${t.fg2}"`)}</g>`));
 
   // outlines: the ring first, the center last so its orange edges win where they touch
@@ -902,7 +906,7 @@ function hive(t) {
       + text(h.cx, base(h.r + 4), h.role, "m", `font-size="11" text-anchor="middle" fill="${t.fg3}"`);
   });
   const body = [out.join("\n"), `<g class="f" ${delay(120)}>${comb.join("\n")}</g>`, `<g class="f" ${delay(300)}>${bees.join("\n")}</g>`, `<g class="f" ${delay(160)}>${labels.join("\n")}</g>`];
-  return svg(W, H, t, body.join("\n"), { title: "The hive: UMS in the center of an ASCII honeycomb with Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code, agents moving between them" });
+  return svg(W, H, t, body.join("\n"), { title: "The hive: UMS in the center of an ASCII honeycomb with Konekt, outbound, voice AI, n8n, Claude Code and the CRM around it, agents moving between them" });
 }
 
 // ---------------------------------------------------------------- 13. guestbook
@@ -1040,7 +1044,7 @@ async function loadWork() {
     const isLive = (p) => p.status === "live";
     const live = [...all.filter((p) => isLive(p) && ai(p)).sort(rank), ...all.filter((p) => isLive(p) && !ai(p)).sort(rank)].slice(0, 12).map((p) => ({
       slug: p.siteSlug || p.slug, name: clean(p.name), industry: clean(p.industry), client: clean(p.clientName),
-      tagline: clean(p.tagline || p.summary), tags: (p.tags || []).slice(0, 4).map(clean),
+      tagline: clean(p.tagline || p.summary).replace(/^AI consultant and implementor, and founder of Cuneihive\.?$/i, "My portfolio: case studies, services and contact."), tags: (p.tags || []).slice(0, 4).map(clean),
       metrics: (p.metrics || []).slice(0, 3).map((m) => ({ value: clean(m.value), label: clean(m.label) })),
     }));
     const now = all.filter((p) => p.status === "building" && ai(p)).sort(rank).map((p) => shorten(p.name, 36));
@@ -1078,7 +1082,7 @@ async function loadSlots() {
 function cardBody(p, t) {
   const w = 412, h = 320;
   const out = [];
-  out.push(`<g class="e">${text(24, 40, p.industry.toUpperCase(), "m", label11(t, t.accentText))}${text(w - 24, 40, (p.client || "Cuneihive").toUpperCase(), "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
+  out.push(`<g class="e">${text(24, 40, p.industry.toUpperCase(), "m", label11(t, t.accentText))}${text(w - 24, 40, (p.client || "Live").toUpperCase(), "m", `${label11(t, t.fg3)} text-anchor="end"`)}</g>`);
   const name = wrap(p.name, 32, 2);
   out.push(`<g class="e" ${delay(60)}>${name.map((l, i) => text(24, 76 + i * 26, l, "s", `font-size="20" font-weight="700" letter-spacing="-0.3" fill="${t.fg}"`)).join("")}</g>`);
   const y0 = 76 + name.length * 26 + 4;
@@ -1595,8 +1599,8 @@ async function main() {
     return;
   }
   const stats = await loadStats();
-  // the neofetch picture: my portrait, then my logo and my ventures' (scripts/make-ascii.py, make-logo-ascii.py); seconds each holds
-  const SHAPES = [["sohaib", "assets/ascii.txt", 5], ["mrkatha", "assets/ascii-mrkatha.txt", 3], ["konekt", "assets/ascii-konekt.txt", 3], ["cuneihive", "assets/ascii-cuneihive.txt", 3], ["cuneihire", "assets/ascii-cuneihire.txt", 3]];
+  // the neofetch picture: my portrait, then my logo and Konekt's (scripts/make-ascii.py, make-logo-ascii.py); seconds each holds
+  const SHAPES = [["sohaib", "assets/ascii.txt", 5], ["mrkatha", "assets/ascii-mrkatha.txt", 3], ["konekt", "assets/ascii-konekt.txt", 3]];
   // the Konekt card's founders row: our GitHub pictures, embedded so the card loads nothing from outside
   const avatar = async (login) => {
     try {

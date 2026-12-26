@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hero-dark.svg">
-  <img alt="Muhammad Sohaib Amin (Mr. Katha), AI Implementation Engineer and Solution Consultant. An AI agent wired into CRM, voice, n8n, inbox, data and LLMs." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hero-light.svg" width="100%">
+  <img alt="Muhammad Sohaib Amin (Mr. Katha), GTM Engineer and AI Consultant. An AI agent wired into CRM, voice, n8n, inbox, data and LLMs." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hero-light.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -12,10 +12,24 @@
   <a href="https://msa.cuneihive.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/btn-website-light.svg" height="44"></picture></a>
 </p>
 
+I build the systems that bring a company its customers and handle the work that follows. For 4+ years I've built AI agents and automations that run in production: voice agents that answer calls and qualify leads, outbound systems that research prospects and write personalised emails at scale, and workflows that sync every lead, call and follow-up into the CRM with no manual steps.
+
+- n8n automations that cut a sales and operations team's manual work by **60%**
+- An AI email classifier that cut support triage by **90%**
+- A personalised outreach system writing **500+ tailored emails a week**, at **3x the reply rate** of generic outreach
+- Inbound and outbound AI calling platforms on Vapi, Retell and Twilio
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/neofetch-dark.svg">
-  <img alt="Neofetch-style card where my ASCII portrait, then my logo and the Konekt, Cuneihive and CuneiHire logos, render out of noise the way a diffusion model makes an image, one after another: role, ventures, what I am building now, stack and live GitHub stats." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/neofetch-light.svg" width="100%">
+  <img alt="Neofetch-style card where my ASCII portrait, then my logo and the Konekt logo, render out of noise the way a diffusion model makes an image, one after another: role, experience, what I am building now, stack and live GitHub stats." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/neofetch-light.svg" width="100%">
 </picture>
+
+### Experience
+
+- **AI Consultant & GTM Engineer, Call 24/7:** I work on both the AI calling product and how it reaches customers: call-flow design and model choice on one side, lead sourcing, personalised outbound and CRM pipelines on the other.
+- **AI Automation Engineer, Duha Nashrah AI:** built the automation behind an inbound AI calling platform and an outbound dialing engine, plus the pipelines that turn each call into CRM records, calendar entries and confirmations.
+- **Automation Developer, Devdabs Limited:** built n8n automations across sales, operations and client communication that cut manual work by 60%, with leads routed from web form to CRM instantly.
+- **Co-founder, [Konekt](https://konekt.so)**
 
 <!-- projects:start (written by scripts/build.mjs from PROJECTS) -->
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/proj-head-dark.svg"><img alt="Projects: things I built and run" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/proj-head-light.svg" width="100%"></picture></p>
@@ -40,7 +54,7 @@
   <a href="https://msa.cuneihive.com/projects/immutable-crypto-knowledge-topic-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-5-dark.svg"><img alt="Immutable Crypto Knowledge Topic Generator: A multi-agent AI system aggregating 15+ market and news sources through specialist agents to generate predictive daily crypto intelligence reports." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-5-light.svg" width="32.5%"></picture></a>
   <a href="https://msa.cuneihive.com/projects/code-pixel-web"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-6-dark.svg"><img alt="Code &amp; Pixel Minimalist Black-White Web: " src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-6-light.svg" width="32.5%"></picture></a>
   <a href="https://msa.cuneihive.com/projects/cuneihive-website"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-7-dark.svg"><img alt="Cuneihive Website: We find what's actually costing you money. Then we build the fix." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-7-light.svg" width="32.5%"></picture></a>
-  <a href="https://msa.cuneihive.com/projects/mr-katha-website"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-8-dark.svg"><img alt="Mr Katha Website: AI consultant and implementor, and founder of Cuneihive." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-8-light.svg" width="32.5%"></picture></a>
+  <a href="https://msa.cuneihive.com/projects/mr-katha-website"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-8-dark.svg"><img alt="Mr Katha Website: My portfolio: case studies, services and contact." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/work-8-light.svg" width="32.5%"></picture></a>
 </p>
 <!-- work:end -->
 
@@ -50,7 +64,7 @@
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-head-dark.svg"><img alt="KONEKT · LINKEDIN OUTREACH PLATFORM · LIVE" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-head-light.svg" width="80.95%"></picture><a href="https://konekt.so"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-chip-dark.svg"><img alt="konekt.so, opens the site" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-chip-light.svg" width="18.94%"></picture></a><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-dark.svg"><img alt="Konekt, a LinkedIn outreach platform, animated: one campaign spreads across five LinkedIn accounts, each within its own daily limits, and every reply lands in one master inbox." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-light.svg" width="100%"></picture><br><a href="https://github.com/MrKatha"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-me-dark.svg"><img alt="Sohaib Amin, co-founder of Konekt, on GitHub" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-me-light.svg" width="33.3%"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-founders-dark.svg"><img alt="Konekt's two co-founders, joined through the Konekt mark" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-founders-light.svg" width="33.3%"></picture><a href="https://github.com/hammadsaedi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-him-dark.svg"><img alt="Hammad Saeedi, co-founder of Konekt, on GitHub" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/konekt-him-light.svg" width="33.3%"></picture></a></p>
 <!-- card:konekt:end -->
 
-<a href="https://mrkatha.github.io/talk/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg"><img alt="Cuneihive voice AI, a demo call: the agent answers, qualifies the lead and books a visit. Click to start a real demo call in your browser, or call +1 (321) 237-8006 to talk to the same AI." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%"></picture></a>
+<a href="https://mrkatha.github.io/talk/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-dark.svg"><img alt="Voice AI, a demo call: the agent answers, qualifies the lead and books a visit. Click to start a real demo call in your browser, or call +1 (321) 237-8006 to talk to the same AI." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/voice-light.svg" width="100%"></picture></a>
 
 <!-- card:cuneihire:start (written by scripts/build.mjs) -->
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-head-dark.svg"><img alt="CUNEIHIRE · HIRING PLATFORM · LIVE DEMO" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-head-light.svg" width="77.61%"></picture><a href="https://cuneihire.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-chip-dark.svg"><img alt="cuneihire.com, opens the site" src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-chip-light.svg" width="22.28%"></picture></a><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-dark.svg"><img alt="CuneiHire, animated: applicants move through AI screening, shortlist, interview and offer to onboarding, with live counters under each stage." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/cuneihire-light.svg" width="100%"></picture></p>
@@ -85,6 +99,8 @@
   <img alt="Stack: TypeScript, JavaScript, Python, Next.js, React, Node.js, Tailwind, FastAPI, Supabase, Postgres, Claude Code, Claude API, n8n, ElevenLabs, Twilio, Deepgram, Docker, Vercel, DigitalOcean, GitHub Actions." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/stack-light.svg" width="100%">
 </picture>
 
+I also work with GPT, Gemini, Vapi, Retell, REST APIs and webhooks. Currently adding Clay to my stack for lead enrichment and outbound.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-dark.svg">
   <img alt="Isometric skyline of the last 12 months of contributions, one tower per day, refreshed daily." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/skyline-light.svg" width="100%">
@@ -99,12 +115,12 @@
 ### More I've built
 
 <details>
-<summary><b>The hive</b> · everything I run, as one ASCII honeycomb</summary>
+<summary><b>The hive</b> · the systems I build and run, as one ASCII honeycomb</summary>
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-dark.svg">
-  <img alt="The hive: an ASCII honeycomb with UMS, my command center, in the middle and Konekt, Cuneihive, CuneiHire, voice AI, n8n and Claude Code around it, with agents moving between the cells." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-light.svg" width="100%">
+  <img alt="The hive: an ASCII honeycomb with UMS, my command center, in the middle and Konekt, outbound, voice AI, n8n, Claude Code and the CRM around it, with agents moving between the cells." src="https://raw.githubusercontent.com/MrKatha/MrKatha/main/assets/hive-light.svg" width="100%">
 </picture>
 </details>
 
@@ -112,7 +128,7 @@
 <summary><b>UMS</b> · my command center · 776 commits in 2026</summary>
 <br>
 
-One screen to run every company: CRM, projects, agent memory, a project inventory and a unified inbox. My AI agents read and write to it from any repo, so nothing gets explained twice. Internal, not for sale.
+One screen to run everything: CRM, projects, agent memory, a project inventory and a unified inbox. My AI agents read and write to it from any repo, so nothing gets explained twice. Internal, not for sale.
 
 `Next.js` `FastAPI` `Supabase` `pgvector` `Vercel`
 </details>
@@ -130,7 +146,7 @@ A shared library of skills, memory that follows me across every repo, separate C
 <summary><b>Voice AI</b> · agents that pick up the phone</summary>
 <br>
 
-Inbound and outbound AI calling for Cuneihive clients: picks up, answers questions, qualifies the lead and logs every call.
+Inbound and outbound AI calling: picks up, answers questions, qualifies the lead and logs every call.
 
 `Vapi` `Twilio` `Deepgram` `ElevenLabs` `n8n`
 </details>
@@ -150,7 +166,7 @@ Production workflows for lead generation, outreach and operations on my own self
 
 Every panel above is a hand-built SVG, drawn by one dependency-free Node script ([`scripts/build.mjs`](scripts/build.mjs)) and redrawn every 4 hours by GitHub Actions with fresh data. Light and dark versions follow your GitHub theme. No JavaScript runs on this page: every animation is SVG's own, so it plays inside a plain image.
 
-- **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); it renders the way a diffusion model makes an image: pure noise, a little less each step, until the face is left (the formula is in `neofetch()` in [`build.mjs`](scripts/build.mjs)). Then it dissolves back into the same noise and my logo renders out of it, then Konekt, Cuneihive and CuneiHire, and round again: one 28-second loop, the logos turned into the same characters by [`make-logo-ascii.py`](scripts/make-logo-ascii.py). The company logos come from each site, turned into one-colour masks by [`make-logos.py`](scripts/make-logos.py) so they follow your theme.
+- **The portrait** is ASCII, made from my photo by [`scripts/make-ascii.py`](scripts/make-ascii.py); it renders the way a diffusion model makes an image: pure noise, a little less each step, until the face is left (the formula is in `neofetch()` in [`build.mjs`](scripts/build.mjs)). Then it dissolves back into the same noise and my logo renders out of it, then Konekt's, and round again in one loop, the logos turned into the same characters by [`make-logo-ascii.py`](scripts/make-logo-ascii.py). The product logos come from each site, turned into one-colour masks by [`make-logos.py`](scripts/make-logos.py) so they follow your theme.
 - **Live data:** the case studies (every live one, sliding by, then one card each to open it) and the Building line come from the public gallery of UMS, my command center; the questions wall from `ask` issues I label `featured`; the reviews from cuneihive.com; the open slots from Cal ID. Each keeps its last good copy in [`data/`](data), so an outage never blanks a panel.
 - **Ask my AI** answers issues that start with `ask`: [a workflow](.github/workflows/ask.yml) sends the question to Claude Haiku 5.5 with a fact sheet built from the same data as these panels ([`facts.mjs`](scripts/facts.mjs)), posts the answer and closes the issue. Three questions a day each.
 - **Talk to my AI** is a voice page on [mrkatha.github.io/talk](https://mrkatha.github.io/talk/) ([source](https://github.com/MrKatha/MrKatha.github.io)): a voice agent in the browser (Claude Haiku 5.5 answers, an ElevenLabs voice speaks, Deepgram listens, [Vapi](https://vapi.ai) runs the call; about 1.2 seconds from your last word to its first, and it stops talking the moment you do), set up by [`talk-agent.mjs`](scripts/talk-agent.mjs) from the same fact sheet. The same AI answers the phone at +1 (321) 237-8006. It books my free 15-minute project call right there in the conversation: my open times for the week are in its prompt (refreshed every 4 hours) and a tool sends the booking to Cal ID, whose key stays in Vapi. Speak Arabic or Urdu and it hands you to a twin that listens with Soniox and answers in your language. Every 10 minutes [`calls.mjs`](scripts/calls.mjs) sends callers who left their details to my CRM in UMS, which pings me on WhatsApp ([`leads.yml`](.github/workflows/leads.yml)); every 4 hours it updates the call numbers on the card. Its public key works only from that page and only for these assistants.
@@ -161,7 +177,7 @@ Every panel above is a hand-built SVG, drawn by one dependency-free Node script 
 
 ### Hiring?
 
-I'm open to remote roles in AI implementation, solutions engineering and AI automation, with flexible hours (US time zones are fine). Read **[my résumé](https://github.com/MrKatha/MrKatha/blob/main/assets/Muhammad-Sohaib-Amin-Resume.pdf)**, then **[email me](mailto:msa.mrkatha@gmail.com)**, message me on **[LinkedIn](https://www.linkedin.com/in/mrkatha)** or **[book a call](https://cal.id/mrkatha/github)**. Need a project built instead? Start at **[msa.cuneihive.com](https://msa.cuneihive.com)**.
+I'm open to remote roles in GTM engineering, AI consulting and AI automation, with flexible hours (US time zones are fine). Read **[my résumé](https://github.com/MrKatha/MrKatha/blob/main/assets/Muhammad-Sohaib-Amin-Resume.pdf)**, then **[email me](mailto:msa.mrkatha@gmail.com)**, message me on **[LinkedIn](https://www.linkedin.com/in/mrkatha)** or **[book a call](https://cal.id/mrkatha/github)**. Need a project built instead? Start at **[msa.cuneihive.com](https://msa.cuneihive.com)**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MrKatha/MrKatha/output/snake-dark.svg">
