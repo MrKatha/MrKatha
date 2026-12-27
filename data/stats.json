@@ -1,47 +1,17 @@
 {
- "updated": "2026-12-26T23:27:44.361Z",
+ "updated": "2026-12-27T04:32:23.337Z",
  "createdAt": "2021-12-14T06:03:38Z",
  "year": "2026",
- "contributionsAllTime": 2698,
- "contributionsThisYear": 2554,
- "contributionsLastYear": 2557,
- "currentStreak": 6,
+ "contributionsAllTime": 2702,
+ "contributionsThisYear": 2558,
+ "contributionsLastYear": 2561,
+ "currentStreak": 7,
  "longestStreak": 83,
  "bestDay": {
   "date": "2026-10-05",
   "count": 63
  },
  "calendar": [
-  [
-   [
-    "2025-12-21",
-    0
-   ],
-   [
-    "2025-12-22",
-    0
-   ],
-   [
-    "2025-12-23",
-    0
-   ],
-   [
-    "2025-12-24",
-    0
-   ],
-   [
-    "2025-12-25",
-    0
-   ],
-   [
-    "2025-12-26",
-    0
-   ],
-   [
-    "2025-12-27",
-    0
-   ]
-  ],
   [
    [
     "2025-12-28",
@@ -1600,6 +1570,12 @@
    [
     "2026-12-26",
     24
+   ]
+  ],
+  [
+   [
+    "2026-12-27",
+    4
    ]
   ]
  ],
